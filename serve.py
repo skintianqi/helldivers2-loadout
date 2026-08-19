@@ -20,9 +20,10 @@ GZIP_TYPES = {
 }
 
 # Static asset types that should be cached long-term (immutable assets)
+# HTML and JSON are excluded from long-term cache since they change frequently
 CACHEABLE_TYPES = {
     '.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg',
-    '.json', '.js', '.css', '.ico', '.woff', '.woff2'
+    '.js', '.css', '.ico', '.woff', '.woff2'
 }
 
 
@@ -39,6 +40,11 @@ class BetterHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
             expiry = datetime.now(timezone.utc) + timedelta(days=7)
             self.send_header('Cache-Control', 'public, max-age=604800')
             self.send_header('Expires', expiry.strftime('%a, %d %b %Y %H:%M:%S GMT'))
+        elif ext in ('.html', '.json'):
+            # HTML and JSON are data files that change frequently — no caching
+            self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
+            self.send_header('Pragma', 'no-cache')
+            self.send_header('Expires', '0')
 
         super().end_headers()
 
