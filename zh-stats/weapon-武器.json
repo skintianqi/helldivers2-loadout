@@ -2263,7 +2263,7 @@
         "name": "LAS-7 Dagger",
         "nameEn": "LAS-7 Dagger",
         "armorPenetration": "Light",
-        "fireRate": "",
+        "fireRate": "60",
         "recoil": "0",
         "horizontalRecoil": "0",
         "verticalRecoil": "0",
@@ -2486,7 +2486,15 @@
           "demolitionForce": 30,
           "staggerForce": 25,
           "pushForce": 30
-        }
+        },
+        "magazineSize": "4",
+        "startingMags": "3",
+        "magsFromSupply": "2",
+        "armorDamage": "1000",
+        "directPenetration": "Heavy",
+        "demolitionsForce": "40",
+        "staggerForce": "40",
+        "pushForce": "40"
       },
       {
         "name": "G-6 破片手雷",
@@ -2520,7 +2528,23 @@
           "demolitionForce": 15,
           "staggerForce": 20,
           "pushForce": 15
-        }
+        },
+        "magazineSize": "6",
+        "startingMags": "4",
+        "magsFromSupply": "4",
+        "projectileMass": "100 g",
+        "projectileVelocity": "30 m/s",
+        "dragFactor": "40%",
+        "gravityFactor": "100%",
+        "penetrationSlowdown": "25%",
+        "armorDamage": "500",
+        "directPenetration": "Medium",
+        "slightAnglePenetration": "Medium",
+        "largeAnglePenetration": "Light",
+        "extremeAnglePenetration": "Unarmored",
+        "demolitionsForce": "20",
+        "staggerForce": "25",
+        "pushForce": "40"
       },
       {
         "name": "G-12 高爆手雷",
@@ -2554,7 +2578,15 @@
           "demolitionForce": 25,
           "staggerForce": 25,
           "pushForce": 25
-        }
+        },
+        "magazineSize": "5",
+        "startingMags": "4",
+        "magsFromSupply": "3",
+        "armorDamage": "800",
+        "directPenetration": "Heavy",
+        "demolitionsForce": "30",
+        "staggerForce": "30",
+        "pushForce": "40"
       },
       {
         "name": "G-10 燃烧手雷",
@@ -2589,7 +2621,15 @@
           "staggerForce": 5,
           "pushForce": 5
         },
-        "burnDuration": "5s"
+        "burnDuration": "5s",
+        "magazineSize": "5",
+        "startingMags": "4",
+        "magsFromSupply": "3",
+        "armorDamage": "300",
+        "directPenetration": "Medium",
+        "demolitionsForce": "30",
+        "staggerForce": "20",
+        "pushForce": "15"
       },
       {
         "name": "G-7 菠萝手雷",
@@ -2624,7 +2664,23 @@
           "demolitionForce": 20,
           "staggerForce": 20,
           "pushForce": 20
-        }
+        },
+        "magazineSize": "5",
+        "startingMags": "4",
+        "magsFromSupply": "3",
+        "projectileMass": "150 g",
+        "projectileVelocity": "25 m/s",
+        "dragFactor": "50%",
+        "gravityFactor": "400%",
+        "penetrationSlowdown": "25%",
+        "armorDamage": "300",
+        "directPenetration": "Medium",
+        "slightAnglePenetration": "Unarmored",
+        "largeAnglePenetration": "Unarmored",
+        "extremeAnglePenetration": "Unarmored",
+        "demolitionsForce": "20",
+        "staggerForce": "25",
+        "pushForce": "40"
       }
     ],
     "special": [
@@ -2661,7 +2717,15 @@
           "demolitionForce": 35,
           "staggerForce": 30,
           "pushForce": 35
-        }
+        },
+        "magazineSize": "5",
+        "startingMags": "4",
+        "magsFromSupply": "3",
+        "armorDamage": "400",
+        "directPenetration": "Heavy",
+        "demolitionsForce": "30",
+        "staggerForce": "30",
+        "pushForce": "40"
       },
       {
         "name": "G-13 燃烧冲击手雷",
@@ -2697,7 +2761,15 @@
           "staggerForce": 5,
           "pushForce": 5
         },
-        "burnDuration": "5s"
+        "burnDuration": "5s",
+        "magazineSize": "5",
+        "startingMags": "4",
+        "magsFromSupply": "3",
+        "armorDamage": "150",
+        "directPenetration": "Medium",
+        "demolitionsForce": "30",
+        "staggerForce": "20",
+        "pushForce": "15"
       },
       {
         "name": "G-23 眩晕手雷",
@@ -2733,7 +2805,12 @@
           "staggerForce": 40,
           "pushForce": 20
         },
-        "stunDuration": "3s"
+        "stunDuration": "3s",
+        "magazineSize": "5",
+        "startingMags": "4",
+        "magsFromSupply": "3",
+        "directPenetration": "Anti-Tank II",
+        "staggerForce": "50"
       },
       {
         "name": "G-4 毒气手雷",
@@ -2769,7 +2846,15 @@
           "staggerForce": 5,
           "pushForce": 5
         },
-        "poisonDuration": "8s"
+        "poisonDuration": "8s",
+        "magazineSize": "4",
+        "startingMags": "3",
+        "magsFromSupply": "2",
+        "armorDamage": "3",
+        "directPenetration": "Anti-Tank II",
+        "demolitionsForce": "30",
+        "staggerForce": "10",
+        "pushForce": "10"
       },
       {
         "name": "G-50 追踪手雷",
@@ -2804,7 +2889,15 @@
           "demolitionForce": 30,
           "staggerForce": 25,
           "pushForce": 30
-        }
+        },
+        "magazineSize": "5",
+        "startingMags": "4",
+        "magsFromSupply": "3",
+        "armorDamage": "500",
+        "directPenetration": "Heavy",
+        "demolitionsForce": "30",
+        "staggerForce": "30",
+        "pushForce": "40"
       },
       {
         "name": "G-3 烟雾弹",
@@ -2840,7 +2933,10 @@
           "staggerForce": 0,
           "pushForce": 0
         },
-        "smokeDuration": "8s"
+        "smokeDuration": "8s",
+        "magazineSize": "5",
+        "startingMags": "4",
+        "magsFromSupply": "3"
       },
       {
         "name": "G-123 铝热剂手雷",
@@ -2876,7 +2972,15 @@
           "staggerForce": 10,
           "pushForce": 10
         },
-        "burnDuration": "6s"
+        "burnDuration": "6s",
+        "magazineSize": "3",
+        "startingMags": "2",
+        "magsFromSupply": "2",
+        "armorDamage": "2000",
+        "directPenetration": "Anti-Tank III",
+        "demolitionsForce": "30",
+        "staggerForce": "20",
+        "pushForce": "40"
       },
       {
         "name": "K-2 飞刀",
@@ -2911,7 +3015,12 @@
           "demolitionForce": 5,
           "staggerForce": 10,
           "pushForce": 5
-        }
+        },
+        "magazineSize": "20",
+        "startingMags": "10",
+        "magsFromSupply": "20",
+        "staggerForce": "35",
+        "pushForce": "5"
       },
       {
         "name": "G-142 烟火手雷",
@@ -2947,7 +3056,15 @@
           "staggerForce": 35,
           "pushForce": 30
         },
-        "flashDuration": "2s"
+        "flashDuration": "2s",
+        "magazineSize": "6",
+        "startingMags": "4",
+        "magsFromSupply": "3",
+        "armorDamage": "50",
+        "directPenetration": "Medium",
+        "demolitionsForce": "30",
+        "staggerForce": "50",
+        "pushForce": "40"
       },
       {
         "name": "G-109 海胆手雷",
@@ -2983,7 +3100,12 @@
           "staggerForce": 15,
           "pushForce": 15
         },
-        "submunitions": 6
+        "submunitions": 6,
+        "magazineSize": "5",
+        "startingMags": "4",
+        "magsFromSupply": "3",
+        "directPenetration": "Anti-Tank II",
+        "staggerForce": "50"
       },
       {
         "name": "G-31 电弧手雷",
@@ -3019,7 +3141,11 @@
           "staggerForce": 20,
           "pushForce": 10
         },
-        "chainTargets": 5
+        "chainTargets": 5,
+        "magazineSize": "5",
+        "startingMags": "3",
+        "magsFromSupply": "3",
+        "directPenetration": "Anti-Tank II"
       },
       {
         "name": "TM-1 诱饵地雷",
@@ -3054,7 +3180,23 @@
           "demolitionForce": 40,
           "staggerForce": 35,
           "pushForce": 40
-        }
+        },
+        "magazineSize": "4",
+        "startingMags": "3",
+        "magsFromSupply": "2",
+        "projectileMass": "100 g",
+        "projectileVelocity": "30 m/s",
+        "dragFactor": "40%",
+        "gravityFactor": "100%",
+        "penetrationSlowdown": "25%",
+        "armorDamage": "1000",
+        "directPenetration": "Anti-Tank I",
+        "slightAnglePenetration": "Medium",
+        "largeAnglePenetration": "Light",
+        "extremeAnglePenetration": "Unarmored",
+        "demolitionsForce": "30",
+        "staggerForce": "30",
+        "pushForce": "40"
       },
       {
         "name": "G-89 烟雾幕",
@@ -3090,7 +3232,10 @@
           "staggerForce": 0,
           "pushForce": 0
         },
-        "smokeDuration": "12s"
+        "smokeDuration": "12s",
+        "magazineSize": "5",
+        "startingMags": "4",
+        "magsFromSupply": "3"
       },
       {
         "name": "G/SH-39 护盾手雷",
@@ -3127,7 +3272,10 @@
           "pushForce": 0
         },
         "shieldHealth": 500,
-        "shieldDuration": "8s"
+        "shieldDuration": "8s",
+        "magazineSize": "4",
+        "startingMags": "3",
+        "magsFromSupply": "2"
       },
       {
         "name": "G-48 巨型手雷",
@@ -3162,12 +3310,34 @@
           "demolitionForce": 40,
           "staggerForce": 40,
           "pushForce": 40
-        }
+        },
+        "magazineSize": "2",
+        "startingMags": "2",
+        "magsFromSupply": "2",
+        "armorDamage": "2000",
+        "directPenetration": "Anti-Tank I",
+        "slightAnglePenetration": "Anti-Tank I",
+        "largeAnglePenetration": "Anti-Tank I",
+        "extremeAnglePenetration": "Heavy",
+        "demolitionsForce": "40",
+        "staggerForce": "40",
+        "pushForce": "40"
       },
       {
         "name": "G/40-K Melta Mine",
         "nameEn": "G/40-K Melta Mine",
-        "armorPenetration": "Anti-Tank III"
+        "armorPenetration": "Anti-Tank III",
+        "magazineSize": "4",
+        "startingMags": "3",
+        "magsFromSupply": "2",
+        "damage": "2000",
+        "armorDamage": "2000",
+        "directPenetration": "Anti-Tank III",
+        "slightAnglePenetration": "Anti-Tank III",
+        "largeAnglePenetration": "Anti-Tank III",
+        "demolitionsForce": "40",
+        "staggerForce": "40",
+        "pushForce": "40"
       }
     ]
   },
@@ -3655,7 +3825,7 @@
     {
       "name": "ARC-3 Arc Thrower",
       "armorPenetration": "Anti-Tank III",
-      "fireRate": "",
+      "fireRate": "60",
       "recoil": "45",
       "horizontalRecoil": "45",
       "verticalRecoil": "45",
@@ -4099,7 +4269,7 @@
     {
       "name": "CQC-20 Breaching Hammer",
       "armorPenetration": "Medium",
-      "fireRate": "",
+      "fireRate": "150",
       "recoil": "0",
       "horizontalRecoil": "",
       "verticalRecoil": "",
