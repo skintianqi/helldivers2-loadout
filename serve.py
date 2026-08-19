@@ -34,8 +34,9 @@ class BetterHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         # Add CORS headers for local development
         self.send_header('Access-Control-Allow-Origin', '*')
 
-        # Add caching headers based on file extension
-        ext = os.path.splitext(self.path)[1].lower()
+        # Add caching headers based on file extension (strip query params)
+        clean_path = self.path.split('?')[0]
+        ext = os.path.splitext(clean_path)[1].lower()
         if ext in CACHEABLE_TYPES:
             expiry = datetime.now(timezone.utc) + timedelta(days=7)
             self.send_header('Cache-Control', 'public, max-age=604800')
@@ -50,8 +51,9 @@ class BetterHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         """Override to apply gzip compression for text-based responses."""
-        # First, let the parent handle 404s and directory listings
-        path = self.translate_path(self.path)
+        # Strip query parameters for file lookup
+        clean_path = self.path.split('?')[0]
+        path = self.translate_path(clean_path)
         if not os.path.exists(path) or os.path.isdir(path):
             return super().do_GET()
 

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -4058,6 +4058,7 @@
 <script>
   // ============ 数据加载 ============
   const DATA_PATH = 'zh-stats/';
+  const CACHE_BUST = '_v=' + Date.now();
   
   let gameData = {
     weapons: null,
@@ -4076,14 +4077,14 @@
   async function loadData() {
     try {
       const [weapons, armor, stratagems, mechanics, boosters, wiki, enemies, missions] = await Promise.all([
-        fetch(DATA_PATH + 'weapon-武器.json').then(r => r.json()),
-        fetch(DATA_PATH + 'armor-护甲.json').then(r => r.json()),
-        fetch(DATA_PATH + 'stratagem-战备.json').then(r => r.json()),
-        fetch(DATA_PATH + 'mechanics-deep-深度机制.json').then(r => r.json()),
-        fetch(DATA_PATH + 'booster-强化.json').then(r => r.json()),
-        fetch(DATA_PATH + 'wiki-details.json').then(r => r.json()).catch(() => null),
-        fetch(DATA_PATH + 'enemy-敌人.json').then(r => r.json()).catch(() => null),
-        fetch(DATA_PATH + 'mission-任务.json').then(r => r.json()).catch(() => null)
+        fetch(DATA_PATH + 'weapon-武器.json?' + CACHE_BUST).then(r => r.json()),
+        fetch(DATA_PATH + 'armor-护甲.json?' + CACHE_BUST).then(r => r.json()),
+        fetch(DATA_PATH + 'stratagem-战备.json?' + CACHE_BUST).then(r => r.json()),
+        fetch(DATA_PATH + 'mechanics-deep-深度机制.json?' + CACHE_BUST).then(r => r.json()),
+        fetch(DATA_PATH + 'booster-强化.json?' + CACHE_BUST).then(r => r.json()),
+        fetch(DATA_PATH + 'wiki-details.json?' + CACHE_BUST).then(r => r.json()).catch(() => null),
+        fetch(DATA_PATH + 'enemy-敌人.json?' + CACHE_BUST).then(r => r.json()).catch(() => null),
+        fetch(DATA_PATH + 'mission-任务.json?' + CACHE_BUST).then(r => r.json()).catch(() => null)
       ]);
 
       gameData.weapons = weapons;
@@ -4577,10 +4578,10 @@
         ]
       },
       'spore-burst': {
-        name: '夺票者',
-        description: '被扭曲的前超级地球公民，数量稀少但极其危险',
-        threats: ['再生能力', '近战凶猛', '群体协同'],
-        strategy: '使用重型穿甲武器，快速击杀',
+        name: '无脑群盲',
+        description: '极端数量的光能族，以无票者和肉瘤体为主',
+        threats: ['数量压制', '群体冲锋', '肉瘤体爆炸'],
+        strategy: '使用爆炸武器清群，保持移动',
         enemies: [
           { name: '无票者', type: '轻型', threat: '低', weakpoint: '头部', counter: '爆头', armor: '无' },
           { name: '肉瘤体', type: '重型', threat: '极高', weakpoint: '全身', counter: '爆炸武器', armor: '重型' }
@@ -12092,7 +12093,7 @@ function categorizeStratagem(item) {
 // ==================== 加载数据 ====================
 async function loadData() {
   try {
-    const resp = await fetch('zh-stats/stratagem-战备.json');
+    const resp = await fetch('zh-stats/stratagem-战备.json?_v=' + Date.now());
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const data = await resp.json();
 
