@@ -73,7 +73,7 @@
           {
             "name": "追踪虫",
             "nameEn": "Stalker",
-            "description": "A specialized Terminid capable of turning partially invisible and ambushing Helldivers. Spawns from Stalker Lairs."
+            "description": "能够部分隐形并伏击潜兵的特殊终结族，从追踪虫巢穴中生成。"
           },
           {
             "name": "强袭虫",
@@ -278,7 +278,7 @@
           {
             "name": "铁幕坦克",
             "nameEn": "Barrager Tank",
-            "description": "Tank variant armed with a large missile array capable of direct &amp; mortar fire."
+            "description": "装备大型导弹阵列的坦克变种，能够进行直接火力和迫击炮射击。"
           },
           {
             "name": "炮舰",
@@ -293,7 +293,7 @@
           {
             "name": "移动工厂",
             "nameEn": "Factory Strider",
-            "description": "Massive Automaton quad-walker, armed with twin fusion gatling guns and a large burst-cannon. Capable of creating and deploying squads of Devastators."
+            "description": "巨型机器人四足行者，装备双联融合加特林炮和大型爆裂炮，能够创建并部署蹂躏者小队。"
           }
         ]
       },
@@ -323,12 +323,12 @@
           {
             "name": "喷气巨型炙焰者",
             "nameEn": "Jet Brigade Hulk Scorcher",
-            "description": "A variant of the Hulk Scorcher equipped with a large jetpack, allowing them to leap great distances."
+            "description": "巨型炙焰者变种，装备大型喷气背包，能够跳跃远距离。"
           },
           {
             "name": "喷气巨型碾压者",
             "nameEn": "Jet Brigade Hulk Bruiser",
-            "description": "A variant of the Hulk Bruiser equipped with a large jetpack, allowing them to leap great distances."
+            "description": "巨型碾压者变种，装备大型喷气背包，能够跳跃远距离。"
           }
         ]
       },
@@ -413,7 +413,7 @@
           {
             "name": "新月监视者",
             "nameEn": "Crescent Overseer",
-            "description": "Elite unit equipped with a large plasma cannon, capable of direct &amp; mortar fire, usually accompanies hordes of Voteless."
+            "description": "精英单位，装备大型等离子炮，能够进行直接火力和迫击炮射击，通常伴随大量无票者。"
           },
           {
             "name": "肉瘤体",
@@ -471,14 +471,14 @@
         "name": "夺票者",
         "enemies": [
           {
-            "name": "Wretch",
+            "name": "扭曲者",
             "nameEn": "Wretch",
-            "description": "Former Super Earth citizens twisted beyond recognition into ravenous predators as violent as they are nimble"
+            "description": "前超级地球公民被扭曲成面目全非的贪婪捕食者，凶猛敏捷。"
           },
           {
-            "name": "Crusher",
+            "name": "粉碎者",
             "nameEn": "Crusher",
-            "description": "Ungainly flesh amalgamations that wield massive metallic clubs and are capable of rapidly regenerating tissue damage"
+            "description": "笨拙的肉体聚合体，挥舞巨大的金属俱乐部，能够快速再生组织损伤。"
           }
         ]
       }

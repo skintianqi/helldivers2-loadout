@@ -20,10 +20,9 @@ GZIP_TYPES = {
 }
 
 # Static asset types that should be cached long-term (immutable assets)
-# HTML and JSON are excluded from long-term cache since they change frequently
 CACHEABLE_TYPES = {
     '.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg',
-    '.js', '.css', '.ico', '.woff', '.woff2'
+    '.json', '.js', '.css', '.ico', '.woff', '.woff2'
 }
 
 
@@ -34,15 +33,14 @@ class BetterHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         # Add CORS headers for local development
         self.send_header('Access-Control-Allow-Origin', '*')
 
-        # Add caching headers based on file extension (strip query params)
-        clean_path = self.path.split('?')[0]
-        ext = os.path.splitext(clean_path)[1].lower()
-        if ext in CACHEABLE_TYPES:
+        # Add caching headers based on file extension
+        ext = os.path.splitext(self.path)[1].lower()
+        if ext in CACHEABLE_TYPES and ext != '.json':
             expiry = datetime.now(timezone.utc) + timedelta(days=7)
             self.send_header('Cache-Control', 'public, max-age=604800')
             self.send_header('Expires', expiry.strftime('%a, %d %b %Y %H:%M:%S GMT'))
-        elif ext in ('.html', '.json'):
-            # HTML and JSON are data files that change frequently — no caching
+        elif ext == '.json':
+            # JSON data files: no cache, always fetch fresh
             self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
             self.send_header('Pragma', 'no-cache')
             self.send_header('Expires', '0')
@@ -51,9 +49,8 @@ class BetterHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         """Override to apply gzip compression for text-based responses."""
-        # Strip query parameters for file lookup
-        clean_path = self.path.split('?')[0]
-        path = self.translate_path(clean_path)
+        # First, let the parent handle 404s and directory listings
+        path = self.translate_path(self.path)
         if not os.path.exists(path) or os.path.isdir(path):
             return super().do_GET()
 
