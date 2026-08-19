@@ -1,0 +1,446 @@
+{
+  "timestamp": "2026-07-31 16:52:34",
+  "summary": {
+    "weapons_success": 63,
+    "weapons_failed": 17,
+    "weapons_total": 80,
+    "stratagems_success": 49,
+    "stratagems_failed": 55,
+    "stratagems_total": 104,
+    "total_failed": 72
+  },
+  "failed_items": [
+    {
+      "type": "weapon",
+      "name": "P-19_Justice",
+      "page": "P-19 Justice",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "G-6_Frag",
+      "page": "G-6 Frag",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "G-6_Incendiary",
+      "page": "G-6 Incendiary",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "G-10_Incendiary",
+      "page": "G-10 Incendiary",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "G-12_High_Explosive",
+      "page": "G-12 High Explosive",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "G-13_Incendiary_Impact",
+      "page": "G-13 Incendiary Impact",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "G-16_Impact",
+      "page": "G-16 Impact",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "G-23_Stun",
+      "page": "G-23 Stun",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "G-3_Smoke",
+      "page": "G-3 Smoke",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "G-3_EMP_Grenade",
+      "page": "G-3 EMP Grenade",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "G-4_Gas",
+      "page": "G-4 Gas",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "G-123_Thermite",
+      "page": "G-123 Thermite",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "K-2_Throwing_Knife",
+      "page": "K-2 Throwing Knife",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "G_SH-39_Shield",
+      "page": "G/SH-39 Shield",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "M-32_Grenade_Pistol",
+      "page": "M-32 Grenade Pistol",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "B-1_Supply_Pack",
+      "page": "B-1 Supply Pack",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "weapon",
+      "name": "MA-45_Heavy_Infantry",
+      "page": "MA-45 Heavy Infantry",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Orbital_Laser",
+      "page": "Orbital Laser",
+      "reason": "未知文件格式 (header: 00000020667479706973)"
+    },
+    {
+      "type": "stratagem",
+      "name": "Orbital_Smoke_Strike",
+      "page": "Orbital Smoke Strike",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Eagle_110mm_Rocket_Pods",
+      "page": "Eagle 110mm Rocket Pods",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Eagle_500kg_Bomb",
+      "page": "Eagle 500kg Bomb",
+      "reason": "未知文件格式 (header: 00000020667479706973)"
+    },
+    {
+      "type": "stratagem",
+      "name": "M-102_Fast_Recon_Vehicle",
+      "page": "M-102 Fast Recon Vehicle",
+      "reason": "未知文件格式 (header: 00000020667479706973)"
+    },
+    {
+      "type": "stratagem",
+      "name": "Heavy_Tank",
+      "page": "Heavy Tank",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "IFV_Mech",
+      "page": "IFV Mech",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Anti-Personnel_Minefield",
+      "page": "Anti-Personnel Minefield",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Anti-Tank_Mines",
+      "page": "Anti-Tank Mines",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Gas_Mines",
+      "page": "Gas Mines",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Incendiary_Mines",
+      "page": "Incendiary Mines",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Proximity_Mine",
+      "page": "Proximity Mine",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "TD-220_Bastion_MK_XVI",
+      "page": "TD-220 Bastion MK XVI",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Tesla_Tower",
+      "page": "Tesla Tower",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Machine_Gun_Sentry",
+      "page": "Machine Gun Sentry",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Gatling_Sentry",
+      "page": "Gatling Sentry",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Mortar_Sentry",
+      "page": "Mortar Sentry",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "EMS_Mortar_Sentry",
+      "page": "EMS Mortar Sentry",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Laser_Sentry",
+      "page": "Laser Sentry",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Rocket_Sentry",
+      "page": "Rocket Sentry",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Flame_Sentry",
+      "page": "Flame Sentry",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Autocannon_Sentry",
+      "page": "Autocannon Sentry",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "HMG_Emplacement",
+      "page": "HMG Emplacement",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Anti-Tank_Emplacement",
+      "page": "Anti-Tank Emplacement",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Supply_Pack",
+      "page": "Supply Pack",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Orbital_Supply_Drop",
+      "page": "Orbital Supply Drop",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Supply_Drop",
+      "page": "Orbital Supply Drop",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Reinforcement",
+      "page": "Reinforcement",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Hellpod",
+      "page": "Hellpod",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "C-4_Pack",
+      "page": "C-4 Pack",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Ballistic_Shield_Backpack",
+      "page": "Ballistic Shield Backpack",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Shield_Generator_Pack",
+      "page": "Shield Generator Pack",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Directional_Shield",
+      "page": "Directional Shield",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Shield_Generator_Relay",
+      "page": "Shield Generator Relay",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Jump_Pack",
+      "page": "Jump Pack",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Warp_Pack",
+      "page": "Warp Pack",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Hover_Pack",
+      "page": "Hover Pack",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "UAV_Recon",
+      "page": "UAV Recon",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Seismic_Disruptor",
+      "page": "Seismic Disruptor",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Disciplinary_Shift",
+      "page": "Disciplinary Shift",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Upload_Nanoswarm",
+      "page": "Upload Nanoswarm",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Spear",
+      "page": "Spear",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Speargun",
+      "page": "Speargun",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Hot_Dog",
+      "page": "Hot Dog",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Maxigun",
+      "page": "Maxigun",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Dog_Breath",
+      "page": "Dog Breath",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "K-9",
+      "page": "K-9",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Rover",
+      "page": "Rover",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Guard_Dog",
+      "page": "Guard Dog",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Guard_Dog_Rover",
+      "page": "Guard Dog Rover",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Bastion",
+      "page": "TD-220 Bastion MK XVI",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Grenadier_Battlement",
+      "page": "Grenadier Battlement",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "B-100_Portable_Shield_Generator",
+      "page": "B-100 Portable Shield Generator",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "Orbital_Beacon",
+      "page": "Orbital Beacon",
+      "reason": "无法获取图片URL"
+    },
+    {
+      "type": "stratagem",
+      "name": "HAS_Barrage",
+      "page": "HAS Barrage",
+      "reason": "无法获取图片URL"
+    }
+  ]
+}

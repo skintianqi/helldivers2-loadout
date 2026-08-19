@@ -1,0 +1,614 @@
+{
+  "missing_stratagems": [
+    {
+      "nameZh": "6枚炸弹地毯轰炸",
+      "name": "6-Bomb Carpet Run"
+    },
+    {
+      "nameZh": "便携式地狱火炸弹",
+      "name": "B-100 Portable Hellbomb"
+    },
+    {
+      "nameZh": "K-9",
+      "name": "AX/ARC-3 K-9"
+    },
+    {
+      "nameZh": "M-103 补给FRV",
+      "name": "M-103 Supply FRV"
+    },
+    {
+      "nameZh": "M-104 焚烧FRV",
+      "name": "M-104 Incinerator FRV"
+    },
+    {
+      "nameZh": "地壳钻",
+      "name": "Tectonic Drill"
+    },
+    {
+      "nameZh": "蜂巢破坏钻",
+      "name": "Hive Breaker Drill"
+    },
+    {
+      "nameZh": "运送超级固态硬盘",
+      "name": "SSSD Delivery"
+    },
+    {
+      "nameZh": "勘探钻",
+      "name": "Prospecting Drill"
+    }
+  ],
+  "missing_armor": [
+    {
+      "nameZh": "SC-34 \"深入敌阵\"",
+      "name": "SC-34 Infiltrator"
+    },
+    {
+      "nameZh": "SC-30 \"开路侦察兵\"",
+      "name": "SC-30 Trailblazer Scout"
+    },
+    {
+      "nameZh": "PH-9 \"掠食者\"",
+      "name": "PH-9 Predator"
+    },
+    {
+      "nameZh": "CW-4 \"极地游骑兵\"",
+      "name": "CW-4 Artic Ranger"
+    },
+    {
+      "nameZh": "EX-00 \"原型X\"",
+      "name": "EX-00 Prototype X"
+    },
+    {
+      "nameZh": "CE-07 \"拆除专家\"",
+      "name": "CE-07 Demolition Specialist"
+    },
+    {
+      "nameZh": "I-09 \"热力追踪\"",
+      "name": "I-09 Heatseeker"
+    },
+    {
+      "nameZh": "AF-50 \"毒瘴游骑兵\"",
+      "name": "AF-50 Noxious Ranger"
+    },
+    {
+      "nameZh": "UF-16 \"督察员\"",
+      "name": "UF-16 Inspector"
+    },
+    {
+      "nameZh": "SR-24 \"街头侦察兵\"",
+      "name": "SR-24 Street Scout"
+    },
+    {
+      "nameZh": "CE-74 \"破裂者\"",
+      "name": "CE-74 Breaker"
+    },
+    {
+      "nameZh": "FS-38 \"根除者\"",
+      "name": "FS-38 Eradicator"
+    },
+    {
+      "nameZh": "B-08 \"轻装枪手\"",
+      "name": "B-08 Light Gunner"
+    },
+    {
+      "nameZh": "CM-21 \"战壕护理员\"",
+      "name": "CM-21 Trench Paramedic"
+    },
+    {
+      "nameZh": "CE-67 \"泰坦\"",
+      "name": "CE-67 Titan"
+    },
+    {
+      "nameZh": "FS-37 \"破坏者\"",
+      "name": "FS-37 Ravager"
+    },
+    {
+      "nameZh": "AC-2 \"服从指挥\"",
+      "name": "AC-2 Obedient"
+    },
+    {
+      "nameZh": "BP-32 \"杰克军靴\"",
+      "name": "BP-32 Jackboot"
+    },
+    {
+      "nameZh": "GS-11 \"民主代理人\"",
+      "name": "GS-11 Democracy's Deputy"
+    },
+    {
+      "nameZh": "RE-1861 \"阅兵指挥官\"",
+      "name": "RE-1861 Parade Commander"
+    },
+    {
+      "nameZh": "AD-11 \"生龙活虎\"",
+      "name": "AD-11 Livewire"
+    },
+    {
+      "nameZh": "DS-10 \"巨兽猎手\"",
+      "name": "DS-10 Big Game Hunter"
+    },
+    {
+      "nameZh": "RS-20 \"绞杀者\"",
+      "name": "RS-20 Constrictor"
+    },
+    {
+      "nameZh": "RS-100 \"制裁者\"",
+      "name": "RS-100 Sanctioner"
+    },
+    {
+      "nameZh": "CPH-26 \"司令官\"",
+      "name": "CPH-26 Commandant"
+    },
+    {
+      "nameZh": "O-3 \"自由之魂\"",
+      "name": "O-3 Free Spirit"
+    },
+    {
+      "nameZh": "IE-57 \"奋不顾身\"",
+      "name": "IE-57 Hell-Bent"
+    },
+    {
+      "nameZh": "B-01 \"战术\"",
+      "name": "B-01 Tactical"
+    },
+    {
+      "nameZh": "CE-35 \"战壕工程师\"",
+      "name": "CE-35 Trench Engineer"
+    },
+    {
+      "nameZh": "CM-09 \"碎骨杀手\"",
+      "name": "CM-09 Bonesnapper"
+    },
+    {
+      "nameZh": "DP-40 \"联邦英雄\"",
+      "name": "DP-40 Hero of The Federation"
+    },
+    {
+      "nameZh": "SA-04 \"技术兵\"",
+      "name": "SA-04 Combat Technician"
+    },
+    {
+      "nameZh": "CM-14 \"医师\"",
+      "name": "CM-14 Physician"
+    },
+    {
+      "nameZh": "DP-11 \"人民捍卫者\"",
+      "name": "DP-11 Champion of the People"
+    },
+    {
+      "nameZh": "SA-12 \"伺服辅助\"",
+      "name": "SA-12 Servo Assisted"
+    },
+    {
+      "nameZh": "EX-03 \"原型3\"",
+      "name": "EX-03 Prototype 3"
+    },
+    {
+      "nameZh": "EX-16 \"原型16\"",
+      "name": "EX-16 Prototype 16"
+    },
+    {
+      "nameZh": "CE-27 \"裂地者\"",
+      "name": "CE-27 Ground Breaker"
+    },
+    {
+      "nameZh": "CW-36 \"冬日战兵\"",
+      "name": "CW-36 Winter Warrior"
+    },
+    {
+      "nameZh": "I-102 \"龙行者\"",
+      "name": "I-102 Draconaught"
+    },
+    {
+      "nameZh": "AF-02 \"危害大师\"",
+      "name": "AF-02 Haz-Master"
+    },
+    {
+      "nameZh": "UF-50 \"猎犬\"",
+      "name": "UF-50 Bloodhound"
+    },
+    {
+      "nameZh": "IE-3 \"烈士\"",
+      "name": "IE-3 Martyr"
+    },
+    {
+      "nameZh": "IE-12 \"义士\"",
+      "name": "IE-12 Righteous"
+    },
+    {
+      "nameZh": "GS-11 \"民主代理人\"",
+      "name": "GS-11 Frontier Marshal"
+    },
+    {
+      "nameZh": "B-24 \"执行者\"",
+      "name": "B-24 Enforcer"
+    },
+    {
+      "nameZh": "CE-81 \"巨人\"",
+      "name": "CE-81 Juggernaut"
+    },
+    {
+      "nameZh": "FS-34 \"灭绝者\"",
+      "name": "FS-34 Exterminator"
+    },
+    {
+      "nameZh": "SC-15 \"无人机大师\"",
+      "name": "SC-15 Drone Master"
+    },
+    {
+      "nameZh": "CM-10 \"临床医师\"",
+      "name": "CM-10 Clinician"
+    },
+    {
+      "nameZh": "CW-9 \"白狼\"",
+      "name": "CW-9 White Wolf"
+    },
+    {
+      "nameZh": "PH-56 \"捷豹\"",
+      "name": "PH-56 Jaguar"
+    },
+    {
+      "nameZh": "I-92 \"消防队\"",
+      "name": "I-92 Fire Fighter"
+    },
+    {
+      "nameZh": "TR-9 \"民主骑兵\"",
+      "name": "TR-9 Cavalier of Democracy"
+    },
+    {
+      "nameZh": "TR-07 \"品牌大使\"",
+      "name": "TR-07 Ambassador of the Brand"
+    },
+    {
+      "nameZh": "DP-53 \"自由救星\"",
+      "name": "DP-53 Saviour of the Free"
+    },
+    {
+      "nameZh": "TR-117 \"阿尔法指挥官\"",
+      "name": "TR-117 Alpha Commander"
+    },
+    {
+      "nameZh": "TR-40 \"金鹰\"",
+      "name": "TR-40 Gold Eagle"
+    },
+    {
+      "nameZh": "BP-20 \"思想矫正官\"",
+      "name": "BP-20 Correct Officer"
+    },
+    {
+      "nameZh": "SA-7 \"冲锋者\"",
+      "name": "SA-7 Headfirst"
+    },
+    {
+      "nameZh": "TR-7 \"形象大使\"",
+      "name": "TR-7 Ambassador of the Brand"
+    },
+    {
+      "nameZh": "AF-91 \"实地化学家\"",
+      "name": "AF-91 Field Chemist"
+    },
+    {
+      "nameZh": "UF-84 \"疑虑克星\"",
+      "name": "UF-84 Doubt Killer"
+    },
+    {
+      "nameZh": "DP-00 \"战术\"",
+      "name": "DP-00 Tactical"
+    },
+    {
+      "nameZh": "AC-1 \"恪尽职守\"",
+      "name": "AC-1 Dutiful"
+    },
+    {
+      "nameZh": "B-22 \"模范公民\"",
+      "name": "B-22 Model Citizen"
+    },
+    {
+      "nameZh": "GS-17 \"边境元帅\"",
+      "name": "GS-17 Frontier Marshal"
+    },
+    {
+      "nameZh": "RE-2310 \"荣誉卫队\"",
+      "name": "RE-2310 Honorary Guard"
+    },
+    {
+      "nameZh": "DS-8 \"沙漠之狐\"",
+      "name": "DS-8 Desert Fox"
+    },
+    {
+      "nameZh": "RS-96 \"维和者\"",
+      "name": "RS-96 Peacemaker"
+    },
+    {
+      "nameZh": "RS-89 \"暗影典范\"",
+      "name": "RS-89 Shadow Paragon"
+    },
+    {
+      "nameZh": "CPH-198 \"战地指挥官\"",
+      "name": "CPH-198 Field Commander"
+    },
+    {
+      "nameZh": "DP-8 \"山峦鳞甲\"",
+      "name": "DP-8 Mountain Scale"
+    },
+    {
+      "nameZh": "A-9 \"地狱伞兵\"",
+      "name": "A-9 Helljumper"
+    },
+    {
+      "nameZh": "A-35 \"侦察者\"",
+      "name": "A-35 Scout"
+    },
+    {
+      "nameZh": "O-44 \"契约驾驶员\"",
+      "name": "O-44 Contract Pilot"
+    },
+    {
+      "nameZh": "RS-6 \"歼魔者\"",
+      "name": "RS-6 Demon Slayer"
+    },
+    {
+      "nameZh": "AD-26 \"血刃科技\"",
+      "name": "AD-26 Blood Edge Tech"
+    },
+    {
+      "nameZh": "RS-67 \"空密码\"",
+      "name": "RS-67 Null Cypher"
+    },
+    {
+      "nameZh": "DS-191 \"天蝎\"",
+      "name": "DS-191 Scorpio"
+    },
+    {
+      "nameZh": "CPG-48 \"工兵\"",
+      "name": "CPG-48 Combat Engineer"
+    },
+    {
+      "nameZh": "FS-05 \"神射手\"",
+      "name": "FS-05 Marksman"
+    },
+    {
+      "nameZh": "FS-23 \"战斗大师\"",
+      "name": "FS-23 Battle Master"
+    },
+    {
+      "nameZh": "SA-32 \"精力充沛\"",
+      "name": "SA-32 Dynamo"
+    },
+    {
+      "nameZh": "FS-55 \"蹂躏者\"",
+      "name": "FS-55 Devastator"
+    },
+    {
+      "nameZh": "CW-22 \"科迪亚克\"",
+      "name": "CW-22 Kodiak"
+    },
+    {
+      "nameZh": "PH-202 \"折枝\"",
+      "name": "PH-202 Twigsnapper"
+    },
+    {
+      "nameZh": "SR-18 \"路障\"",
+      "name": "SR-18 Roadblock"
+    },
+    {
+      "nameZh": "GS-66 \"立法者\"",
+      "name": "GS-66 Lawmaker"
+    },
+    {
+      "nameZh": "FS-61 \"无畏\"",
+      "name": "FS-61 Dreadnought"
+    },
+    {
+      "nameZh": "FS-11 \"行刑者\"",
+      "name": "FS-11 Executioner"
+    },
+    {
+      "nameZh": "B-27 \"强化突击兵\"",
+      "name": "B-27 Fortified Commando"
+    },
+    {
+      "nameZh": "CM-17 \"屠夫\"",
+      "name": "CM-17 Butcher"
+    },
+    {
+      "nameZh": "CE-64 \"掷弹兵\"",
+      "name": "CE-64 Grenadier"
+    },
+    {
+      "nameZh": "CE-101 \"游击猩猩\"",
+      "name": "CE-101 Guerilla Gorilla"
+    },
+    {
+      "nameZh": "I-44 \"火蜥\"",
+      "name": "I-44 Salamander"
+    },
+    {
+      "nameZh": "TR-62 \"骑士\"",
+      "name": "TR-62 Knight"
+    },
+    {
+      "nameZh": "RE-824 \"执旗手\"",
+      "name": "RE-824 Pioneer"
+    },
+    {
+      "nameZh": "BP-77 \"大陪审员\"",
+      "name": "BP-77 Grand Juror"
+    },
+    {
+      "nameZh": "SA-8 \"蛮悍\"",
+      "name": "SA-8 Ram"
+    },
+    {
+      "nameZh": "AF-52 \"禁锢\"",
+      "name": "AF-52 Lockdown"
+    },
+    {
+      "nameZh": "AD-49 \"阿波罗神\"",
+      "name": "AD-49 Apollo"
+    },
+    {
+      "nameZh": "CPR-80 \"壁垒\"",
+      "name": "CPR-80 Bulwark"
+    },
+    {
+      "nameZh": "AD-66 \"雷霆者\"",
+      "name": "AD-66 Thunderer"
+    },
+    {
+      "nameZh": "DS-36 \"利维坦\"",
+      "name": "DS-36 Leviathan"
+    },
+    {
+      "nameZh": "RS-888 \"铁甲\"",
+      "name": "RS-888 Ironclad"
+    },
+    {
+      "nameZh": "RS-400 \"暗影守卫\"",
+      "name": "RS-400 Shadow Guard"
+    },
+    {
+      "nameZh": "CPH-500 \"最高指挥官\"",
+      "name": "CPH-500 Supreme Commander"
+    },
+    {
+      "nameZh": "O-100 \"顶级掠食者\"",
+      "name": "O-100 Apex Predator"
+    },
+    {
+      "nameZh": "FS-99 \"典狱长\"",
+      "name": "FS-99 Warden"
+    },
+    {
+      "nameZh": "O-2 \"重装操作者\"",
+      "name": "O-2 Heavy Handler"
+    },
+    {
+      "nameZh": "DS-42 \"联邦之刃\"",
+      "name": "DS-42 Federal Blade"
+    },
+    {
+      "nameZh": "RS-40 \"掠食凶兽\"",
+      "name": "RS-40 Predator"
+    },
+    {
+      "nameZh": "SR-64 \"煤渣砖\"",
+      "name": "SR-64 Cinderblock"
+    },
+    {
+      "nameZh": "供氧器",
+      "name": "Oxygenator"
+    },
+    {
+      "nameZh": "震荡缓冲垫（掷弹兵）",
+      "name": "Concussive Padding, Grenadier"
+    },
+    {
+      "nameZh": "防腐内衬（防化型）",
+      "name": "Concussive Padding, Hazmat"
+    },
+    {
+      "nameZh": "震荡缓冲垫（强化）",
+      "name": "Concussive Padding, Reinforced"
+    },
+    {
+      "nameZh": "踪迹清除",
+      "name": "Reduced Signature"
+    },
+    {
+      "nameZh": "肾上腺素补充剂",
+      "name": "Supplementary Adrenaline"
+    },
+    {
+      "nameZh": "坚如磐石",
+      "name": "Rock Solid"
+    },
+    {
+      "nameZh": "沙漠突击者",
+      "name": "Desert Stormer"
+    },
+    {
+      "nameZh": "双脚着地",
+      "name": "Feet First"
+    },
+    {
+      "nameZh": "肾上腺素除颤器",
+      "name": "Adreno-Defibrillator"
+    },
+    {
+      "nameZh": "防弹内衬",
+      "name": "Ballistic Padding"
+    },
+    {
+      "nameZh": "强化肩章",
+      "name": "Reinforced Epaulettes"
+    },
+    {
+      "nameZh": "集成炸药",
+      "name": "Integrated Explosives"
+    },
+    {
+      "nameZh": "应变自如",
+      "name": "Acclimated"
+    },
+    {
+      "nameZh": "蓄势出击",
+      "name": "Siege-Ready"
+    },
+    {
+      "nameZh": "毫不畏缩",
+      "name": "Unflinching"
+    },
+    {
+      "nameZh": "高级过滤能力",
+      "name": "Advanced Filtration"
+    },
+    {
+      "nameZh": "易燃易爆",
+      "name": "Inflammable"
+    },
+    {
+      "nameZh": "健壮体格",
+      "name": "Peak Physique"
+    },
+    {
+      "nameZh": "电路导管",
+      "name": "Electrical Conduit"
+    },
+    {
+      "nameZh": "强化",
+      "name": "Fortified"
+    },
+    {
+      "nameZh": "侦察",
+      "name": "Scout"
+    },
+    {
+      "nameZh": "工程包",
+      "name": "Engineering Kit"
+    },
+    {
+      "nameZh": "急救包",
+      "name": "Med-Kit"
+    },
+    {
+      "nameZh": "伺服辅助",
+      "name": "Servo-Assisted"
+    },
+    {
+      "nameZh": "民主护佑",
+      "name": "Democracy Protects"
+    },
+    {
+      "nameZh": "额外垫料",
+      "name": "Extra Padding"
+    },
+    {
+      "nameZh": "护腿为上",
+      "name": "Legs First"
+    },
+    {
+      "nameZh": "标准配置",
+      "name": "Standard Issue"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2">
+  <!-- Dark background -->
+  <rect width="256" height="256" fill="#011419"/>
+  <!-- Rover icon, scaled and centered from original 126x126 viewBox -->
+  <g transform="translate(30, 30) scale(1.55)">
+    <g fill="#49adc9">
+      <path d="M79 41h9v10h-9z"/>
+      <path d="M75 41H63l-9-9v12l13 19v35h37l9-9V32l-9 9H92v14H75V41Z"/>
+      <path d="m54 27 11 10h37l11-10V16H54v11Z"/>
+    </g>
+    <path fill-rule="evenodd" fill="#fff" d="M20 114 9 98V65l11-16v8h7l4-14h10l4 14h7v-8l11 16v33l-11 16v-8h-7l-4 14H31l-4-14h-7v8Zm27-30ZM36 74a8 8 0 1 1-7.7 6 8 8 0 0 1 7.7-6ZM9 80h19v4H9v-4Zm25-8v-8h4v8h-4Zm20 12h-8v-4h8v4Zm-20 16v-8h4v8h-4ZM21 70l3-3 6 6-3 3Zm27-3 3 3-6 6-3-3ZM21 94l3 3 6-6-3-3Zm27 3 3-3-6-6-3 3Z"/>
+  </g>
+  <!-- Blue border (all four sides, ~14px) -->
+  <path fill="#55b9d2" fill-rule="evenodd" d="M0 0h256v256H0zM14 14h228v228H14z"/>
+</svg>

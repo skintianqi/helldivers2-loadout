@@ -1,0 +1,790 @@
+{
+  "summary": {
+    "total": 130,
+    "success_downloaded": 130,
+    "pre_existed_skipped": 0,
+    "failed": 0
+  },
+  "files": [
+    {
+      "name": "ac8autocannon.webp",
+      "success": true,
+      "message": "OK (954 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/ac8autocannon.webp"
+    },
+    {
+      "name": "ad334guarddog.webp",
+      "success": true,
+      "message": "OK (1162 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/ad334guarddog.webp"
+    },
+    {
+      "name": "antipersonnelminefield.webp",
+      "success": true,
+      "message": "OK (922 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/antipersonnelminefield.webp"
+    },
+    {
+      "name": "antitankmines.webp",
+      "success": true,
+      "message": "OK (1222 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/antitankmines.webp"
+    },
+    {
+      "name": "apw1antimaterielrifle.webp",
+      "success": true,
+      "message": "OK (1152 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/apw1antimaterielrifle.webp"
+    },
+    {
+      "name": "ar23aliberatorcarbine.webp",
+      "success": true,
+      "message": "OK (14668 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/ar23aliberatorcarbine.webp"
+    },
+    {
+      "name": "ar23cliberatorconcussive.webp",
+      "success": true,
+      "message": "OK (15886 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/ar23cliberatorconcussive.webp"
+    },
+    {
+      "name": "ar23liberator.webp",
+      "success": true,
+      "message": "OK (13074 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/ar23liberator.webp"
+    },
+    {
+      "name": "ar23pliberatorpenetrator.webp",
+      "success": true,
+      "message": "OK (11020 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/ar23pliberatorpenetrator.webp"
+    },
+    {
+      "name": "ar61tenderizer.webp",
+      "success": true,
+      "message": "OK (11116 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/ar61tenderizer.webp"
+    },
+    {
+      "name": "arc3arcthrower.webp",
+      "success": true,
+      "message": "OK (1552 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/arc3arcthrower.webp"
+    },
+    {
+      "name": "arc12blitzer.webp",
+      "success": true,
+      "message": "OK (10236 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/arc12blitzer.webp"
+    },
+    {
+      "name": "armedresupplypods.webp",
+      "success": true,
+      "message": "OK (1382 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/armedresupplypods.webp"
+    },
+    {
+      "name": "autocannonsentry.webp",
+      "success": true,
+      "message": "OK (1424 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/autocannonsentry.webp"
+    },
+    {
+      "name": "axlas5guarddogrover.webp",
+      "success": true,
+      "message": "OK (1356 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/axlas5guarddogrover.webp"
+    },
+    {
+      "name": "axtx13guarddogdogbreath.webp",
+      "success": true,
+      "message": "OK (1626 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/axtx13guarddogdogbreath.webp"
+    },
+    {
+      "name": "b1supplypack.webp",
+      "success": true,
+      "message": "OK (744 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/b1supplypack.webp"
+    },
+    {
+      "name": "br14adjudicator.webp",
+      "success": true,
+      "message": "OK (10094 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/br14adjudicator.webp"
+    },
+    {
+      "name": "cb9explodingcrossbow.webp",
+      "success": true,
+      "message": "OK (11836 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/cb9explodingcrossbow.webp"
+    },
+    {
+      "name": "cqc19stunlance.webp",
+      "success": true,
+      "message": "OK (2714 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/cqc19stunlance.webp"
+    },
+    {
+      "name": "cqc30stunbaton.webp",
+      "success": true,
+      "message": "OK (3820 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/cqc30stunbaton.webp"
+    },
+    {
+      "name": "deadsprint.webp",
+      "success": true,
+      "message": "OK (6114 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/deadsprint.webp"
+    },
+    {
+      "name": "eagle110mmrocketpods.webp",
+      "success": true,
+      "message": "OK (2244 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/eagle110mmrocketpods.webp"
+    },
+    {
+      "name": "eagle500kgbomb.webp",
+      "success": true,
+      "message": "OK (1744 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/eagle500kgbomb.webp"
+    },
+    {
+      "name": "eagleairstrike.webp",
+      "success": true,
+      "message": "OK (2176 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/eagleairstrike.webp"
+    },
+    {
+      "name": "eagleclusterbomb.webp",
+      "success": true,
+      "message": "OK (2436 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/eagleclusterbomb.webp"
+    },
+    {
+      "name": "eaglenapalmstrike.webp",
+      "success": true,
+      "message": "OK (1974 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/eaglenapalmstrike.webp"
+    },
+    {
+      "name": "eaglesmokestrike.webp",
+      "success": true,
+      "message": "OK (2196 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/eaglesmokestrike.webp"
+    },
+    {
+      "name": "eaglestrafingrun.webp",
+      "success": true,
+      "message": "OK (1982 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/eaglestrafingrun.webp"
+    },
+    {
+      "name": "eat12antitankemplacement.webp",
+      "success": true,
+      "message": "OK (1318 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/eat12antitankemplacement.webp"
+    },
+    {
+      "name": "eat17expendableantitank.webp",
+      "success": true,
+      "message": "OK (826 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/eat17expendableantitank.webp"
+    },
+    {
+      "name": "emsmortarsentry.webp",
+      "success": true,
+      "message": "OK (1770 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/emsmortarsentry.webp"
+    },
+    {
+      "name": "exo45patriotexosuit.webp",
+      "success": true,
+      "message": "OK (1040 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/exo45patriotexosuit.webp"
+    },
+    {
+      "name": "exo49emancipatorexosuit.webp",
+      "success": true,
+      "message": "OK (1088 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/exo49emancipatorexosuit.webp"
+    },
+    {
+      "name": "experimentalinfusion.webp",
+      "success": true,
+      "message": "OK (3108 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/experimentalinfusion.webp"
+    },
+    {
+      "name": "expertextractionpilot.webp",
+      "success": true,
+      "message": "OK (14464 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/expertextractionpilot.webp"
+    },
+    {
+      "name": "faf14spear.webp",
+      "success": true,
+      "message": "OK (976 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/faf14spear.webp"
+    },
+    {
+      "name": "fastreconvehicle.webp",
+      "success": true,
+      "message": "OK (814 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/fastreconvehicle.webp"
+    },
+    {
+      "name": "firebombhellpods.webp",
+      "success": true,
+      "message": "OK (2892 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/firebombhellpods.webp"
+    },
+    {
+      "name": "flam40flamethrower.webp",
+      "success": true,
+      "message": "OK (1188 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/flam40flamethrower.webp"
+    },
+    {
+      "name": "flam66torcher.webp",
+      "success": true,
+      "message": "OK (14542 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/flam66torcher.webp"
+    },
+    {
+      "name": "flamesentry.webp",
+      "success": true,
+      "message": "OK (1774 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/flamesentry.webp"
+    },
+    {
+      "name": "flexiblereinforcementbudget.webp",
+      "success": true,
+      "message": "OK (13696 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/flexiblereinforcementbudget.webp"
+    },
+    {
+      "name": "g3smokegrenade.webp",
+      "success": true,
+      "message": "OK (7692 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/g3smokegrenade.webp"
+    },
+    {
+      "name": "g4gasgrenade.webp",
+      "success": true,
+      "message": "OK (8368 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/g4gasgrenade.webp"
+    },
+    {
+      "name": "g6fraggrenade.webp",
+      "success": true,
+      "message": "OK (6418 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/g6fraggrenade.webp"
+    },
+    {
+      "name": "g10incendiarygrenade.webp",
+      "success": true,
+      "message": "OK (10542 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/g10incendiarygrenade.webp"
+    },
+    {
+      "name": "g12highexplosivegrenade.webp",
+      "success": true,
+      "message": "OK (8224 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/g12highexplosivegrenade.webp"
+    },
+    {
+      "name": "g13incendiaryimpact.webp",
+      "success": true,
+      "message": "OK (7916 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/g13incendiaryimpact.webp"
+    },
+    {
+      "name": "g16impactgrenade.webp",
+      "success": true,
+      "message": "OK (5970 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/g16impactgrenade.webp"
+    },
+    {
+      "name": "g23stungrenade.webp",
+      "success": true,
+      "message": "OK (7160 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/g23stungrenade.webp"
+    },
+    {
+      "name": "g123thermitegrenade.webp",
+      "success": true,
+      "message": "OK (3226 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/g123thermitegrenade.webp"
+    },
+    {
+      "name": "gatlingsentry.webp",
+      "success": true,
+      "message": "OK (1384 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/gatlingsentry.webp"
+    },
+    {
+      "name": "gl21grenadelauncher.webp",
+      "success": true,
+      "message": "OK (886 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/gl21grenadelauncher.webp"
+    },
+    {
+      "name": "gp31grenadepistol.webp",
+      "success": true,
+      "message": "OK (8104 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/gp31grenadepistol.webp"
+    },
+    {
+      "name": "gr8recoillessrifle.webp",
+      "success": true,
+      "message": "OK (1036 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/gr8recoillessrifle.webp"
+    },
+    {
+      "name": "hellpodspaceoptimization.webp",
+      "success": true,
+      "message": "OK (12562 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/hellpodspaceoptimization.webp"
+    },
+    {
+      "name": "hmgemplacement.webp",
+      "success": true,
+      "message": "OK (1430 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/hmgemplacement.webp"
+    },
+    {
+      "name": "incendiarymines.webp",
+      "success": true,
+      "message": "OK (1218 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/incendiarymines.webp"
+    },
+    {
+      "name": "increasedreinforcementbudget.webp",
+      "success": true,
+      "message": "OK (12996 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/increasedreinforcementbudget.webp"
+    },
+    {
+      "name": "jar5dominator.webp",
+      "success": true,
+      "message": "OK (12108 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/jar5dominator.webp"
+    },
+    {
+      "name": "k2throwingknife.webp",
+      "success": true,
+      "message": "OK (4746 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/k2throwingknife.webp"
+    },
+    {
+      "name": "las5scythe.webp",
+      "success": true,
+      "message": "OK (11528 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/las5scythe.webp"
+    },
+    {
+      "name": "las7dagger.webp",
+      "success": true,
+      "message": "OK (10508 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/las7dagger.webp"
+    },
+    {
+      "name": "las16sickle.webp",
+      "success": true,
+      "message": "OK (13088 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/las16sickle.webp"
+    },
+    {
+      "name": "las98lasercannon.webp",
+      "success": true,
+      "message": "OK (1318 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/las98lasercannon.webp"
+    },
+    {
+      "name": "las99quasarcannon.webp",
+      "success": true,
+      "message": "OK (1376 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/las99quasarcannon.webp"
+    },
+    {
+      "name": "lift850jumppack.webp",
+      "success": true,
+      "message": "OK (806 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/lift850jumppack.webp"
+    },
+    {
+      "name": "localizationconfusion.webp",
+      "success": true,
+      "message": "OK (15354 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/localizationconfusion.webp"
+    },
+    {
+      "name": "m105stalwart.webp",
+      "success": true,
+      "message": "OK (800 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/m105stalwart.webp"
+    },
+    {
+      "name": "machinegunsentry.webp",
+      "success": true,
+      "message": "OK (1304 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/machinegunsentry.webp"
+    },
+    {
+      "name": "mg43machinegun.webp",
+      "success": true,
+      "message": "OK (694 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/mg43machinegun.webp"
+    },
+    {
+      "name": "mg206heavymachinegun.webp",
+      "success": true,
+      "message": "OK (1044 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/mg206heavymachinegun.webp"
+    },
+    {
+      "name": "mls4xcommandorocketlauncher.webp",
+      "success": true,
+      "message": "OK (968 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/mls4xcommandorocketlauncher.webp"
+    },
+    {
+      "name": "mortarsentry.webp",
+      "success": true,
+      "message": "OK (1462 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/mortarsentry.webp"
+    },
+    {
+      "name": "motivationalshocks.webp",
+      "success": true,
+      "message": "OK (13678 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/motivationalshocks.webp"
+    },
+    {
+      "name": "mp98knight.webp",
+      "success": true,
+      "message": "OK (4084 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/mp98knight.webp"
+    },
+    {
+      "name": "muscleenhancement.webp",
+      "success": true,
+      "message": "OK (13066 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/muscleenhancement.webp"
+    },
+    {
+      "name": "orbital120mmhebarrage.webp",
+      "success": true,
+      "message": "OK (1852 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/orbital120mmhebarrage.webp"
+    },
+    {
+      "name": "orbital380mmhebarrage.webp",
+      "success": true,
+      "message": "OK (1774 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/orbital380mmhebarrage.webp"
+    },
+    {
+      "name": "orbitalairburststrike.webp",
+      "success": true,
+      "message": "OK (2214 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/orbitalairburststrike.webp"
+    },
+    {
+      "name": "orbitalemsstrike.webp",
+      "success": true,
+      "message": "OK (2388 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/orbitalemsstrike.webp"
+    },
+    {
+      "name": "orbitalgasstrike.webp",
+      "success": true,
+      "message": "OK (2126 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/orbitalgasstrike.webp"
+    },
+    {
+      "name": "orbitalgatlingbarrage.webp",
+      "success": true,
+      "message": "OK (1560 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/orbitalgatlingbarrage.webp"
+    },
+    {
+      "name": "orbitallaser.webp",
+      "success": true,
+      "message": "OK (1994 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/orbitallaser.webp"
+    },
+    {
+      "name": "orbitalnapalmbarrage.webp",
+      "success": true,
+      "message": "OK (2076 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/orbitalnapalmbarrage.webp"
+    },
+    {
+      "name": "orbitalprecisionstrike.webp",
+      "success": true,
+      "message": "OK (1938 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/orbitalprecisionstrike.webp"
+    },
+    {
+      "name": "orbitalrailcannonstrike.webp",
+      "success": true,
+      "message": "OK (2242 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/orbitalrailcannonstrike.webp"
+    },
+    {
+      "name": "orbitalsmokestrike.webp",
+      "success": true,
+      "message": "OK (2376 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/orbitalsmokestrike.webp"
+    },
+    {
+      "name": "orbitalwalkingbarrage.webp",
+      "success": true,
+      "message": "OK (1888 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/orbitalwalkingbarrage.webp"
+    },
+    {
+      "name": "p2peacemaker.webp",
+      "success": true,
+      "message": "OK (12100 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/p2peacemaker.webp"
+    },
+    {
+      "name": "p4senator.webp",
+      "success": true,
+      "message": "OK (5890 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/p4senator.webp"
+    },
+    {
+      "name": "p11stimpistol.webp",
+      "success": true,
+      "message": "OK (8834 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/p11stimpistol.webp"
+    },
+    {
+      "name": "p19redeemer.webp",
+      "success": true,
+      "message": "OK (6016 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/p19redeemer.webp"
+    },
+    {
+      "name": "p72crisper.webp",
+      "success": true,
+      "message": "OK (14430 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/p72crisper.webp"
+    },
+    {
+      "name": "p113verdict.webp",
+      "success": true,
+      "message": "OK (11138 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/p113verdict.webp"
+    },
+    {
+      "name": "plas1scorcher.webp",
+      "success": true,
+      "message": "OK (14788 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/plas1scorcher.webp"
+    },
+    {
+      "name": "plas15loyalist.webp",
+      "success": true,
+      "message": "OK (26380 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/plas15loyalist.webp"
+    },
+    {
+      "name": "plas39acceleratorrifle.webp",
+      "success": true,
+      "message": "OK (10932 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/plas39acceleratorrifle.webp"
+    },
+    {
+      "name": "plas101purifier.webp",
+      "success": true,
+      "message": "OK (13562 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/plas101purifier.webp"
+    },
+    {
+      "name": "r36eruptor.webp",
+      "success": true,
+      "message": "OK (10984 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/r36eruptor.webp"
+    },
+    {
+      "name": "r63csdiligencecountersniper.webp",
+      "success": true,
+      "message": "OK (8948 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/r63csdiligencecountersniper.webp"
+    },
+    {
+      "name": "r63diligence.webp",
+      "success": true,
+      "message": "OK (9110 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/r63diligence.webp"
+    },
+    {
+      "name": "r2124constitution.webp",
+      "success": true,
+      "message": "OK (5610 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/r2124constitution.webp"
+    },
+    {
+      "name": "rl77airburstrocketlauncher.webp",
+      "success": true,
+      "message": "OK (2194 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/rl77airburstrocketlauncher.webp"
+    },
+    {
+      "name": "rocketsentry.webp",
+      "success": true,
+      "message": "OK (1250 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/rocketsentry.webp"
+    },
+    {
+      "name": "rs422railgun.webp",
+      "success": true,
+      "message": "OK (1074 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/rs422railgun.webp"
+    },
+    {
+      "name": "sg8ppunisherplasma.webp",
+      "success": true,
+      "message": "OK (11278 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/sg8ppunisherplasma.webp"
+    },
+    {
+      "name": "sg8punisher.webp",
+      "success": true,
+      "message": "OK (11358 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/sg8punisher.webp"
+    },
+    {
+      "name": "sg8sslugger.webp",
+      "success": true,
+      "message": "OK (12282 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/sg8sslugger.webp"
+    },
+    {
+      "name": "sg20halt.webp",
+      "success": true,
+      "message": "OK (6796 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/sg20halt.webp"
+    },
+    {
+      "name": "sg22bushwhacker.webp",
+      "success": true,
+      "message": "OK (7366 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/sg22bushwhacker.webp"
+    },
+    {
+      "name": "sg225breaker.webp",
+      "success": true,
+      "message": "OK (12714 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/sg225breaker.webp"
+    },
+    {
+      "name": "sg225iebreakerincendiary.webp",
+      "success": true,
+      "message": "OK (16252 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/sg225iebreakerincendiary.webp"
+    },
+    {
+      "name": "sg225spbreakerspraynpray.webp",
+      "success": true,
+      "message": "OK (13492 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/sg225spbreakerspraynpray.webp"
+    },
+    {
+      "name": "sg451cookout.webp",
+      "success": true,
+      "message": "OK (13760 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/sg451cookout.webp"
+    },
+    {
+      "name": "sh20ballisticshieldbackpack.webp",
+      "success": true,
+      "message": "OK (1040 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/sh20ballisticshieldbackpack.webp"
+    },
+    {
+      "name": "sh20shieldgeneratorpack.webp",
+      "success": true,
+      "message": "OK (1148 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/sh20shieldgeneratorpack.webp"
+    },
+    {
+      "name": "sh51directionalshield.webp",
+      "success": true,
+      "message": "OK (1208 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/sh51directionalshield.webp"
+    },
+    {
+      "name": "shieldgeneratorrelay.webp",
+      "success": true,
+      "message": "OK (1098 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/shieldgeneratorrelay.webp"
+    },
+    {
+      "name": "smg32reprimand.webp",
+      "success": true,
+      "message": "OK (8836 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/smg32reprimand.webp"
+    },
+    {
+      "name": "smg37defender.webp",
+      "success": true,
+      "message": "OK (10636 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/smg37defender.webp"
+    },
+    {
+      "name": "smg72pummeler.webp",
+      "success": true,
+      "message": "OK (11064 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/smg72pummeler.webp"
+    },
+    {
+      "name": "sta11smg.webp",
+      "success": true,
+      "message": "OK (10068 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/sta11smg.webp"
+    },
+    {
+      "name": "sta52assaultrifle.webp",
+      "success": true,
+      "message": "OK (11068 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/sta52assaultrifle.webp"
+    },
+    {
+      "name": "staminaenhancement.webp",
+      "success": true,
+      "message": "OK (13960 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/staminaenhancement.webp"
+    },
+    {
+      "name": "teslatower.webp",
+      "success": true,
+      "message": "OK (1190 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/teslatower.webp"
+    },
+    {
+      "name": "tx41sterilizer.webp",
+      "success": true,
+      "message": "OK (1844 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/tx41sterilizer.webp"
+    },
+    {
+      "name": "uavrecon.webp",
+      "success": true,
+      "message": "OK (15548 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/uavrecon.webp"
+    },
+    {
+      "name": "vitalityenhancement.webp",
+      "success": true,
+      "message": "OK (14160 bytes)",
+      "url": "https://cdn.jsdelivr.net/gh/Selenestica/image-helldivers2@main/public/images/vitalityenhancement.webp"
+    }
+  ]
+}

@@ -1,0 +1,1772 @@
+{
+  "_metadata": {
+    "version": "1.0.0",
+    "description": "星球与星区数据 - 包含所有星球的生物群系、环境条件、所属阵营和关联区域",
+    "updated": "2026-07-28",
+    "wikiUrl": "https://helldivers.wiki.gg/wiki/Planets_and_Sectors"
+  },
+  "星区": {
+    "akira": {
+      "名称": "明治安田星区",
+      "英文名": "Akira Sector",
+      "星球列表": ["alaraph", "alathfar-xi", "asperoth-prime", "keid", "andar", "oasis", "genesis-prime", "hydrobius", "khandark", "karlia", "shete", "calypso"]
+    },
+    "alstrad": {
+      "名称": "阿尔斯特拉星区",
+      "英文名": "Alstrad Sector",
+      "星球列表": ["kraz", "kneth-port", "klaka-5", "leng-secundus", "bunda-secundus", "brink-2", "botein", "spherion", "osupsam"]
+    },
+    "altus": {
+      "名称": "阿尔图斯星区",
+      "英文名": "Altus Sector",
+      "星球列表": ["pilen-v", "new-haven", "widows-harbor", "klen-dahth-ii", "pathfinder-v"]
+    },
+    "andromeda": {
+      "名称": "仙女座星区",
+      "英文名": "Andromeda Sector",
+      "星球列表": ["charbal-vii", "charon-prime", "martale", "matar-bay", "marfark", "bekvam-iii", "julheim", "mort", "choepessa-iv", "choohe", "meissa", "aesir-pass"]
+    },
+    "arturion": {
+      "名称": "阿图里安星区",
+      "英文名": "Arturion Sector",
+      "星球列表": ["deneb-secundus", "mortax-prime", "kirrik", "arkturus", "wilford-station", "pioneer-ii", "electra-bay"]
+    },
+    "barnard": {
+      "名称": "巴纳德星区",
+      "英文名": "Barnard Sector",
+      "星球列表": ["darrowsport", "forskogur-ii", "hydrofall-prime", "marre-iv", "veil", "midasburg"]
+    },
+    "borgus": {
+      "名称": "博格斯星区",
+      "英文名": "Borgus Sector",
+      "星球列表": ["ursica-xi", "achird-iii", "darius-ii", "achernar-secundus", "inari", "acrab-xi", "turing", "phact-bay", "acamar-iv", "gar-haren", "acrux-ix"]
+    },
+    "cancri": {
+      "名称": "巨蟹座星区",
+      "英文名": "Cancri Sector",
+      "星球列表": ["fort-sanctuary", "seyshel-beach", "effluvia", "cerberus-iiic", "prosperity-falls", "eukoria", "kerth-secundus", "myrium", "solghast", "parsh"]
+    },
+    "cantolus": {
+      "名称": "坎托卢斯星区",
+      "英文名": "Cantolus Sector",
+      "星球列表": ["kelvinor", "martyrs-bay", "freedom-peak", "viridia-prime", "obari", "emorath", "diluvia", "baldrick-prime"]
+    },
+    "celeste": {
+      "名称": "塞莱斯特星区",
+      "英文名": "Celeste Sector",
+      "星球列表": ["meridia", "slif", "moradesh", "ivis", "krakatwo", "nublaria-i", "alta-v", "volterra", "veld", "crucible"]
+    }
+  },
+  "星球": {
+    "alaraph": {
+      "名称": "阿拉夫",
+      "英文名": "Alaraph",
+      "所属星区": "akira",
+      "生物群系": {
+        "中文名": "死亡之地",
+        "英文名": "Deadlands"
+      },
+      "环境条件": ["浓雾"],
+      "环境条件英文名": ["Thick Fog"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": ["City PERMACURIS", "City HANGAR 6"],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Alaraph",
+      "图片": "alaraph.png",
+      "关联星球": ["oasis", "genesis-prime", "alathfar-xi", "hydrobius"]
+    },
+    "alathfar-xi": {
+      "名称": "阿拉斯发十一号",
+      "英文名": "Alathfar XI",
+      "所属星区": "akira",
+      "生物群系": {
+        "中文名": "冰冷冰川",
+        "英文名": "Icy Glaciers"
+      },
+      "环境条件": ["极寒", "暴风雪"],
+      "环境条件英文名": ["Extreme Cold", "Blizzards"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": ["City UNNAMED", "Town WORKSONG", "MegaCity SEVERITY"],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Alathfar_XI",
+      "图片": "alathfar-xi.png",
+      "关联星球": ["alaraph", "andar", "karlia"]
+    },
+    "asperoth-prime": {
+      "名称": "阿斯佩罗斯主星",
+      "英文名": "Asperoth Prime",
+      "所属星区": "akira",
+      "生物群系": {
+        "中文名": "基础沼泽",
+        "英文名": "Basic Swamp"
+      },
+      "环境条件": ["暴雨"],
+      "环境条件英文名": ["Rainstorms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": ["City ASPEN HILLS", "City MEGACORPUS"],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Asperoth_Prime",
+      "图片": "asperoth-prime.png",
+      "关联星球": ["khandark", "andar", "keid"]
+    },
+    "keid": {
+      "名称": "凯德",
+      "英文名": "Keid",
+      "所属星区": "akira",
+      "生物群系": {
+        "中文名": "沙漠沙丘",
+        "英文名": "Desert Dunes"
+      },
+      "环境条件": ["酷热", "沙尘暴"],
+      "环境条件英文名": ["Intense Heat", "Sandstorms"],
+      "所属阵营": {
+        "中文名": "光能族",
+        "英文名": "Illuminate"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Keid",
+      "图片": "keid.png",
+      "关联星球": ["asperoth-prime", "karlia", "shete"]
+    },
+    "andar": {
+      "名称": "安达",
+      "英文名": "Andar",
+      "所属星区": "akira",
+      "生物群系": {
+        "中文名": "冻原",
+        "英文名": "Tundra"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": ["MegaCity NEW TOKYO"],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Andar",
+      "图片": "andar.png",
+      "关联星球": ["calypso", "alathfar-xi", "asperoth-prime"]
+    },
+    "oasis": {
+      "名称": "绿洲",
+      "英文名": "Oasis",
+      "所属星区": "akira",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Oasis",
+      "图片": "oasis.png",
+      "关联星球": ["alaraph"]
+    },
+    "genesis-prime": {
+      "名称": "创世纪主星",
+      "英文名": "Genesis Prime",
+      "所属星区": "akira",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Genesis_Prime",
+      "图片": "genesis-prime.png",
+      "关联星球": ["alaraph"]
+    },
+    "hydrobius": {
+      "名称": "海生生物",
+      "英文名": "Hydrobius",
+      "所属星区": "akira",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Hydrobius",
+      "图片": "hydrobius.png",
+      "关联星球": ["alaraph"]
+    },
+    "khandark": {
+      "名称": "汉达克",
+      "英文名": "Khandark",
+      "所属星区": "akira",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Khandark",
+      "图片": "khandark.png",
+      "关联星球": ["asperoth-prime"]
+    },
+    "karlia": {
+      "名称": "卡利亚",
+      "英文名": "Karlia",
+      "所属星区": "akira",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Karlia",
+      "图片": "karlia.png",
+      "关联星球": ["alathfar-xi", "keid"]
+    },
+    "shete": {
+      "名称": "谢特",
+      "英文名": "Shete",
+      "所属星区": "akira",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "光能族",
+        "英文名": "Illuminate"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Shete",
+      "图片": "shete.png",
+      "关联星球": ["keid"]
+    },
+    "calypso": {
+      "名称": "卡利普索",
+      "英文名": "Calypso",
+      "所属星区": "akira",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Calypso",
+      "图片": "calypso.png",
+      "关联星球": ["andar"]
+    },
+    "kraz": {
+      "名称": "克拉兹",
+      "英文名": "Kraz",
+      "所属星区": "alstrad",
+      "生物群系": {
+        "中文名": "岩石峡谷",
+        "英文名": "Rocky Canyons"
+      },
+      "环境条件": ["地震"],
+      "环境条件英文名": ["Tremors"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Kraz",
+      "图片": "kraz.png",
+      "关联星球": ["leng-secundus", "bunda-secundus"]
+    },
+    "kneth-port": {
+      "名称": "克内斯港",
+      "英文名": "Kneth Port",
+      "所属星区": "alstrad",
+      "生物群系": {
+        "中文名": "烧焦的沼泽",
+        "英文名": "Scorched Moor"
+      },
+      "环境条件": ["酷热", "火焰龙卷风"],
+      "环境条件英文名": ["Intense Heat", "Fire Tornados"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Kneth_Port",
+      "图片": "kneth-port.png",
+      "关联星球": ["brink-2", "klaka-5", "botein", "spherion"]
+    },
+    "klaka-5": {
+      "名称": "卡拉卡五号",
+      "英文名": "Klaka 5",
+      "所属星区": "alstrad",
+      "生物群系": {
+        "中文名": "闹鬼沼泽",
+        "英文名": "Haunted Swamp"
+      },
+      "环境条件": ["浓雾"],
+      "环境条件英文名": ["Thick Fog"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Klaka_5",
+      "图片": "klaka-5.png",
+      "关联星球": ["leng-secundus", "osupsam", "kneth-port"]
+    },
+    "leng-secundus": {
+      "名称": "冷星二号",
+      "英文名": "Leng Secundus",
+      "所属星区": "alstrad",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Leng_Secundus",
+      "图片": "leng-secundus.png",
+      "关联星球": ["kraz", "klaka-5"]
+    },
+    "bunda-secundus": {
+      "名称": "本达二号",
+      "英文名": "Bunda Secundus",
+      "所属星区": "alstrad",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Bunda_Secundus",
+      "图片": "bunda-secundus.png",
+      "关联星球": ["kraz"]
+    },
+    "brink-2": {
+      "名称": "布林克二号",
+      "英文名": "Brink-2",
+      "所属星区": "alstrad",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Brink-2",
+      "图片": "brink-2.png",
+      "关联星球": ["kneth-port"]
+    },
+    "botein": {
+      "名称": "博泰因",
+      "英文名": "Botein",
+      "所属星区": "alstrad",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Botein",
+      "图片": "botein.png",
+      "关联星球": ["kneth-port"]
+    },
+    "spherion": {
+      "名称": "斯费里翁",
+      "英文名": "Spherion",
+      "所属星区": "alstrad",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Spherion",
+      "图片": "spherion.png",
+      "关联星球": ["kneth-port"]
+    },
+    "osupsam": {
+      "名称": "奥苏普萨姆",
+      "英文名": "Osupsam",
+      "所属星区": "alstrad",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Osupsam",
+      "图片": "osupsam.png",
+      "关联星球": ["klaka-5"]
+    },
+    "pilen-v": {
+      "名称": "皮伦五号",
+      "英文名": "Pilen V",
+      "所属星区": "altus",
+      "生物群系": {
+        "中文名": "沙漠悬崖",
+        "英文名": "Desert Cliffs"
+      },
+      "环境条件": ["酷热", "地震"],
+      "环境条件英文名": ["Intense Heat", "Tremors"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Pilen_V",
+      "图片": "pilen-v.png",
+      "关联星球": []
+    },
+    "new-haven": {
+      "名称": "新港湾",
+      "英文名": "New Haven",
+      "所属星区": "altus",
+      "生物群系": {
+        "中文名": "离子丛林",
+        "英文名": "Ionic Jungle"
+      },
+      "环境条件": ["离子风暴"],
+      "环境条件英文名": ["Ion Storms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/New_Haven",
+      "图片": "new-haven.png",
+      "关联星球": []
+    },
+    "widows-harbor": {
+      "名称": "寡妇港",
+      "英文名": "Widow's Harbor",
+      "所属星区": "altus",
+      "生物群系": {
+        "中文名": "月球",
+        "英文名": "Moon"
+      },
+      "环境条件": ["极寒", "流星雨"],
+      "环境条件英文名": ["Extreme Cold", "Meteor Storms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Widows_Harbor",
+      "图片": "widows-harbor.png",
+      "关联星球": []
+    },
+    "klen-dahth-ii": {
+      "名称": "克伦比达二世",
+      "英文名": "Klen Dahth II",
+      "所属星区": "altus",
+      "生物群系": {
+        "中文名": "沙漠沙丘",
+        "英文名": "Desert Dunes"
+      },
+      "环境条件": ["酷热", "沙尘暴"],
+      "环境条件英文名": ["Intense Heat", "Sandstorms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Klen_Dahth_II",
+      "图片": "klen-dahth-ii.png",
+      "关联星球": []
+    },
+    "pathfinder-v": {
+      "名称": "探路者五号",
+      "英文名": "Pathfinder V",
+      "所属星区": "altus",
+      "生物群系": {
+        "中文名": "平原",
+        "英文名": "Plains"
+      },
+      "环境条件": ["暴雨"],
+      "环境条件英文名": ["Rainstorms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Pathfinder_V",
+      "图片": "pathfinder-v.png",
+      "关联星球": []
+    },
+    "charbal-vii": {
+      "名称": "查巴尔七号",
+      "英文名": "Charbal-VII",
+      "所属星区": "andromeda",
+      "生物群系": {
+        "中文名": "酸性荒地",
+        "英文名": "Acidic Badlands"
+      },
+      "环境条件": ["酸雨"],
+      "环境条件英文名": ["Acid Storms"],
+      "所属阵营": {
+        "中文名": "机器人",
+        "英文名": "Automatons"
+      },
+      "关联区域": ["Class 1 Megafactory UTOPIA VAREN"],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Charbal-VII",
+      "图片": "charbal-vii.png",
+      "关联星球": ["charon-prime", "julheim", "mort", "choepessa-iv"]
+    },
+    "charon-prime": {
+      "名称": "卡戎主星",
+      "英文名": "Charon Prime",
+      "所属星区": "andromeda",
+      "生物群系": {
+        "中文名": "离子红境",
+        "英文名": "Ionic Crimson"
+      },
+      "环境条件": ["离子风暴"],
+      "环境条件英文名": ["Ion Storms"],
+      "所属阵营": {
+        "中文名": "机器人",
+        "英文名": "Automatons"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Charon_Prime",
+      "图片": "charon-prime.png",
+      "关联星球": ["bekvam-iii", "charbal-vii", "choepessa-iv", "martale"]
+    },
+    "martale": {
+      "名称": "马塔莱",
+      "英文名": "Martale",
+      "所属星区": "andromeda",
+      "生物群系": {
+        "中文名": "冻原",
+        "英文名": "Tundra"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "机器人",
+        "英文名": "Automatons"
+      },
+      "关联区域": ["Settlement SONGGUO CUN", "City XIN FUZHOU"],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Martale",
+      "图片": "martale.png",
+      "关联星球": ["charon-prime", "marfark", "matar-bay"]
+    },
+    "matar-bay": {
+      "名称": "马塔尔湾",
+      "英文名": "Matar Bay",
+      "所属星区": "andromeda",
+      "生物群系": {
+        "中文名": "平原",
+        "英文名": "Plains"
+      },
+      "环境条件": ["暴雨"],
+      "环境条件英文名": ["Rainstorms"],
+      "所属阵营": {
+        "中文名": "机器人",
+        "英文名": "Automatons"
+      },
+      "关联区域": ["City PARRHESIA", "Town ISEGORIA"],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Matar_Bay",
+      "图片": "matar-bay.png",
+      "关联星球": ["marfark", "choohe", "martale", "meissa"]
+    },
+    "marfark": {
+      "名称": "马法克",
+      "英文名": "Marfark",
+      "所属星区": "andromeda",
+      "生物群系": {
+        "中文名": "冰冷冰川",
+        "英文名": "Icy Glaciers"
+      },
+      "环境条件": ["暴风雪", "极寒"],
+      "环境条件英文名": ["Blizzards", "Extreme Cold"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": ["Class 1 Megafactory TECHNOLOCKIA ALLATEED"],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Marfark",
+      "图片": "marfark.png",
+      "关联星球": ["bekvam-iii", "aesir-pass", "martale", "matar-bay"]
+    },
+    "bekvam-iii": {
+      "名称": "贝克瓦姆三号",
+      "英文名": "Bekvam III",
+      "所属星区": "andromeda",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "机器人",
+        "英文名": "Automatons"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Bekvam_III",
+      "图片": "bekvam-iii.png",
+      "关联星球": ["charon-prime", "marfark"]
+    },
+    "julheim": {
+      "名称": "尤尔海姆",
+      "英文名": "Julheim",
+      "所属星区": "andromeda",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "机器人",
+        "英文名": "Automatons"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Julheim",
+      "图片": "julheim.png",
+      "关联星球": ["charbal-vii"]
+    },
+    "mort": {
+      "名称": "莫特",
+      "英文名": "Mort",
+      "所属星区": "andromeda",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "机器人",
+        "英文名": "Automatons"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Mort",
+      "图片": "mort.png",
+      "关联星球": ["charbal-vii"]
+    },
+    "choepessa-iv": {
+      "名称": "乔佩萨四号",
+      "英文名": "Choepessa IV",
+      "所属星区": "andromeda",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "机器人",
+        "英文名": "Automatons"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Choepessa_IV",
+      "图片": "choepessa-iv.png",
+      "关联星球": ["charbal-vii", "charon-prime"]
+    },
+    "choohe": {
+      "名称": "丘赫",
+      "英文名": "Choohe",
+      "所属星区": "andromeda",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "机器人",
+        "英文名": "Automatons"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Choohe",
+      "图片": "choohe.png",
+      "关联星球": ["matar-bay"]
+    },
+    "meissa": {
+      "名称": "梅萨",
+      "英文名": "Meissa",
+      "所属星区": "andromeda",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "机器人",
+        "英文名": "Automatons"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Meissa",
+      "图片": "meissa.png",
+      "关联星球": ["matar-bay"]
+    },
+    "aesir-pass": {
+      "名称": "艾瑟尔通道",
+      "英文名": "Aesir Pass",
+      "所属星区": "andromeda",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Aesir_Pass",
+      "图片": "aesir-pass.png",
+      "关联星球": ["marfark"]
+    },
+    "deneb-secundus": {
+      "名称": "天津二二号",
+      "英文名": "Deneb Secundus",
+      "所属星区": "arturion",
+      "生物群系": {
+        "中文名": "墓地",
+        "英文名": "Boneyard"
+      },
+      "环境条件": ["极寒"],
+      "环境条件英文名": ["Extreme Cold"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Deneb_Secundus",
+      "图片": "deneb-secundus.png",
+      "关联星球": []
+    },
+    "mortax-prime": {
+      "名称": "莫塔克斯主星",
+      "英文名": "Mortax Prime",
+      "所属星区": "arturion",
+      "生物群系": {
+        "中文名": "沙漠悬崖",
+        "英文名": "Desert Cliffs"
+      },
+      "环境条件": ["酷热", "地震"],
+      "环境条件英文名": ["Intense Heat", "Tremors"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Mortax_Prime",
+      "图片": "mortax-prime.png",
+      "关联星球": []
+    },
+    "kirrik": {
+      "名称": "基里克",
+      "英文名": "Kirrik",
+      "所属星区": "arturion",
+      "生物群系": {
+        "中文名": "火山丛林",
+        "英文名": "Volcanic Jungle"
+      },
+      "环境条件": ["暴雨", "火山活动"],
+      "环境条件英文名": ["Rainstorms", "Volcanic Activity"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Kirrik",
+      "图片": "kirrik.png",
+      "关联星球": []
+    },
+    "arkturus": {
+      "名称": "阿克图鲁斯",
+      "英文名": "Arkturus",
+      "所属星区": "arturion",
+      "生物群系": {
+        "中文名": "冰冷冰川",
+        "英文名": "Icy Glaciers"
+      },
+      "环境条件": ["暴风雪", "极寒"],
+      "环境条件英文名": ["Blizzards", "Extreme Cold"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Arkturus",
+      "图片": "arkturus.png",
+      "关联星球": []
+    },
+    "wilford-station": {
+      "名称": "威尔福德站",
+      "英文名": "Wilford Station",
+      "所属星区": "arturion",
+      "生物群系": {
+        "中文名": "酸性荒地",
+        "英文名": "Acidic Badlands"
+      },
+      "环境条件": ["酸雨"],
+      "环境条件英文名": ["Acid Storms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Wilford_Station",
+      "图片": "wilford-station.png",
+      "关联星球": []
+    },
+    "pioneer-ii": {
+      "名称": "先锋二号",
+      "英文名": "Pioneer II",
+      "所属星区": "arturion",
+      "生物群系": {
+        "中文名": "岩石峡谷",
+        "英文名": "Rocky Canyons"
+      },
+      "环境条件": ["地震"],
+      "环境条件英文名": ["Tremors"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Pioneer_II",
+      "图片": "pioneer-ii.png",
+      "关联星球": []
+    },
+    "electra-bay": {
+      "名称": "伊莱克特拉湾",
+      "英文名": "Electra Bay",
+      "所属星区": "arturion",
+      "生物群系": {
+        "中文名": "平原",
+        "英文名": "Plains"
+      },
+      "环境条件": ["暴雨"],
+      "环境条件英文名": ["Rainstorms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Electra_Bay",
+      "图片": "electra-bay.png",
+      "关联星球": []
+    },
+    "darrowsport": {
+      "名称": "达罗斯波特",
+      "英文名": "Darrowsport",
+      "所属星区": "barnard",
+      "生物群系": {
+        "中文名": "酸性荒地",
+        "英文名": "Acidic Badlands"
+      },
+      "环境条件": ["酸雨"],
+      "环境条件英文名": ["Acid Storms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Darrowsport",
+      "图片": "darrowsport.png",
+      "关联星球": []
+    },
+    "forskogur-ii": {
+      "名称": "福恩斯科格二号",
+      "英文名": "Fornskogur II",
+      "所属星区": "barnard",
+      "生物群系": {
+        "中文名": "基础沼泽",
+        "英文名": "Basic Swamp"
+      },
+      "环境条件": ["暴雨"],
+      "环境条件英文名": ["Rainstorms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Fornskogur_II",
+      "图片": "forskogur-ii.png",
+      "关联星球": []
+    },
+    "hydrofall-prime": {
+      "名称": "海德罗福尔主星",
+      "英文名": "Hydrofall Prime",
+      "所属星区": "barnard",
+      "生物群系": {
+        "中文名": "岩石峡谷",
+        "英文名": "Rocky Canyons"
+      },
+      "环境条件": ["地震"],
+      "环境条件英文名": ["Tremors"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Hydrofall_Prime",
+      "图片": "hydrofall-prime.png",
+      "关联星球": []
+    },
+    "marre-iv": {
+      "名称": "马雷四号",
+      "英文名": "Marre IV",
+      "所属星区": "barnard",
+      "生物群系": {
+        "中文名": "烧焦的沼泽",
+        "英文名": "Scorched Moor"
+      },
+      "环境条件": ["火焰龙卷风", "酷热"],
+      "环境条件英文名": ["Fire Tornados", "Intense Heat"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Marre_IV",
+      "图片": "marre-iv.png",
+      "关联星球": []
+    },
+    "veil": {
+      "名称": "维尔",
+      "英文名": "Veil",
+      "所属星区": "barnard",
+      "生物群系": {
+        "中文名": "死亡之地",
+        "英文名": "Deadlands"
+      },
+      "环境条件": ["浓雾"],
+      "环境条件英文名": ["Thick Fog"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Veil",
+      "图片": "veil.png",
+      "关联星球": []
+    },
+    "midasburg": {
+      "名称": "米达斯堡",
+      "英文名": "Midasburg",
+      "所属星区": "barnard",
+      "生物群系": {
+        "中文名": "冻原",
+        "英文名": "Tundra"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Midasburg",
+      "图片": "midasburg.png",
+      "关联星球": []
+    },
+    "ursica-xi": {
+      "名称": "熊座十一号",
+      "英文名": "Ursica XI",
+      "所属星区": "borgus",
+      "生物群系": {
+        "中文名": "空灵丛林",
+        "英文名": "Ethereal Jungle"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": ["Town NEW KATHMANDU", "City PO'S RAVENNA"],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Ursica_XI",
+      "图片": "ursica-xi.png",
+      "关联星球": ["achernar-secundus", "inari", "achird-iii", "acrab-xi"]
+    },
+    "achird-iii": {
+      "名称": "阿切尔德三号",
+      "英文名": "Achird III",
+      "所属星区": "borgus",
+      "生物群系": {
+        "中文名": "岩石峡谷",
+        "英文名": "Rocky Canyons"
+      },
+      "环境条件": ["地震"],
+      "环境条件英文名": ["Tremors"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": ["Town TIMELY", "City APPROVAL CITY", "City OLD BRANCH"],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Achird_III",
+      "图片": "achird-iii.png",
+      "关联星球": ["ursica-xi", "turing", "darius-ii"]
+    },
+    "darius-ii": {
+      "名称": "大流士二号",
+      "英文名": "Darius II",
+      "所属星区": "borgus",
+      "生物群系": {
+        "中文名": "酸性荒地",
+        "英文名": "Acidic Badlands"
+      },
+      "环境条件": ["酸雨"],
+      "环境条件英文名": ["Acid Storms"],
+      "所属阵营": {
+        "中文名": "终结族",
+        "英文名": "Terminids"
+      },
+      "关联区域": ["City BUJU"],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Darius_II",
+      "图片": "darius-ii.png",
+      "关联星球": ["achernar-secundus", "achird-iii", "phact-bay", "acamar-iv"]
+    },
+    "achernar-secundus": {
+      "名称": "水蛇座二号",
+      "英文名": "Achernar Secundus",
+      "所属星区": "borgus",
+      "生物群系": {
+        "中文名": "平原",
+        "英文名": "Plains"
+      },
+      "环境条件": ["暴雨"],
+      "环境条件英文名": ["Rainstorms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": ["Town CURRENCY", "City NEW NEWTONVILLE", "City OL' OLDHAM"],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Achernar_Secundus",
+      "图片": "achernar-secundus.png",
+      "关联星球": ["gar-haren", "ursica-xi", "darius-ii", "acrux-ix"]
+    },
+    "inari": {
+      "名称": "稻荷",
+      "英文名": "Inari",
+      "所属星区": "borgus",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Inari",
+      "图片": "inari.png",
+      "关联星球": ["ursica-xi"]
+    },
+    "acrab-xi": {
+      "名称": "蝎子十一号",
+      "英文名": "Acrab XI",
+      "所属星区": "borgus",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Acrab_XI",
+      "图片": "acrab-xi.png",
+      "关联星球": ["ursica-xi"]
+    },
+    "turing": {
+      "名称": "图灵",
+      "英文名": "Turing",
+      "所属星区": "borgus",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Turing",
+      "图片": "turing.png",
+      "关联星球": ["achird-iii"]
+    },
+    "phact-bay": {
+      "名称": "法克特湾",
+      "英文名": "Phact Bay",
+      "所属星区": "borgus",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "终结族",
+        "英文名": "Terminids"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Phact_Bay",
+      "图片": "phact-bay.png",
+      "关联星球": ["darius-ii"]
+    },
+    "acamar-iv": {
+      "名称": "阿卡马四号",
+      "英文名": "Acamar IV",
+      "所属星区": "borgus",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "终结族",
+        "英文名": "Terminids"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Acamar_IV",
+      "图片": "acamar-iv.png",
+      "关联星球": ["darius-ii"]
+    },
+    "gar-haren": {
+      "名称": "加伦哈伦",
+      "英文名": "Gar Haren",
+      "所属星区": "borgus",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Gar_Haren",
+      "图片": "gar-haren.png",
+      "关联星球": ["achernar-secundus"]
+    },
+    "acrux-ix": {
+      "名称": "十字九号",
+      "英文名": "Acrux IX",
+      "所属星区": "borgus",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Acrux_IX",
+      "图片": "acrux-ix.png",
+      "关联星球": ["achernar-secundus"]
+    },
+    "fort-sanctuary": {
+      "名称": "圣所要塞",
+      "英文名": "Fort Sanctuary",
+      "所属星区": "cancri",
+      "生物群系": {
+        "中文名": "离子红境",
+        "英文名": "Ionic Crimson"
+      },
+      "环境条件": ["离子风暴"],
+      "环境条件英文名": ["Ion Storms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": ["MegaCity NEW YEARNING CITY"],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Fort_Sanctuary",
+      "图片": "fort-sanctuary.png",
+      "关联星球": ["seyshel-beach", "eukoria"]
+    },
+    "seyshel-beach": {
+      "名称": "塞舌尔海滩",
+      "英文名": "Seyshel Beach",
+      "所属星区": "cancri",
+      "生物群系": {
+        "中文名": "空灵丛林",
+        "英文名": "Ethereal Jungle"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": ["Town ACCOUNTANT GRAEBER", "Settlement BEACHVIEW", "City THE VILLAS", "MegaCity NEW ALEXANDRIA"],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Seyshel_Beach",
+      "图片": "seyshel-beach.png",
+      "关联星球": ["effluvia", "kerth-secundus", "fort-sanctuary", "myrium"]
+    },
+    "effluvia": {
+      "名称": "埃弗卢维亚",
+      "英文名": "Effluvia",
+      "所属星区": "cancri",
+      "生物群系": {
+        "中文名": "岩石峡谷",
+        "英文名": "Rocky Canyons"
+      },
+      "环境条件": ["地震"],
+      "环境条件英文名": ["Tremors"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Effluvia",
+      "图片": "effluvia.png",
+      "关联星球": ["seyshel-beach", "solghast", "parsh"]
+    },
+    "cerberus-iiic": {
+      "名称": "刻耳柏洛斯三号C",
+      "英文名": "Cerberus IIIc",
+      "所属星区": "cancri",
+      "生物群系": {
+        "中文名": "沙漠悬崖",
+        "英文名": "Desert Cliffs"
+      },
+      "环境条件": ["酷热", "地震"],
+      "环境条件英文名": ["Intense Heat", "Tremors"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Cerberus_IIIc",
+      "图片": "cerberus-iiic.png",
+      "关联星球": []
+    },
+    "prosperity-falls": {
+      "名称": "繁荣瀑布",
+      "英文名": "Prosperity Falls",
+      "所属星区": "cancri",
+      "生物群系": {
+        "中文名": "离子丛林",
+        "英文名": "Ionic Jungle"
+      },
+      "环境条件": ["离子风暴"],
+      "环境条件英文名": ["Ion Storms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Prosperity_Falls",
+      "图片": "prosperity-falls.png",
+      "关联星球": []
+    },
+    "eukoria": {
+      "名称": "尤科里亚",
+      "英文名": "Eukoria",
+      "所属星区": "cancri",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Eukoria",
+      "图片": "eukoria.png",
+      "关联星球": ["fort-sanctuary"]
+    },
+    "kerth-secundus": {
+      "名称": "克尔斯二号",
+      "英文名": "Kerth Secundus",
+      "所属星区": "cancri",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Kerth_Secundus",
+      "图片": "kerth-secundus.png",
+      "关联星球": ["seyshel-beach"]
+    },
+    "myrium": {
+      "名称": "米里乌姆",
+      "英文名": "Myrium",
+      "所属星区": "cancri",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Myrium",
+      "图片": "myrium.png",
+      "关联星球": ["seyshel-beach"]
+    },
+    "solghast": {
+      "名称": "索尔加斯特",
+      "英文名": "Solghast",
+      "所属星区": "cancri",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Solghast",
+      "图片": "solghast.png",
+      "关联星球": ["effluvia"]
+    },
+    "parsh": {
+      "名称": "帕什",
+      "英文名": "Parsh",
+      "所属星区": "cancri",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Parsh",
+      "图片": "parsh.png",
+      "关联星球": ["effluvia"]
+    },
+    "kelvinor": {
+      "名称": "开尔文诺",
+      "英文名": "Kelvinor",
+      "所属星区": "cantolus",
+      "生物群系": {
+        "中文名": "冰冷冰川",
+        "英文名": "Icy Glaciers"
+      },
+      "环境条件": ["暴风雪", "极寒"],
+      "环境条件英文名": ["Blizzards", "Extreme Cold"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Kelvinor",
+      "图片": "kelvinor.png",
+      "关联星球": []
+    },
+    "martyrs-bay": {
+      "名称": "烈士湾",
+      "英文名": "Martyr's Bay",
+      "所属星区": "cantolus",
+      "生物群系": {
+        "中文名": "墓地",
+        "英文名": "Boneyard"
+      },
+      "环境条件": ["极寒"],
+      "环境条件英文名": ["Extreme Cold"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Martyrs_Bay",
+      "图片": "martyrs-bay.png",
+      "关联星球": []
+    },
+    "freedom-peak": {
+      "名称": "自由峰",
+      "英文名": "Freedom Peak",
+      "所属星区": "cantolus",
+      "生物群系": {
+        "中文名": "离子红境",
+        "英文名": "Ionic Crimson"
+      },
+      "环境条件": ["离子风暴"],
+      "环境条件英文名": ["Ion Storms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Freedom_Peak",
+      "图片": "freedom-peak.png",
+      "关联星球": []
+    },
+    "viridia-prime": {
+      "名称": "维里迪亚主星",
+      "英文名": "Viridia Prime",
+      "所属星区": "cantolus",
+      "生物群系": {
+        "中文名": "沙漠沙丘",
+        "英文名": "Desert Dunes"
+      },
+      "环境条件": ["酷热", "沙尘暴"],
+      "环境条件英文名": ["Intense Heat", "Sandstorms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Viridia_Prime",
+      "图片": "viridia-prime.png",
+      "关联星球": ["obari", "emorath", "diluvia"]
+    },
+    "obari": {
+      "名称": "奥巴里",
+      "英文名": "Obari",
+      "所属星区": "cantolus",
+      "生物群系": {
+        "中文名": "平原",
+        "英文名": "Plains"
+      },
+      "环境条件": ["暴雨"],
+      "环境条件英文名": ["Rainstorms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Obari",
+      "图片": "obari.png",
+      "关联星球": ["baldrick-prime", "viridia-prime"]
+    },
+    "emorath": {
+      "名称": "埃莫拉斯",
+      "英文名": "Emorath",
+      "所属星区": "cantolus",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Emorath",
+      "图片": "emorath.png",
+      "关联星球": ["viridia-prime"]
+    },
+    "diluvia": {
+      "名称": "迪卢维亚",
+      "英文名": "Diluvia",
+      "所属星区": "cantolus",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Diluvia",
+      "图片": "diluvia.png",
+      "关联星球": ["viridia-prime"]
+    },
+    "baldrick-prime": {
+      "名称": "鲍德里克主星",
+      "英文名": "Baldrick Prime",
+      "所属星区": "cantolus",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Baldrick_Prime",
+      "图片": "baldrick-prime.png",
+      "关联星球": ["obari"]
+    },
+    "meridia": {
+      "名称": "梅里迪亚",
+      "英文名": "Meridia",
+      "所属星区": "celeste",
+      "生物群系": {
+        "中文名": "超级殖民地",
+        "英文名": "Supercolony"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Meridia",
+      "图片": "meridia.png",
+      "关联星球": []
+    },
+    "slif": {
+      "名称": "斯利夫",
+      "英文名": "Slif",
+      "所属星区": "celeste",
+      "生物群系": {
+        "中文名": "酸性荒地",
+        "英文名": "Acidic Badlands"
+      },
+      "环境条件": ["酸雨"],
+      "环境条件英文名": ["Acid Storms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Slif",
+      "图片": "slif.png",
+      "关联星球": ["alta-v", "krakatwo", "volterra", "veld"]
+    },
+    "moradesh": {
+      "名称": "莫拉德什",
+      "英文名": "Moradesh",
+      "所属星区": "celeste",
+      "生物群系": {
+        "中文名": "沙漠沙丘",
+        "英文名": "Desert Dunes"
+      },
+      "环境条件": ["酷热", "沙尘暴"],
+      "环境条件英文名": ["Intense Heat", "Sandstorms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Moradesh",
+      "图片": "moradesh.png",
+      "关联星球": []
+    },
+    "ivis": {
+      "名称": "艾维斯",
+      "英文名": "Ivis",
+      "所属星区": "celeste",
+      "生物群系": {
+        "中文名": "基础沼泽",
+        "英文名": "Basic Swamp"
+      },
+      "环境条件": ["暴雨"],
+      "环境条件英文名": ["Rainstorms"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Ivis",
+      "图片": "ivis.png",
+      "关联星球": []
+    },
+    "krakatwo": {
+      "名称": "克拉卡图",
+      "英文名": "Krakatwo",
+      "所属星区": "celeste",
+      "生物群系": {
+        "中文名": "墓地",
+        "英文名": "Boneyard"
+      },
+      "环境条件": ["极寒"],
+      "环境条件英文名": ["Extreme Cold"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Krakatwo",
+      "图片": "krakatwo.png",
+      "关联星球": ["nublaria-i", "slif", "crucible"]
+    },
+    "nublaria-i": {
+      "名称": "努布拉里亚一号",
+      "英文名": "Nublaria I",
+      "所属星区": "celeste",
+      "生物群系": {
+        "中文名": "闹鬼沼泽",
+        "英文名": "Haunted Swamp"
+      },
+      "环境条件": ["浓雾"],
+      "环境条件英文名": ["Thick Fog"],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Nublaria_I",
+      "图片": "nublaria-i.png",
+      "关联星球": ["krakatwo"]
+    },
+    "alta-v": {
+      "名称": "阿尔塔五号",
+      "英文名": "Alta V",
+      "所属星区": "celeste",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Alta_V",
+      "图片": "alta-v.png",
+      "关联星球": ["slif"]
+    },
+    "volterra": {
+      "名称": "沃尔泰拉",
+      "英文名": "Volterra",
+      "所属星区": "celeste",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Volterra",
+      "图片": "volterra.png",
+      "关联星球": ["slif"]
+    },
+    "veld": {
+      "名称": "费尔德",
+      "英文名": "Veld",
+      "所属星区": "celeste",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Veld",
+      "图片": "veld.png",
+      "关联星球": ["slif"]
+    },
+    "crucible": {
+      "名称": "坩埚",
+      "英文名": "Crucible",
+      "所属星区": "celeste",
+      "生物群系": {
+        "中文名": "未知",
+        "英文名": "Unknown"
+      },
+      "环境条件": [],
+      "环境条件英文名": [],
+      "所属阵营": {
+        "中文名": "超级地球",
+        "英文名": "Super Earth"
+      },
+      "关联区域": [],
+      "Wiki链接": "https://helldivers.wiki.gg/wiki/Crucible",
+      "图片": "crucible.png",
+      "关联星球": ["krakatwo"]
+    }
+  }
+}

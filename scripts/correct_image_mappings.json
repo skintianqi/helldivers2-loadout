@@ -1,0 +1,1024 @@
+{
+  "weapons": {
+    "AR-23 解放者": "AR-23 Liberator Primary Render.png",
+    "AR-23P 穿甲\"解放者\"": "AR-23P Liberator Penetrator Primary Render.png",
+    "AR-23C 震荡\"解放者\"": "AR-23C Liberator Concussive Primary Render.png",
+    "StA-52 突击步枪": "StA-52 Assault Rifle Primary Render.png",
+    "AR-32 安抚者": "AR-32 Pacifier Primary Render.png",
+    "AR-2 野狼": "AR-2 Coyote Primary Render.png",
+    "MA5C 突击步枪": "MA5C Assault Rifle Primary Render.png",
+    "AR-23A \"解放者\"卡宾枪": "AR-23A Liberator Carbine Primary Render.png",
+    "AR-61 肉锤": "AR-61 Tenderizer Primary Render.png",
+    "BR-14 审判者": "BR-14 Adjudicator Primary Render.png",
+    "AR/GL-21 幺二": "AR-GL-21 One Two Primary Render.png",
+    "AR-59 消音器": "AR-59 Suppressor Primary Render.png",
+    "R-2124 宪法": "R-2124 Constitution Primary Render.png",
+    "R-63 勤勉": "R-63 Diligence Primary Render.png",
+    "R-63CS 反狙击\"勤勉\"": "R-63CS Diligence Counter Sniper Primary Render.png",
+    "R-72 审查官": "R-72 Censor Primary Render.png",
+    "R-4 鬣狗": "R-4 Hyena Primary Render.png",
+    "MP-98 骑士": "MP-98 Knight Primary Render.png",
+    "StA-11 冲锋枪": "StA-11 SMG Primary Render.png",
+    "SMG-32 训斥": "SMG-32 Reprimand Primary Render.png",
+    "SMG-37 防卫者": "SMG-37 Defender Primary Render.png",
+    "SMG-72 暴击斗士": "SMG-72 Pummeler Primary Render.png",
+    "SMG-203 英勇无畏": "SMG-203 Gallant Primary Render.png",
+    "SG-8 制裁者": "SG-8 Punisher Primary Render.png",
+    "SG-8S 重炮手": "SG-8S Slugger Primary Render.png",
+    "SG-20 止息": "SG-20 Halt Primary Render.png",
+    "SG-451 野炊": "SG-451 Cookout Primary Render.png",
+    "DBS-2 双重自由": "DBS-2 Shotgun Primary Render.png",
+    "M90A 霰弹枪": "M90A Shotgun Primary Render.png",
+    "SG-225 破裂者": "SG-225 Breaker Primary Render.png",
+    "SG-225SP 千发百中\"破裂者\"": "SG-225SP Breaker Spray&Pray Primary Render.png",
+    "SG-225IE 高燃\"破裂者\"": "SG-225IE Breaker Incendiary Primary Render.png",
+    "CB-9 爆燃弩": "CB-9 Exploding Crossbow Primary Render.png",
+    "R-36 爆裂铳": "R-36 Eruptor Primary Render.png",
+    "SG-8P 等离子\"制裁者\"": "SG-8P Punisher Plasma Primary Render.png",
+    "PLAS-39 加速步枪": "PLAS-39 Accelerator Rifle Primary Render.png",
+    "ARC-12 雷霆": "ARC-12 Blitzer Primary Render.png",
+    "LAS-5 长柄镰": "LAS-5 Scythe Primary Render.png",
+    "LAS-16 镰刀": "LAS-16 Sickle Primary Render.png",
+    "LAS-17 双刃镰刀": "LAS-17 Double-Edge Sickle Primary Render.png",
+    "PLAS-1 焦土": "PLAS-1 Scorcher Primary Render.png",
+    "PLAS-101 净化者": "PLAS-101 Purifier Primary Render.png",
+    "LAS-13 \"三叉戟\"": "LAS-13 Trident Primary Render.png",
+    "VG-70 变数": "VG-70 Variable Primary Render.png",
+    "FLAM-66 火炬手": "FLAM-66 Torcher Primary Render.png",
+    "JAR-5 主宰": "JAR-5 Dominator Primary Render.png",
+    "P-92 法令": "P-92 Warrant Secondary Render.png",
+    "P-2 和平制造者": "P-2 Peacemaker Secondary Render.png",
+    "P-19 救世主": "P-19 Redeemer Secondary Render.png",
+    "P-113 裁决": "P-113 Verdict Secondary Render.png",
+    "M6C/特种作战 手枪": "M6C SOCOM Pistol Secondary Render.png",
+    "P-4 参议员": "P-4 Senator Secondary Render.png",
+    "CQC-19 眩晕长矛": "CQC-19 Stun Lance Secondary Render.png",
+    "CQC-30 眩晕短棍": "CQC-30 Stun Baton Secondary Render.png",
+    "CQC-73 堑壕工具": "CQC-73 Entrenchment Tool Secondary Render.png",
+    "CQC-42 砍刀": "CQC Machete-Scabbard Render.png",
+    "P-11 治疗剂手枪": "P-11 Stim Pistol Secondary Render.png",
+    "SG-22 游击兵": "SG-22 Bushwhacker Secondary Render.png",
+    "LAS-58 猛爪": "LAS-58 Talon Secondary Render.png",
+    "P-72 迅击": "P-72 Crisper Secondary Render.png",
+    "GP-31 榴弹手枪": "GP-31 Grenade Pistol Secondary Render.png",
+    "LAS-7 匕首": "LAS-7 Dagger Secondary Render.png",
+    "GP-20 最后通牒": "GP-20 Ultimatum Secondary Render.png",
+    "PLAS-15 忠诚者": "PLAS-15 Loyalist Secondary Render.png",
+    "P-35 思想改造": "P-35 Re-Educator Secondary Render.png",
+    "P-33 制导手枪": "P-33 Missile Pistol Secondary Render.png",
+    "TED-63 炸药": "TED-63 Dynamite Throwable Render.png",
+    "G-6 破片弹": "G-6 Frag Throwable Render.png",
+    "G-12 高爆弹": "G-12 High Explosive Throwable Render.png",
+    "G-10 燃烧弹": "G-10 Incendiary Throwable Render.png",
+    "G-7 菠萝": "G-7 Pineapple Throwable Render.png",
+    "G-16 冲击弹": "G-16 Impact Throwable Render.png",
+    "G-13 燃烧冲击弹": "G-13 Incendiary Impact Throwable Render.png",
+    "G-23 眩晕弹": "G-23 Stun Throwable Render.png",
+    "G-4 毒气榴弹": "G-4 Gas Throwable Render.png",
+    "G-50 寻踪者": "G-50 Seeker Throwable Render.png",
+    "G-3 烟雾弹": "G-3 Smoke Throwable Render.png",
+    "G-123 铂热弹": "G-123 Thermite Throwable Render.png",
+    "K-2 飞刀": "K-2 Throwing Knife Throwable Render.png",
+    "G-142 烟花术": "G-142 Pyrotech Throwable Render.png",
+    "G-109 海胆": "G-109 Urchin Throwable Render.png",
+    "G-31 电弧": "G-31 ARC Throwable Render.png",
+    "TM-1 诱饵地雷": "TM-1 Lure Mine Throwable Render.png",
+    "G-89 烟幕": "G-89 Smokescreen Throwable Render.png",
+    "G/SH-39 盾雷": "G-SH-39 Shield Throwable Render.png",
+    "G-48 千兆级榴弹": "G-48 Giga Grenade Throwable Render.png"
+  },
+  "stratagems": {
+    "轨道精准攻击": "Orbital Precision Strike Stratagem Icon Background.svg",
+    "轨道加特林火力网": "Orbital Gatling Barrage Stratagem Icon Background.svg",
+    "轨道毒气攻击": "Orbital Gas Strike Stratagem Icon Background.svg",
+    "轨道120MM高爆弹火力网": "Orbital 120mm HE Barrage Stratagem Icon Background.svg",
+    "轨道空爆攻击": "Orbital Airburst Strike Stratagem Icon Background.svg",
+    "轨道烟雾攻击": "Orbital Smoke Strike Stratagem Icon Background.svg",
+    "轨道电磁冲击波攻击": "Orbital EMS Strike Stratagem Icon Background.svg",
+    "轨道380MM高爆弹火力网": "Orbital 380mm HE Barrage Stratagem Icon Background.svg",
+    "轨道游走火力网": "Orbital Walking Barrage Stratagem Icon Background.svg",
+    "轨道激光炮": "Orbital Laser Stratagem Icon Background.svg",
+    "轨道凝固汽油弹火力网": "Orbital Napalm Barrage Stratagem Icon Background.svg",
+    "轨道炮攻击": "Orbital Railcannon Strike Stratagem Icon Background.svg",
+    "\"飞鹰\"机枪扫射": "Eagle Strafing Run Stratagem Icon Background.svg",
+    "\"飞鹰\"空袭": "Eagle Airstrike Stratagem Icon Background.svg",
+    "\"飞鹰\"集束炸弹": "Eagle Cluster Bomb Stratagem Icon Background.svg",
+    "\"飞鹰\"烟雾攻击": "Eagle Smoke Strike Stratagem Icon Background.svg",
+    "\"飞鹰\"凝固汽油弹空袭": "Eagle Napalm Airstrike Stratagem Icon Background.svg",
+    "\"飞鹰\"110MM火箭巢": "Eagle 110mm Rocket Pods Stratagem Icon Background.svg",
+    "\"飞鹰\"500KG炸弹": "Eagle 500kg Bomb Stratagem Icon Background.svg",
+    "MG-43 机枪": "MG-43 Machine Gun Support Render.png",
+    "消耗性反坦克武器": "EAT-17 Expendable Anti-Tank Support Render.png",
+    "M-105 卫士": "M-105 Stalwart Support Render.png",
+    "LAS-98 激光炮": "LAS-98 Laser Cannon Support Render.png",
+    "反器材步枪": "APW-1 Anti-Materiel Rifle Support Render.png",
+    "榴弹发射器": "GL-21 Grenade Launcher Support Render.png",
+    "无后坐力炮": "GR-8 Recoilless Rifle Backpack Support Render.png",
+    "火焰喷射器": "FLAM-40 Flamethrower Support Render.png",
+    "重机枪": "MG-206 Heavy Machine Gun Support Render.png",
+    "AC-8 自动炮": "AC-8 Autocannon Backpack Support Render.png",
+    "ARC-3 电弧发射器": "ARC-3 Arc Thrower Support Render.png",
+    "LAS-99 类星体加农炮": "LAS-99 Quasar Cannon Support Render.png",
+    "空爆火箭弹发射器": "RL-77 Airburst Rocket Launcher Backpack Support Render.png",
+    "MLS-4X 突击队": "MLS-4X Commando Support Render.png",
+    "飞矛": "FAF-14 Spear Backpack Support Render.png",
+    "RS-422 磁轨炮": "RS-422 Railgun Support Render.png",
+    "W.A.S.P.发射器": "StA-X3 W.A.S.P. Launcher Backpack Support Render.png",
+    "CQC-20 破门锤": "CQC-20 Breaching Hammer Render.png",
+    "PLAS-45 纪元": "PLAS-45 Epoch Support Render.png",
+    "MGX-42 子弹风暴": "MGX-42 Bullet Storm Support Render.png",
+    "S-11 矛枪": "S-11 Speargun Support Render.png",
+    "CQC-9 除叶工具": "CQC-9 Defoliation Tool Support Render.png",
+    "TX-41 灭菌器": "TX-41 Sterilizer Support Render.png",
+    "EAT-700 消耗性凝固汽油弹": "EAT-700 Expendable Napalm Support Render.png",
+    "EAT-411 荡平者": "EAT-411 Leveller Support Render.png",
+    "GL-52 缓和使者": "GL-52 De-Escalator Support Render.png",
+    "GL-28 弹链式榴弹发射器": "GL-28 Belt-Fed Grenade Launcher Support Render.png",
+    "C4背包": "B MD C4 Pack Support Render.png",
+    "单兵导弹发射井": "MS-11 Solo Silo Support Render.png",
+    "B/FLAM-80 焚燃者": "B FLAM-80 Cremator Backpack Support Render.png",
+    "M-1000 重装机枪": "M-1000 Maxigun Backpack Support Render.png",
+    "CQC-1 唯一真旗": "CQC-1 One True Flag Support Render.png",
+    "\"护卫犬\"": "AR-23 Guard Dog Render.png",
+    "AX/LAS-5 漫游车": "LAS-5 Rover Render.png",
+    "热狗": "AX-FLAM-75 Guard Dog Hot Dog Backpack Render.png",
+    "AX/TX-13 狗喘": "TX-13 Dog Breath Render.png",
+    "LIFT-182 传送背包": "LIFT-182 Ingame Render.png",
+    "哨戒机枪": "MG-43 Machine Gun Sentry Render.png",
+    "加特林哨戒炮": "G-16 Gatling Sentry Render.png",
+    "A/AC-8 自动哨戒炮": "AC-8 Autocannon Sentry Render.png",
+    "迫击哨戒炮": "M-12 Mortar Sentry Render.png",
+    "A/MLS-4X 火箭哨戒炮": "MLS-4X Rocket Sentry Render.png",
+    "特斯拉塔": "ARC-3 Tesla Tower Render.png",
+    "电磁冲击波迫击哨戒炮": "M-23 EMS Mortar Sentry Render.png",
+    "A/LAS-98 激光哨戒炮": "LAS-98 Laser Sentry Render.png",
+    "火焰喷射哨戒炮": "FLAM-40 Flame Sentry Render.png",
+    "瓦斯迫击哨戒炮": "GM-17 Gas Mortar Sentry Render.png",
+    "E/MG-101 重机枪部署支架": "HMG Emplacement Render.png",
+    "E/GL-21 掷弹兵防卫墙": "GL-21 Grenadier Battlement Render.png",
+    "E/AT-12 反坦克炮台": "Anti-Tank Emplacement Render.png",
+    "呼叫超级驱逐舰": "Call In Super Destroyer Stratagem Icon Background.svg",
+    "重新武装\"飞鹰\"": "Eagle Rearm Stratagem Icon Background.svg",
+    "重新补给": "Resupply Stratagem Icon Background.svg",
+    "求救信标": "SOS Beacon Stratagem Icon Background.svg",
+    "增援": "Reinforce Stratagem Icon Background.svg",
+    "货物集装箱": "Cargo Container Stratagem Icon Background.svg",
+    "暗流体背包": "Dark Fluid Vessel Stratagem Icon Background.svg",
+    "超级地球武装部队大炮": "SEAF Artillery Stratagem Icon Background.svg",
+    "地震探测器": "Seismic Probe Stratagem Icon Background.svg",
+    "超级地球旗帜": "Super Earth Flag Stratagem Icon Background.svg",
+    "上传数据": "Upload Data Stratagem Icon Background.svg",
+    "轨道照明弹": "Orbital Illumination Flare Stratagem Icon Background.svg"
+  },
+  "armor": {
+    "SA-25 \"钢铁士兵\"": "SA-25 Steel Trooper Armor Render.png"
+  },
+  "missing": {
+    "weapons": [
+      [
+        "R-2 修正",
+        "R-2 Amendment"
+      ],
+      [
+        "R-6 鹰眼",
+        "R-6 Deadeye"
+      ],
+      [
+        "M7S 冲锋枪",
+        "M7S SMG"
+      ],
+      [
+        "SMG/FLAM-34 司炉者",
+        "SMG/FLAM-34 Stoker"
+      ],
+      [
+        "SG-97 扫荡者",
+        "SG-97 Sweeper"
+      ],
+      [
+        "P-69 否决者",
+        "P-69 Veto"
+      ],
+      [
+        "CQC-2 军刀",
+        "CQC-2 Saber"
+      ],
+      [
+        "CQC-5 战斗短柄斧",
+        "CQC-5 Combat Hatchet"
+      ]
+    ],
+    "stratagems": [
+      [
+        "空爆弹体",
+        "Airburst Round (110mm AIRBURST CANNON ROUND P)"
+      ],
+      [
+        "空爆爆炸",
+        "Airburst Explosion"
+      ],
+      [
+        "破片",
+        "Shrapnel (SHRAPNEL P1)"
+      ],
+      [
+        "破片爆炸",
+        "Shrapnel Explosion (SHRAPNEL P1 IE)"
+      ],
+      [
+        "主激光",
+        "Main Laser (ORBITAL LASER_DPS)"
+      ],
+      [
+        "火焰状态（地面燃烧）",
+        "Fire Status (Ground Burning)"
+      ],
+      [
+        "扫射模式（23mm高爆机炮）",
+        "Strafing Run (23mm HE Cannon)"
+      ],
+      [
+        "6枚炸弹地毯轰炸",
+        "6-Bomb Carpet Run"
+      ],
+      [
+        "母弹弹体",
+        "Cluster Bomb Body (100KG CLUSTER BOMB P)"
+      ],
+      [
+        "母弹空爆",
+        "Airburst (100KG CLUSTER BOMB P E)"
+      ],
+      [
+        "子弹药弹体",
+        "Bomblet Body (CLUSTER BOMB P4)"
+      ],
+      [
+        "子弹药爆炸",
+        "Bomblet Explosion (CLUSTER BOMB P4 IE)"
+      ],
+      [
+        "烟雾弹弹体",
+        "Smoke Bomb Body (100KG BOMB P1)"
+      ],
+      [
+        "烟雾爆炸",
+        "Smoke Explosion (100KG BOMB P1 IE)"
+      ],
+      [
+        "凝固汽油弹体",
+        "Napalm Bomb Body (NAPALM BOMB P)"
+      ],
+      [
+        "凝固汽油爆炸",
+        "Napalm Explosion (NAPALM BOMB P IE)"
+      ],
+      [
+        "重型燃烧状态",
+        "BurningHeavy Status"
+      ],
+      [
+        "普通火焰状态",
+        "Fire Status"
+      ],
+      [
+        "6枚火箭齐射（3次×2枚）",
+        "6-Rocket Salvo (3 volleys × 2 rockets)"
+      ],
+      [
+        "弹体直接伤害",
+        "Bomb Body Direct Impact (500kg BOMB P)"
+      ],
+      [
+        "主爆炸",
+        "Main Explosion (500kg BOMB P E)"
+      ],
+      [
+        "撞击爆炸",
+        "Impact Explosion (500kg BOMB P IE)"
+      ],
+      [
+        "三档射速切换",
+        "3-Rate Fire Selector"
+      ],
+      [
+        "三档射速切换",
+        "3-Rate Fire Selector"
+      ],
+      [
+        "APHET 标准模式（穿甲高爆曳光弹）",
+        "APHET (Armor-Piercing High-Explosive Tracer)"
+      ],
+      [
+        "Flak 防空/群体模式（近炸破片）",
+        "Flak (Proximity-triggered Shrapnel)"
+      ],
+      [
+        "链式闪电攻击",
+        "Chain Lightning Attack"
+      ],
+      [
+        "充能释放模式",
+        "Charge-and-Release"
+      ],
+      [
+        "安全模式",
+        "Safe Mode"
+      ],
+      [
+        "不安全模式",
+        "Unsafe Mode"
+      ],
+      [
+        "补给背包",
+        "B-1 Supply Pack"
+      ],
+      [
+        "喷射背包",
+        "LIFT-850 Jump Pack"
+      ],
+      [
+        "弹道护盾背包",
+        "SH-20 Ballistic Shield Backpack"
+      ],
+      [
+        "护盾生成背包",
+        "SH-32 Shield Generator Pack"
+      ],
+      [
+        "SH-51 定向护盾",
+        "SH-51 Directional Shield"
+      ],
+      [
+        "便携式地狱火炸弹",
+        "B-100 Portable Hellbomb"
+      ],
+      [
+        "K-9",
+        "AX/ARC-3 K-9"
+      ],
+      [
+        "LIFT-860 悬浮背包",
+        "LIFT-860 Hover Pack"
+      ],
+      [
+        "M-103 补给FRV",
+        "M-103 Supply FRV"
+      ],
+      [
+        "M-104 焚烧FRV",
+        "M-104 Incinerator FRV"
+      ],
+      [
+        "EXO-49 \"解放者\"外骨骼装甲",
+        "EXO-49 Emancipator Exosuit"
+      ],
+      [
+        "EXO-45 \"爱国者\"外骨骼装甲",
+        "EXO-45 Patriot Exosuit"
+      ],
+      [
+        "快速侦察载具",
+        "M-102 Fast Recon Vehicle"
+      ],
+      [
+        "堡垒MK XVI",
+        "TD-220 Bastion MK XVI"
+      ],
+      [
+        "EXO-55 \"突破\"外骨骼装甲",
+        "EXO-55 Breakthrough Exosuit"
+      ],
+      [
+        "EXO-51 \"伐木者\"外骨骼装甲",
+        "EXO-51 Lumberer Exosuit"
+      ],
+      [
+        "反步兵雷区",
+        "MD-6 Anti-Personnel Minefield"
+      ],
+      [
+        "燃烧地雷",
+        "MD-I4 Incendiary Mines"
+      ],
+      [
+        "反坦克地雷",
+        "MD-17 Anti-Tank Mines"
+      ],
+      [
+        "防护罩生成中继器",
+        "FX-12 Shield Generator Relay"
+      ],
+      [
+        "毒气地雷",
+        "MD-8 Gas Mines"
+      ],
+      [
+        "NUX-223 地狱火炸弹",
+        "NUX-223 Hellbomb"
+      ],
+      [
+        "地壳钻",
+        "Tectonic Drill"
+      ],
+      [
+        "蜂巢破坏钻",
+        "Hive Breaker Drill"
+      ],
+      [
+        "增援舱",
+        "Reinforcement Pods"
+      ],
+      [
+        "运送超级固态硬盘",
+        "SSSD Delivery"
+      ],
+      [
+        "勘探钻",
+        "Prospecting Drill"
+      ]
+    ],
+    "armor": [
+      [
+        "SC-34 \"深入敌阵\"",
+        "SC-34 Infiltrator"
+      ],
+      [
+        "SC-30 \"开路侦察兵\"",
+        "SC-30 Trailblazer Scout"
+      ],
+      [
+        "PH-9 \"掠食者\"",
+        "PH-9 Predator"
+      ],
+      [
+        "CW-4 \"极地游骑兵\"",
+        "CW-4 Artic Ranger"
+      ],
+      [
+        "EX-00 \"原型X\"",
+        "EX-00 Prototype X"
+      ],
+      [
+        "CE-07 \"拆除专家\"",
+        "CE-07 Demolition Specialist"
+      ],
+      [
+        "I-09 \"热力追踪\"",
+        "I-09 Heatseeker"
+      ],
+      [
+        "AF-50 \"毒瘴游骑兵\"",
+        "AF-50 Noxious Ranger"
+      ],
+      [
+        "UF-16 \"督察员\"",
+        "UF-16 Inspector"
+      ],
+      [
+        "SR-24 \"街头侦察兵\"",
+        "SR-24 Street Scout"
+      ],
+      [
+        "CE-74 \"破裂者\"",
+        "CE-74 Breaker"
+      ],
+      [
+        "FS-38 \"根除者\"",
+        "FS-38 Eradicator"
+      ],
+      [
+        "B-08 \"轻装枪手\"",
+        "B-08 Light Gunner"
+      ],
+      [
+        "CM-21 \"战壕护理员\"",
+        "CM-21 Trench Paramedic"
+      ],
+      [
+        "SC-37 \"军团士兵\"",
+        "SC-37 Legionnaire"
+      ],
+      [
+        "CE-67 \"泰坦\"",
+        "CE-67 Titan"
+      ],
+      [
+        "FS-37 \"破坏者\"",
+        "FS-37 Ravager"
+      ],
+      [
+        "AC-2 \"服从指挥\"",
+        "AC-2 Obedient"
+      ],
+      [
+        "BP-32 \"杰克军靴\"",
+        "BP-32 Jackboot"
+      ],
+      [
+        "GS-11 \"民主代理人\"",
+        "GS-11 Democracy's Deputy"
+      ],
+      [
+        "RE-1861 \"阅兵指挥官\"",
+        "RE-1861 Parade Commander"
+      ],
+      [
+        "AD-11 \"生龙活虎\"",
+        "AD-11 Livewire"
+      ],
+      [
+        "DS-10 \"巨兽猎手\"",
+        "DS-10 Big Game Hunter"
+      ],
+      [
+        "RS-20 \"绞杀者\"",
+        "RS-20 Constrictor"
+      ],
+      [
+        "RS-100 \"制裁者\"",
+        "RS-100 Sanctioner"
+      ],
+      [
+        "CPH-26 \"司令官\"",
+        "CPH-26 Commandant"
+      ],
+      [
+        "O-3 \"自由之魂\"",
+        "O-3 Free Spirit"
+      ],
+      [
+        "IE-57 \"奋不顾身\"",
+        "IE-57 Hell-Bent"
+      ],
+      [
+        "B-01 \"战术\"",
+        "B-01 Tactical"
+      ],
+      [
+        "CE-35 \"战壕工程师\"",
+        "CE-35 Trench Engineer"
+      ],
+      [
+        "CM-09 \"碎骨杀手\"",
+        "CM-09 Bonesnapper"
+      ],
+      [
+        "DP-40 \"联邦英雄\"",
+        "DP-40 Hero of The Federation"
+      ],
+      [
+        "SA-04 \"技术兵\"",
+        "SA-04 Combat Technician"
+      ],
+      [
+        "CM-14 \"医师\"",
+        "CM-14 Physician"
+      ],
+      [
+        "DP-11 \"人民捍卫者\"",
+        "DP-11 Champion of the People"
+      ],
+      [
+        "SA-12 \"伺服辅助\"",
+        "SA-12 Servo Assisted"
+      ],
+      [
+        "EX-03 \"原型3\"",
+        "EX-03 Prototype 3"
+      ],
+      [
+        "EX-16 \"原型16\"",
+        "EX-16 Prototype 16"
+      ],
+      [
+        "CE-27 \"裂地者\"",
+        "CE-27 Ground Breaker"
+      ],
+      [
+        "CW-36 \"冬日战兵\"",
+        "CW-36 Winter Warrior"
+      ],
+      [
+        "I-102 \"龙行者\"",
+        "I-102 Draconaught"
+      ],
+      [
+        "AF-02 \"危害大师\"",
+        "AF-02 Haz-Master"
+      ],
+      [
+        "UF-50 \"猎犬\"",
+        "UF-50 Bloodhound"
+      ],
+      [
+        "IE-3 \"烈士\"",
+        "IE-3 Martyr"
+      ],
+      [
+        "IE-12 \"义士\"",
+        "IE-12 Righteous"
+      ],
+      [
+        "GS-11 \"民主代理人\"",
+        "GS-11 Frontier Marshal"
+      ],
+      [
+        "B-24 \"执行者\"",
+        "B-24 Enforcer"
+      ],
+      [
+        "CE-81 \"巨人\"",
+        "CE-81 Juggernaut"
+      ],
+      [
+        "FS-34 \"灭绝者\"",
+        "FS-34 Exterminator"
+      ],
+      [
+        "SC-15 \"无人机大师\"",
+        "SC-15 Drone Master"
+      ],
+      [
+        "CM-10 \"临床医师\"",
+        "CM-10 Clinician"
+      ],
+      [
+        "CW-9 \"白狼\"",
+        "CW-9 White Wolf"
+      ],
+      [
+        "PH-56 \"捷豹\"",
+        "PH-56 Jaguar"
+      ],
+      [
+        "I-92 \"消防队\"",
+        "I-92 Fire Fighter"
+      ],
+      [
+        "TR-9 \"民主骑兵\"",
+        "TR-9 Cavalier of Democracy"
+      ],
+      [
+        "TR-07 \"品牌大使\"",
+        "TR-07 Ambassador of the Brand"
+      ],
+      [
+        "DP-53 \"自由救星\"",
+        "DP-53 Saviour of the Free"
+      ],
+      [
+        "TR-117 \"阿尔法指挥官\"",
+        "TR-117 Alpha Commander"
+      ],
+      [
+        "TR-40 \"金鹰\"",
+        "TR-40 Gold Eagle"
+      ],
+      [
+        "BP-20 \"思想矫正官\"",
+        "BP-20 Correct Officer"
+      ],
+      [
+        "SA-7 \"冲锋者\"",
+        "SA-7 Headfirst"
+      ],
+      [
+        "TR-7 \"形象大使\"",
+        "TR-7 Ambassador of the Brand"
+      ],
+      [
+        "AF-91 \"实地化学家\"",
+        "AF-91 Field Chemist"
+      ],
+      [
+        "UF-84 \"疑虑克星\"",
+        "UF-84 Doubt Killer"
+      ],
+      [
+        "DP-00 \"战术\"",
+        "DP-00 Tactical"
+      ],
+      [
+        "AC-1 \"恪尽职守\"",
+        "AC-1 Dutiful"
+      ],
+      [
+        "B-22 \"模范公民\"",
+        "B-22 Model Citizen"
+      ],
+      [
+        "GS-17 \"边境元帅\"",
+        "GS-17 Frontier Marshal"
+      ],
+      [
+        "RE-2310 \"荣誉卫队\"",
+        "RE-2310 Honorary Guard"
+      ],
+      [
+        "DS-8 \"沙漠之狐\"",
+        "DS-8 Desert Fox"
+      ],
+      [
+        "RS-96 \"维和者\"",
+        "RS-96 Peacemaker"
+      ],
+      [
+        "RS-89 \"暗影典范\"",
+        "RS-89 Shadow Paragon"
+      ],
+      [
+        "CPH-198 \"战地指挥官\"",
+        "CPH-198 Field Commander"
+      ],
+      [
+        "DP-8 \"山峦鳞甲\"",
+        "DP-8 Mountain Scale"
+      ],
+      [
+        "A-9 \"地狱伞兵\"",
+        "A-9 Helljumper"
+      ],
+      [
+        "A-35 \"侦察者\"",
+        "A-35 Scout"
+      ],
+      [
+        "O-44 \"契约驾驶员\"",
+        "O-44 Contract Pilot"
+      ],
+      [
+        "RS-6 \"歼魔者\"",
+        "RS-6 Demon Slayer"
+      ],
+      [
+        "AD-26 \"血刃科技\"",
+        "AD-26 Blood Edge Tech"
+      ],
+      [
+        "RS-67 \"空密码\"",
+        "RS-67 Null Cypher"
+      ],
+      [
+        "DS-191 \"天蝎\"",
+        "DS-191 Scorpio"
+      ],
+      [
+        "CPG-48 \"工兵\"",
+        "CPG-48 Combat Engineer"
+      ],
+      [
+        "FS-05 \"神射手\"",
+        "FS-05 Marksman"
+      ],
+      [
+        "FS-23 \"战斗大师\"",
+        "FS-23 Battle Master"
+      ],
+      [
+        "SA-32 \"精力充沛\"",
+        "SA-32 Dynamo"
+      ],
+      [
+        "FS-55 \"蹂躏者\"",
+        "FS-55 Devastator"
+      ],
+      [
+        "CW-22 \"科迪亚克\"",
+        "CW-22 Kodiak"
+      ],
+      [
+        "PH-202 \"折枝\"",
+        "PH-202 Twigsnapper"
+      ],
+      [
+        "SR-18 \"路障\"",
+        "SR-18 Roadblock"
+      ],
+      [
+        "GS-66 \"立法者\"",
+        "GS-66 Lawmaker"
+      ],
+      [
+        "FS-61 \"无畏\"",
+        "FS-61 Dreadnought"
+      ],
+      [
+        "FS-11 \"行刑者\"",
+        "FS-11 Executioner"
+      ],
+      [
+        "B-27 \"强化突击兵\"",
+        "B-27 Fortified Commando"
+      ],
+      [
+        "CM-17 \"屠夫\"",
+        "CM-17 Butcher"
+      ],
+      [
+        "CE-64 \"掷弹兵\"",
+        "CE-64 Grenadier"
+      ],
+      [
+        "CE-101 \"游击猩猩\"",
+        "CE-101 Guerilla Gorilla"
+      ],
+      [
+        "I-44 \"火蜥\"",
+        "I-44 Salamander"
+      ],
+      [
+        "TR-62 \"骑士\"",
+        "TR-62 Knight"
+      ],
+      [
+        "RE-824 \"执旗手\"",
+        "RE-824 Pioneer"
+      ],
+      [
+        "BP-77 \"大陪审员\"",
+        "BP-77 Grand Juror"
+      ],
+      [
+        "SA-8 \"蛮悍\"",
+        "SA-8 Ram"
+      ],
+      [
+        "AF-52 \"禁锢\"",
+        "AF-52 Lockdown"
+      ],
+      [
+        "AD-49 \"阿波罗神\"",
+        "AD-49 Apollo"
+      ],
+      [
+        "CPR-80 \"壁垒\"",
+        "CPR-80 Bulwark"
+      ],
+      [
+        "AD-66 \"雷霆者\"",
+        "AD-66 Thunderer"
+      ],
+      [
+        "DS-36 \"利维坦\"",
+        "DS-36 Leviathan"
+      ],
+      [
+        "RS-888 \"铁甲\"",
+        "RS-888 Ironclad"
+      ],
+      [
+        "RS-400 \"暗影守卫\"",
+        "RS-400 Shadow Guard"
+      ],
+      [
+        "CPH-500 \"最高指挥官\"",
+        "CPH-500 Supreme Commander"
+      ],
+      [
+        "O-100 \"顶级掠食者\"",
+        "O-100 Apex Predator"
+      ],
+      [
+        "FS-99 \"典狱长\"",
+        "FS-99 Warden"
+      ],
+      [
+        "O-2 \"重装操作者\"",
+        "O-2 Heavy Handler"
+      ],
+      [
+        "DS-42 \"联邦之刃\"",
+        "DS-42 Federal Blade"
+      ],
+      [
+        "RS-40 \"掠食凶兽\"",
+        "RS-40 Predator"
+      ],
+      [
+        "SR-64 \"煤渣砖\"",
+        "SR-64 Cinderblock"
+      ],
+      [
+        "供氧器",
+        "Oxygenator"
+      ],
+      [
+        "震荡缓冲垫（掷弹兵）",
+        "Concussive Padding, Grenadier"
+      ],
+      [
+        "防腐内衬（防化型）",
+        "Concussive Padding, Hazmat"
+      ],
+      [
+        "震荡缓冲垫（强化）",
+        "Concussive Padding, Reinforced"
+      ],
+      [
+        "踪迹清除",
+        "Reduced Signature"
+      ],
+      [
+        "肾上腺素补充剂",
+        "Supplementary Adrenaline"
+      ],
+      [
+        "坚如磐石",
+        "Rock Solid"
+      ],
+      [
+        "沙漠突击者",
+        "Desert Stormer"
+      ],
+      [
+        "双脚着地",
+        "Feet First"
+      ],
+      [
+        "肾上腺素除颤器",
+        "Adreno-Defibrillator"
+      ],
+      [
+        "防弹内衬",
+        "Ballistic Padding"
+      ],
+      [
+        "强化肩章",
+        "Reinforced Epaulettes"
+      ],
+      [
+        "神枪手",
+        "Gunslinger"
+      ],
+      [
+        "集成炸药",
+        "Integrated Explosives"
+      ],
+      [
+        "应变自如",
+        "Acclimated"
+      ],
+      [
+        "蓄势出击",
+        "Siege-Ready"
+      ],
+      [
+        "毫不畏缩",
+        "Unflinching"
+      ],
+      [
+        "高级过滤能力",
+        "Advanced Filtration"
+      ],
+      [
+        "易燃易爆",
+        "Inflammable"
+      ],
+      [
+        "健壮体格",
+        "Peak Physique"
+      ],
+      [
+        "电路导管",
+        "Electrical Conduit"
+      ],
+      [
+        "强化",
+        "Fortified"
+      ],
+      [
+        "侦察",
+        "Scout"
+      ],
+      [
+        "工程包",
+        "Engineering Kit"
+      ],
+      [
+        "急救包",
+        "Med-Kit"
+      ],
+      [
+        "伺服辅助",
+        "Servo-Assisted"
+      ],
+      [
+        "民主护佑",
+        "Democracy Protects"
+      ],
+      [
+        "额外垫料",
+        "Extra Padding"
+      ],
+      [
+        "护腿为上",
+        "Legs First"
+      ],
+      [
+        "标准配置",
+        "Standard Issue"
+      ]
+    ]
+  }
+}

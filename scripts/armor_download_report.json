@@ -1,0 +1,142 @@
+{
+  "A-35": {
+    "cn": "A-35 \"侦察者\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "A-9": {
+    "cn": "A-9 \"地狱伞兵\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "AC-1": {
+    "cn": "AC-1 \"恪尽职守\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "AC-2": {
+    "cn": "AC-2 \"服从指挥\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "B-01": {
+    "cn": "B-01 \"战术\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "B-08": {
+    "cn": "B-08 \"轻装枪手\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "B-22": {
+    "cn": "B-22 \"模范公民\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "B-24": {
+    "cn": "B-24 \"执行者\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "B-27": {
+    "cn": "B-27 \"强化突击兵\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "CW-4": {
+    "cn": "CW-4 \"极地游骑兵\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "CW-9": {
+    "cn": "CW-9 \"白狼\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "DP-8": {
+    "cn": "DP-8 \"山峦鳞甲\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "DS-8": {
+    "cn": "DS-8 \"沙漠之狐\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "I-09": {
+    "cn": "I-09 \"热力追踪\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "I-102": {
+    "cn": "I-102 \"龙行者\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "I-44": {
+    "cn": "I-44 \"火蜥\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "I-92": {
+    "cn": "I-92 \"消防队\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "IE-3": {
+    "cn": "IE-3 \"烈士\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "O-100": {
+    "cn": "O-100 \"顶级掠食者\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "O-2": {
+    "cn": "O-2 \"重装操作者\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "O-3": {
+    "cn": "O-3 \"自由之魂\"",
+    "ok": true,
+    "info": "exists"
+  },
+  "O-44": {
+    "cn": "O-44 \"契约驾驶员\"",
+    "ok": true,
+    "info": "exists"
+  },
+  "PH-9": {
+    "cn": "PH-9 \"掠食者\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "RS-6": {
+    "cn": "RS-6 \"歼魔者\"",
+    "ok": true,
+    "info": "exists"
+  },
+  "SA-7": {
+    "cn": "SA-7 \"冲锋者\"",
+    "ok": true,
+    "info": "exists"
+  },
+  "SA-8": {
+    "cn": "SA-8 \"蛮悍\"",
+    "ok": false,
+    "info": "all failed"
+  },
+  "TR-7": {
+    "cn": "TR-7 \"形象大使\"",
+    "ok": true,
+    "info": "exists"
+  },
+  "TR-9": {
+    "cn": "TR-9 \"民主骑兵\"",
+    "ok": true,
+    "info": "exists"
+  }
+}

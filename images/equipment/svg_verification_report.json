@@ -1,0 +1,158 @@
+﻿{
+    "VerificationTime":  "2026-08-03 16:42:17",
+    "ValidCount":  29,
+    "InvalidCount":  0,
+    "MissingCount":  1,
+    "Results":  [
+                    {
+                        "File":  "Autocannon_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1460
+                    },
+                    {
+                        "File":  "Grenade_Launcher_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1799
+                    },
+                    {
+                        "File":  "Flamethrower_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1467
+                    },
+                    {
+                        "File":  "Arc_Thrower_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1457
+                    },
+                    {
+                        "File":  "Laser_Cannon_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  2645
+                    },
+                    {
+                        "File":  "Quasar_Cannon_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  2139
+                    },
+                    {
+                        "File":  "Railgun_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  2180
+                    },
+                    {
+                        "File":  "Spear_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1298
+                    },
+                    {
+                        "File":  "Commando_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1297
+                    },
+                    {
+                        "File":  "Expendable_Anti-Tank_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1040
+                    },
+                    {
+                        "File":  "Airburst_Rocket_Launcher_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  2032
+                    },
+                    {
+                        "File":  "Recoilless_Rifle_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1579
+                    },
+                    {
+                        "File":  "Machine_Gun_Sentry_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1140
+                    },
+                    {
+                        "File":  "Gatling_Sentry_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1217
+                    },
+                    {
+                        "File":  "Autocannon_Sentry_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1347
+                    },
+                    {
+                        "File":  "Mortar_Sentry_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1043
+                    },
+                    {
+                        "File":  "Gas_Mortar_Sentry_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  2026
+                    },
+                    {
+                        "File":  "Flame_Sentry_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1086
+                    },
+                    {
+                        "File":  "Laser_Sentry_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1540
+                    },
+                    {
+                        "File":  "Rocket_Sentry_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1081
+                    },
+                    {
+                        "File":  "Tesla_Tower_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  991
+                    },
+                    {
+                        "File":  "Guard_Dog_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1106
+                    },
+                    {
+                        "File":  "Guard_Dog_Rover_Stratagem_Icon_Background.svg",
+                        "Status":  "Missing",
+                        "Size":  0
+                    },
+                    {
+                        "File":  "Dog_Breath_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1876
+                    },
+                    {
+                        "File":  "Warp_Pack_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1731
+                    },
+                    {
+                        "File":  "HMG_Emplacement_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1466
+                    },
+                    {
+                        "File":  "Grenadier_Battlement_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1891
+                    },
+                    {
+                        "File":  "Cremator_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1788
+                    },
+                    {
+                        "File":  "Leveller_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  1316
+                    },
+                    {
+                        "File":  "Sterilizer_Stratagem_Icon_Background.svg",
+                        "Status":  "Valid",
+                        "Size":  3502
+                    }
+                ]
+}

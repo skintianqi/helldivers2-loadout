@@ -1,0 +1,47 @@
+{
+  "total_icons": 7,
+  "icons": [
+    {
+      "file_name": "Anti-Materiel_Rifle_Stratagem_Icon_Background.svg",
+      "en_name": "APW-1 Anti-Materiel Rifle",
+      "cn_name": "APW-1 反器材步枪",
+      "source": "equipment\\Anti-Materiel_Rifle_Stratagem_Icon_Background.svg"
+    },
+    {
+      "file_name": "Bullet_Storm_Stratagem_Icon_Background.svg",
+      "en_name": "MGX-42 Bullet Storm",
+      "cn_name": "MGX-42 弹雨",
+      "source": "equipment\\Bullet_Storm_Stratagem_Icon_Background.svg"
+    },
+    {
+      "file_name": "EMS_Mortar_Sentry_Stratagem_Icon_Background.svg",
+      "en_name": "A/M-23 EMS Mortar Sentry",
+      "cn_name": "A/M-23 电磁迫击炮哨站",
+      "source": "equipment\\EMS_Mortar_Sentry_Stratagem_Icon_Background.svg"
+    },
+    {
+      "file_name": "Heavy_Machine_Gun_Stratagem_Icon_Background.svg",
+      "en_name": "MG-206 Heavy Machine Gun",
+      "cn_name": "MG-206 重机枪",
+      "source": "equipment\\Heavy_Machine_Gun_Stratagem_Icon_Background.svg"
+    },
+    {
+      "file_name": "Machine_Gun_Stratagem_Icon_Background.svg",
+      "en_name": "MG-43 Machine Gun",
+      "cn_name": "MG-43 机枪",
+      "source": "equipment\\Machine_Gun_Stratagem_Icon_Background.svg"
+    },
+    {
+      "file_name": "Maxigun_Stratagem_Icon_Background.svg",
+      "en_name": "M-1000 Maxigun",
+      "cn_name": "M-1000 极速机枪",
+      "source": "equipment\\Maxigun_Stratagem_Icon_Background.svg"
+    },
+    {
+      "file_name": "Stalwart_Stratagem_Icon_Background.svg",
+      "en_name": "M-105 Stalwart",
+      "cn_name": "M-105 坚定者",
+      "source": "equipment\\Stalwart_Stratagem_Icon_Background.svg"
+    }
+  ]
+}

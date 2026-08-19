@@ -1,0 +1,1176 @@
+﻿{
+  "offensive": {
+    "orbital": [
+      {
+        "name": "Orbital Precision Strike",
+        "cooldown": "90s",
+        "cost": "免费",
+        "unlockLevel": "",
+        "nameEn": "Orbital Precision Strike",
+        "nameZh": "轨道精准攻击",
+        "description": "驱逐舰「阿特拉斯」炮的一次精准射击。",
+        "traits": "Explosive、Orbital、Anti-Tank",
+        "source": "Bridge",
+        "stratagemType": "Orbital"
+      },
+      {
+        "name": "Orbital Gatling Barrage",
+        "cooldown": "70s",
+        "cost": "1500 补给币",
+        "unlockLevel": "",
+        "nameEn": "Orbital Gatling Barrage",
+        "nameZh": "轨道加特林火力网",
+        "description": "由驱逐舰高速旋转自动炮发射的高爆弹火力网。",
+        "traits": "Explosive、Orbital、Heavy Armor Penetrating",
+        "source": "Orbital Cannons",
+        "stratagemType": "Orbital"
+      },
+      {
+        "name": "Orbital Gas Strike",
+        "cooldown": "75s",
+        "cost": "4000 补给币",
+        "unlockLevel": "",
+        "nameEn": "Orbital Gas Strike",
+        "nameZh": "轨道毒气攻击",
+        "description": "释放腐蚀性毒气云的投射物，对有机和机器人生命形式均有害。",
+        "traits": "Explosive、Orbital、Caustic",
+        "source": "Bridge",
+        "stratagemType": "Orbital"
+      },
+      {
+        "name": "Orbital 120mm HE Barrage",
+        "cooldown": "180s",
+        "cost": "4000 补给币",
+        "unlockLevel": "",
+        "nameEn": "Orbital 120mm HE Barrage",
+        "nameZh": "轨道120MM高爆弹火力网",
+        "description": "针对小区域的精准炮兵齐射，非常适合清除集中的敌方单位。",
+        "traits": "Explosive、Orbital、Anti-Tank",
+        "source": "Orbital Cannons",
+        "stratagemType": "Orbital"
+      },
+      {
+        "name": "Orbital Airburst Strike",
+        "cooldown": "100s",
+        "cost": "4000 补给币",
+        "unlockLevel": "",
+        "nameEn": "Orbital Airburst Strike",
+        "nameZh": "轨道空爆攻击",
+        "description": "在空中爆炸的投射物，造成致命的碎片雨。对重型装甲无效。",
+        "traits": "Explosive、Orbital、Medium Armor Penetrating",
+        "source": "Orbital Cannons",
+        "stratagemType": "Orbital"
+      },
+      {
+        "name": "Orbital Smoke Strike",
+        "cooldown": "75s",
+        "cost": "4000 补给币",
+        "unlockLevel": "",
+        "nameEn": "Orbital Smoke Strike",
+        "nameZh": "轨道烟雾攻击",
+        "description": "创建大型浓密烟雾屏障以阻挡目标视线。",
+        "traits": "Explosive、Orbital",
+        "source": "Bridge",
+        "stratagemType": "Orbital"
+      },
+      {
+        "name": "Orbital EMS Strike",
+        "cooldown": "75s",
+        "cost": "6000 补给币",
+        "unlockLevel": "",
+        "nameEn": "Orbital EMS Strike",
+        "nameZh": "轨道电磁冲击波攻击",
+        "description": "一种「合规武器」，用于改变敌人行为。投射物眩晕打击半径内的所有目标。",
+        "traits": "Orbital",
+        "source": "Bridge",
+        "stratagemType": "Orbital"
+      },
+      {
+        "name": "Orbital 380mm HE Barrage",
+        "cooldown": "240s",
+        "cost": "7500 补给币",
+        "unlockLevel": "",
+        "nameEn": "Orbital 380mm HE Barrage",
+        "nameZh": "轨道380MM高爆弹火力网",
+        "description": "持续的火力网，在大范围内造成持续破坏。建议与队友沟通。",
+        "traits": "Explosive、Orbital、Anti-Tank",
+        "source": "Orbital Cannons",
+        "stratagemType": "Orbital"
+      },
+      {
+        "name": "Orbital Walking Barrage",
+        "cooldown": "240s",
+        "cost": "7500 补给币",
+        "unlockLevel": "",
+        "nameEn": "Orbital Walking Barrage",
+        "nameZh": "轨道游走火力网",
+        "description": "一种间歇性移动的线性炮兵火力网，将敌人从掩体中赶出，同时允许推进。",
+        "traits": "Explosive、Orbital、Anti-Tank",
+        "source": "Orbital Cannons",
+        "stratagemType": "Orbital"
+      },
+      {
+        "name": "Orbital Laser",
+        "cooldown": "300s",
+        "cost": "10000 补给币",
+        "unlockLevel": "",
+        "nameEn": "Orbital Laser",
+        "nameZh": "轨道激光炮",
+        "description": "驱逐舰的激光炮将扫过指定区域，汽化有效半径内的所有目标。",
+        "traits": "Orbital、Anti-Tank、Beam",
+        "source": "Orbital Cannons",
+        "stratagemType": "Orbital"
+      },
+      {
+        "name": "Orbital Napalm Barrage",
+        "cooldown": "240s",
+        "cost": "10000 补给币",
+        "unlockLevel": "",
+        "nameEn": "Orbital Napalm Barrage",
+        "nameZh": "轨道凝固汽油弹火力网",
+        "description": "在广阔区域上发射持续的凝固汽油弹火力网，瞬间点燃大片土地。",
+        "traits": "Explosive、Orbital、Incendiary",
+        "source": "Orbital Cannons",
+        "stratagemType": "Orbital"
+      },
+      {
+        "name": "Orbital Railcannon Strike",
+        "cooldown": "180s",
+        "cost": "10000 补给币",
+        "unlockLevel": "",
+        "nameEn": "Orbital Railcannon Strike",
+        "nameZh": "轨道炮攻击",
+        "description": "向信标附近最大目标发射的高速轨道炮弹。自动锁定目标。",
+        "traits": "Orbital、Anti-Tank",
+        "source": "Orbital Cannons",
+        "stratagemType": "Orbital"
+      }
+    ],
+    "eagle": [
+      {
+        "name": "Eagle Strafing Run",
+        "cooldown": "15s",
+        "cost": "1500 补给币",
+        "unlockLevel": "",
+        "nameEn": "Eagle Strafing Run",
+        "nameZh": "\"飞鹰\"机枪扫射",
+        "description": "对战场进行机枪扫射以清除小型目标，几乎瞬时到达。呼叫时打击将从信标开始，沿投掷时面朝方向延伸",
+        "traits": "Eagle、Anti-Tank",
+        "source": "Hangar",
+        "stratagemType": "Eagle"
+      },
+      {
+        "name": "Eagle Airstrike",
+        "cooldown": "15s",
+        "cost": "4000 补给币",
+        "unlockLevel": "",
+        "nameEn": "Eagle Airstrike",
+        "nameZh": "\"飞鹰\"空袭",
+        "description": "炸弹火力网，形成无针对性的爆炸地毯。呼叫时打击方向将与投掷时面朝方向垂直。",
+        "traits": "Explosive、Eagle、Anti-Tank",
+        "source": "Hangar",
+        "stratagemType": "Eagle"
+      },
+      {
+        "name": "Eagle Cluster Bomb",
+        "cooldown": "15s",
+        "cost": "4000 补给币",
+        "unlockLevel": "",
+        "nameEn": "Eagle Cluster Bomb",
+        "nameZh": "\"飞鹰\"集束炸弹",
+        "description": "一种定向空袭，无法摧毁建筑，但有效清除小型目标。",
+        "traits": "Explosive、Eagle、Medium Armor Penetrating",
+        "source": "Hangar",
+        "stratagemType": "Eagle"
+      },
+      {
+        "name": "Eagle Smoke Strike",
+        "cooldown": "15s",
+        "cost": "4000 补给币",
+        "unlockLevel": "",
+        "nameEn": "Eagle Smoke Strike",
+        "nameZh": "\"飞鹰\"烟雾攻击",
+        "description": "烟雾弹火力网，创建浓密烟雾屏障以阻挡敌人视线。",
+        "traits": "Explosive、Eagle",
+        "source": "Hangar",
+        "stratagemType": "Eagle"
+      },
+      {
+        "name": "Eagle Napalm Airstrike",
+        "cooldown": "15s",
+        "cost": "5000 补给币",
+        "unlockLevel": "",
+        "nameEn": "Eagle Napalm Airstrike",
+        "nameZh": "\"飞鹰\"凝固汽油弹空袭",
+        "description": "凝固汽油弹火力网，创建火墙以阻止敌人前进。",
+        "traits": "Explosive、Eagle、Incendiary",
+        "source": "Hangar",
+        "stratagemType": "Eagle"
+      },
+      {
+        "name": "Eagle 110mm Rocket Pods",
+        "cooldown": "15s",
+        "cost": "7500 补给币",
+        "unlockLevel": "",
+        "nameEn": "Eagle 110mm Rocket Pods",
+        "nameZh": "\"飞鹰\"110MM火箭巢",
+        "description": "火箭弹巢火力网，雄鹰飞行员将其投在战术信标附近最大的目标上。",
+        "traits": "Explosive、Eagle、Anti-Tank",
+        "source": "Hangar",
+        "stratagemType": "Eagle"
+      },
+      {
+        "name": "Eagle 500kg Bomb",
+        "cooldown": "15s",
+        "cost": "10000 补给币",
+        "unlockLevel": "",
+        "nameEn": "Eagle 500kg Bomb",
+        "nameZh": "\"飞鹰\"500KG炸弹",
+        "description": "摧毁几乎任何靠近落点的大型炸弹。务必清空区域。大爆炸！",
+        "traits": "Explosive、Eagle、Anti-Tank",
+        "source": "Hangar",
+        "stratagemType": "Eagle"
+      }
+    ]
+  },
+  "supply": {
+    "supportWeapons": [
+      {
+        "name": "MG-43 Machine Gun",
+        "cooldown": "480s",
+        "cost": "免费",
+        "unlockLevel": "",
+        "nameEn": "MG-43 Machine Gun",
+        "nameZh": "MG-43 机枪",
+        "description": "为固定使用而设计的机枪。以更高的威力换取更大的后坐力和更低的精度。"
+      },
+      {
+        "name": "EAT-17 Expendable Anti-Tank",
+        "cooldown": "70s",
+        "cost": "3000 补给币",
+        "unlockLevel": "",
+        "nameEn": "EAT-17 Expendable Anti-Tank",
+        "nameZh": "消耗性反坦克武器",
+        "description": "专为破坏车辆装甲而设计的一次性武器。每次使用后丢弃。"
+      },
+      {
+        "name": "LAS-98 Laser Cannon",
+        "cooldown": "480s",
+        "cost": "4000 补给币",
+        "unlockLevel": "",
+        "nameEn": "LAS-98 Laser Cannon",
+        "nameZh": "LAS-98 激光大炮",
+        "description": "发射连续光束的激光武器。不需要弹药，但过热时需要更换散热片。"
+      },
+      {
+        "name": "APW-1 Anti-Materiel Rifle",
+        "cooldown": "480s",
+        "cost": "5000 补给币",
+        "unlockLevel": "",
+        "nameEn": "APW-1 Anti-Materiel Rifle",
+        "nameZh": "反器材步枪",
+        "description": "大口径狙击步枪，在远距离对抗轻型车辆装甲非常有效。必须使用瞄具瞄准。"
+      },
+      {
+        "name": "GR-8 Recoilless Rifle",
+        "cooldown": "480s",
+        "cost": "6000 补给币",
+        "unlockLevel": "",
+        "nameEn": "GR-8 Recoilless Rifle",
+        "nameZh": "无后坐力炮",
+        "description": "一种对抗车辆装甲有效的无后坐力炮。包含装填所需的支援背包。"
+      },
+      {
+        "name": "GL-21 Grenade Launcher",
+        "cooldown": "480s",
+        "cost": "6000 补给币",
+        "unlockLevel": "",
+        "nameEn": "GL-21 Grenade Launcher",
+        "nameZh": "榴弹发射器",
+        "description": "对装甲步兵有效的榴弹发射器。不打算用于对抗车辆装甲或坚固建筑。"
+      },
+      {
+        "name": "FLAM-40 Flamethrower",
+        "cooldown": "480s",
+        "cost": "6000 补给币",
+        "unlockLevel": "",
+        "nameEn": "FLAM-40 Flamethrower",
+        "nameZh": "火焰喷射器",
+        "description": "一种用于近距离的燃烧武器。会点燃目标、地形和任何易燃的队友。"
+      },
+      {
+        "name": "MG-206 Heavy Machine Gun",
+        "cooldown": "480s",
+        "cost": "6000 补给币",
+        "unlockLevel": "",
+        "nameEn": "MG-206 Heavy Machine Gun",
+        "nameZh": "重机枪",
+        "description": "一款威力强大但难以操控的重机枪，后坐力极强。"
+      },
+      {
+        "name": "AC-8 Autocannon",
+        "cooldown": "480s",
+        "cost": "7000 补给币",
+        "unlockLevel": "",
+        "nameEn": "AC-8 Autocannon",
+        "nameZh": "AC-8 机炮",
+        "description": "一款对抗轻型车辆装甲有效的全自动火炮。包含装填所需的支援背包。"
+      },
+      {
+        "name": "ARC-3 Arc Thrower",
+        "cooldown": "480s",
+        "cost": "7000 补给币",
+        "unlockLevel": "",
+        "nameEn": "ARC-3 Arc Thrower",
+        "nameZh": "ARC-3 电弧发射器",
+        "description": "在近距离投射闪电电弧。充能后发射螺栓，可通过多个目标放电。"
+      },
+      {
+        "name": "LAS-99 Quasar Cannon",
+        "cooldown": "480s",
+        "cost": "7500 补给币",
+        "unlockLevel": "",
+        "nameEn": "LAS-99 Quasar Cannon",
+        "nameZh": "LAS-99 类星体加农炮",
+        "description": "充能后发射强大的爆炸性能量爆发。发射后有很长的冷却期。"
+      },
+      {
+        "name": "RL-77 Airburst Rocket Launcher",
+        "cooldown": "480s",
+        "cost": "8000 补给币",
+        "unlockLevel": "",
+        "nameEn": "RL-77 Airburst Rocket Launcher",
+        "nameZh": "空爆火箭弹发射器",
+        "description": "发射一枚在目标附近引爆的火箭弹，并部署一群爆炸性子弹药。"
+      },
+      {
+        "name": "MLS-4X Commando",
+        "cooldown": "120s",
+        "cost": "8000 补给币",
+        "unlockLevel": "",
+        "nameEn": "MLS-4X Commando",
+        "nameZh": "MLS-4X 突击兵",
+        "description": "一款配备四枚激光制导导弹的一次性导弹发射器。"
+      },
+      {
+        "name": "FAF-14 Spear",
+        "cooldown": "480s",
+        "cost": "9000 补给币",
+        "unlockLevel": "",
+        "nameEn": "FAF-14 Spear",
+        "nameZh": "飞矛",
+        "description": "一种必须在发射前锁定目标的反坦克寻敌导弹。对大型和装甲敌人有效。"
+      },
+      {
+        "name": "RS-422 Railgun",
+        "cooldown": "480s",
+        "cost": "10000 补给币",
+        "unlockLevel": "",
+        "nameEn": "RS-422 Railgun",
+        "nameZh": "RS-422 磁轨炮",
+        "description": "一款优先考虑穿甲能力的实验性武器。每次射击之间必须充能——请谨慎选择目标。"
+      },
+      {
+        "name": "StA-X3 W.A.S.P. Launcher",
+        "cooldown": "480s",
+        "cost": "12000 补给币",
+        "unlockLevel": "",
+        "nameEn": "StA-X3 W.A.S.P. Launcher",
+        "nameZh": "W.A.S.P.发射器",
+        "description": "一种装有七枚锁定寻敌导弹的多功能导弹发射器。可直接从发射器发射或作为空爆发射。包含装填所需的支援背包。由Stål Arms生产。"
+      },
+      {
+        "name": "CQC-20 Breaching Hammer",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "CQC-20 Breaching Hammer",
+        "nameZh": "CQC-20 破门锤",
+        "description": "一把大锤，可在其头部装有或不装炸药的情况下使用。"
+      },
+      {
+        "name": "PLAS-45 Epoch",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "PLAS-45 Epoch",
+        "nameZh": "PLAS-45 纪元",
+        "description": "一款强大的等离子武器，每次发射一发，每发在碰撞时爆炸。必须充能才能开火。警告：不要过度充能。"
+      },
+      {
+        "name": "MGX-42 Bullet Storm",
+        "cooldown": "70s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "MGX-42 Bullet Storm",
+        "nameZh": "MGX-42 子弹风暴",
+        "description": "一款一次性武器，采用无壳弹药堆叠在多个枪管中。电动发射机制在开火时快速释放弹药，之后武器将被丢弃。"
+      },
+      {
+        "name": "S-11 Speargun",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "S-11 Speargun",
+        "nameZh": "S-11 矛枪",
+        "description": "发射重型弹丸的矛枪。这些弹丸在碰撞时释放气体云，必须逐个仔细装填。"
+      },
+      {
+        "name": "CQC-9 Defoliation Tool",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "CQC-9 Defoliation Tool",
+        "nameZh": "CQC-9 除叶工具",
+        "description": "一种用于清除树木、障碍物和不幸敌人的实用地面清理工具。"
+      },
+      {
+        "name": "GL-52 De-Escalator",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "GL-52 De-Escalator",
+        "nameZh": "GL-52 缓和使者",
+        "description": "一款发射高威力电弧榴弹的人道榴弹发射器。"
+      },
+      {
+        "name": "EAT-700 Expendable Napalm",
+        "cooldown": "140s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "EAT-700 Expendable Napalm",
+        "nameZh": "EAT-700 消耗性凝固汽油弹",
+        "description": "一种一次性武器，发射一枚含有凝固汽油弹集束炸弹的导弹，碰撞时释放。"
+      },
+      {
+        "name": "TX-41 Sterilizer",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "TX-41 Sterilizer",
+        "nameZh": "TX-41 灭菌器",
+        "description": "将腐蚀性化学物质雾化成细雾，液化敏感电子设备和组织。使大多数敌人致盲和减速。"
+      },
+      {
+        "name": "EAT-411 Leveller",
+        "cooldown": "140s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "EAT-411 Leveller",
+        "nameZh": "EAT-411 荡平者",
+        "description": "一种发射高威力导弹的一次性武器。每次使用后丢弃。"
+      },
+      {
+        "name": "GL-28 Belt-Fed Grenade Launcher",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "GL-28 Belt-Fed Grenade Launcher",
+        "nameZh": "GL-28 弹链式榴弹发射器",
+        "description": "一款能够连续射击以持续输送爆炸弹幕的榴弹发射器。"
+      },
+      {
+        "name": "B/MD C4 Pack",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "B/MD C4 Pack",
+        "nameZh": "C4背包",
+        "description": "一个包含六个粘性C4炸药和一个手持无线电子引爆器的背包。炸药可单独部署和引爆，或同时多次爆炸。"
+      },
+      {
+        "name": "MS-11 Solo Silo",
+        "cooldown": "180s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "MS-11 Solo Silo",
+        "nameZh": "单兵导弹发射井",
+        "description": "一个可容纳一枚强大导弹的发射井。配有手持瞄准遥控器。"
+      },
+      {
+        "name": "B/FLAM-80 Cremator",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "B/FLAM-80 Cremator",
+        "nameZh": "B/FLAM-80 焚燃者",
+        "description": "由大容量燃料罐供给的燃烧支援武器。这款重型火焰喷射器能释放持续的火焰柱来净化战场。"
+      },
+      {
+        "name": "CQC-1 One True Flag",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "CQC-1 One True Flag",
+        "nameZh": "CQC-1 唯一真旗",
+        "description": "超级地球的永恒旗帜永不被玷污。只能被敌人的鲜血所浸润。"
+      },
+      {
+        "name": "40-K Meltagun",
+        "cooldown": "410s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "40-K Meltagun"
+      }
+    ],
+    "backpacks": [
+      {
+        "name": "B-1 Supply Pack",
+        "cooldown": "480s",
+        "cost": "4000 补给币",
+        "unlockLevel": "",
+        "nameEn": "B-1 Supply Pack",
+        "nameZh": "补给背包",
+        "description": "包含弹药的补给箱，配有背包，允许用户将补给箱分发给队友。",
+        "traits": "Hellpod、Backpack",
+        "source": "Engineering Bay",
+        "stratagemType": "Backpack"
+      },
+      {
+        "name": "LIFT-850 Jump Pack",
+        "cooldown": "480s",
+        "cost": "6000 补给币",
+        "unlockLevel": "",
+        "nameEn": "LIFT-850 Jump Pack",
+        "nameZh": "喷射背包",
+        "description": "让用户跳得比「重力」和「安全」所允许的更高。使用前必须充电。",
+        "traits": "Hellpod、Backpack",
+        "source": "Hangar",
+        "stratagemType": "Backpack"
+      },
+      {
+        "name": "SH-20 Ballistic Shield Backpack",
+        "cooldown": "240s",
+        "cost": "6000 补给币",
+        "unlockLevel": "",
+        "nameEn": "SH-20 Ballistic Shield Backpack",
+        "nameZh": "弹道护盾背包",
+        "description": "一种可作为单手弹道盾使用的背包，防护轻武器火力。",
+        "traits": "Hellpod、Backpack",
+        "source": "Engineering Bay",
+        "stratagemType": "Backpack"
+      },
+      {
+        "name": "AX/AR-23 Guard Dog",
+        "cooldown": "480s",
+        "cost": "7500 补给币",
+        "unlockLevel": "",
+        "nameEn": "AX/AR-23 Guard Dog",
+        "nameZh": "\"护卫犬\"",
+        "description": "配备解放者突击步枪的自主无人机，提供360°掩护。返回背包重新装填。",
+        "traits": "Hellpod、Backpack",
+        "source": "Engineering Bay",
+        "stratagemType": "Backpack"
+      },
+      {
+        "name": "AX/LAS-5 Rover",
+        "cooldown": "480s",
+        "cost": "7500 补给币",
+        "unlockLevel": "",
+        "nameEn": "AX/LAS-5 Rover",
+        "nameZh": "AX/LAS-5 漫游车",
+        "description": "配备激光步枪的自主无人机，提供360°掩护。返回背包冷却。",
+        "traits": "Hellpod、Backpack",
+        "source": "Engineering Bay",
+        "stratagemType": "Backpack"
+      },
+      {
+        "name": "SH-32 Shield Generator Pack",
+        "cooldown": "480s",
+        "cost": "10000 补给币",
+        "unlockLevel": "",
+        "nameEn": "SH-32 Shield Generator Pack",
+        "nameZh": "护盾生成背包",
+        "description": "将穿戴者包裹在球形护盾中，阻挡高速抛射物。部署后有限定寿命。",
+        "traits": "Hellpod、Backpack",
+        "source": "Engineering Bay",
+        "stratagemType": "Backpack"
+      },
+      {
+        "name": "SH-51 Directional Shield",
+        "cooldown": "300s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "SH-51 Directional Shield",
+        "nameZh": "SH-51 定向护盾",
+        "description": "一种单手装置，在用户前方部署宽大的能量屏障。屏障为半渗透性，仅阻挡来自外部的高速抛射物，允许用户自由射击穿过。",
+        "traits": "Hellpod、Backpack",
+        "source": "[[Urban Legends Premium Warbond#Page 1|Urban Legends]] <small>{{Tooltip|P1|Page 1}}</small>",
+        "stratagemType": "Backpack"
+      },
+      {
+        "name": "AX/FLAM-75 Hot Dog",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "AX/FLAM-75 Hot Dog",
+        "nameZh": "热狗",
+        "description": "配备火焰喷射器的自主无人机。返回背包补充燃料罐。",
+        "traits": "Hellpod、Backpack、Incendiary",
+        "source": "[[Python Commandos Premium Warbond#Page 1|Python Commandos]] <small>{{Tooltip|P1|Page 1}}</small>",
+        "stratagemType": "Backpack"
+      },
+      {
+        "name": "B-100 Portable Hellbomb",
+        "cooldown": "300s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "B-100 Portable Hellbomb",
+        "nameZh": "便携式地狱火炸弹",
+        "description": "一种背包式地狱火炸弹，可由穿戴者或盟友武装，启动倒计时。建议用户在倒计时归零前卸下背包。",
+        "traits": "Hellpod、Explosive、Backpack、Anti-Tank",
+        "source": "[[Servants_of_Freedom_Premium_Warbond#Page 3|Servants of Freedom]] <small>{{Tooltip|P3|Page 3}}</small>",
+        "stratagemType": "Backpack"
+      },
+      {
+        "name": "AX/ARC-3 K-9",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "AX/ARC-3 K-9",
+        "nameZh": "K-9",
+        "description": "一款人道的自主无人机，配备改装的电弧发射器。能够通过多个目标投射电弧。射击间无需充电。",
+        "traits": "Hellpod、Backpack、Anti-Tank、Arc",
+        "source": "[[Force of Law Premium Warbond#Page 3|Force of Law]] <small>{{Tooltip|P3|Page 3}}</small>",
+        "stratagemType": "Backpack"
+      },
+      {
+        "name": "LIFT-860 Hover Pack",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "LIFT-860 Hover Pack",
+        "nameZh": "LIFT-860 悬浮背包",
+        "description": "为使用者提供短暂的固定高度飞行，稳定性足以支持精确射击。",
+        "traits": "Hellpod、Backpack",
+        "source": "[[Borderline Justice Premium Warbond#Page 3|Borderline Justice]] <small>{{Tooltip|P3|Page 3}}</small>",
+        "stratagemType": "Backpack"
+      },
+      {
+        "name": "AX/TX-13 Dog Breath",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "AX/TX-13 Dog Breath",
+        "nameZh": "AX/TX-13 腐息",
+        "description": "一种无人机，通过向附近敌人喷射腐蚀性气体来保护使用者，使敌人暂时失明和减速。返回背包补给。",
+        "traits": "Hellpod、Backpack、Caustic",
+        "source": "[[Chemical Agents Premium Warbond#Page 3|Chemical Agents]] <small>{{Tooltip|P3|Page 3}}</small>",
+        "stratagemType": "Backpack"
+      },
+      {
+        "name": "LIFT-182 Warp Pack",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "LIFT-182 Warp Pack",
+        "nameZh": "LIFT-182 传送背包",
+        "description": "一个以暗物质为动力的背包，可生成便携式微型虫洞。这种安全且经过充分验证的技术允许佩戴者短距离传送。警告：背包过载时请勿使用。",
+        "traits": "Hellpod、Backpack",
+        "source": "[[Control Group Premium Warbond#Page_3|Control Group]] <small>{{Tooltip|P3|Page 3}}</small>",
+        "stratagemType": "Backpack"
+      }
+    ],
+    "vehicles": [
+      {
+        "name": "M-105 Stalwart",
+        "cooldown": "480s",
+        "cost": "3500 补给币",
+        "unlockLevel": "",
+        "nameEn": "M-105 Stalwart",
+        "nameZh": "M-105 盟友",
+        "description": "紧凑的小口径机枪。以易用性为代价换取威力，装填速度比重型机枪更快。"
+      },
+      {
+        "name": "M-1000 Maxigun",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "M-1000 Maxigun",
+        "nameZh": "M-1000 重装机枪",
+        "description": "一款弹链式加特林机枪，弹药容量异常大。无法用标准非弹链弹药装填。"
+      },
+      {
+        "name": "M-103 Supply FRV",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "M-103 Supply FRV",
+        "nameZh": "M-103 补给FRV",
+        "description": "一款高速侦察车，配备自动防御炮塔和挂载的补给架，允许前线人员在移动中补充弹药和医疗物资。",
+        "traits": "Vehicle、Medium Armor Penetrating",
+        "source": "Hangar",
+        "stratagemType": "Vehicle"
+      },
+      {
+        "name": "M-104 Incinerator FRV",
+        "cooldown": "480s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "M-104 Incinerator FRV",
+        "nameZh": "M-104 焚烧FRV",
+        "description": "一款专业侦察车，配备更重的装甲、带钉的冲撞格栅和车顶安装的重型火焰喷射器，以牺牲座位为代价；这款FRV最多可搭载三名地狱潜水员，提供高速正义，并能强力清除受阻的运输路线。",
+        "traits": "Vehicle、Incendiary",
+        "source": "Hangar",
+        "stratagemType": "Vehicle"
+      },
+      {
+        "name": "EXO-49 Emancipator Exosuit",
+        "cooldown": "420s",
+        "cost": "20000 补给币",
+        "unlockLevel": "",
+        "nameEn": "EXO-49 Emancipator Exosuit",
+        "nameZh": "EXO-49 \"解放者\"外骨骼装甲",
+        "description": "一款配备双管自动炮的外骨骼装甲，旨在提供持续的爆炸火力。",
+        "traits": "Explosive、Vehicle、Anti-Tank",
+        "source": "Robotics Workshop",
+        "stratagemType": "Vehicle"
+      },
+      {
+        "name": "EXO-45 Patriot Exosuit",
+        "cooldown": "420s",
+        "cost": "20000 补给币",
+        "unlockLevel": "",
+        "nameEn": "EXO-45 Patriot Exosuit",
+        "nameZh": "EXO-45 \"爱国者\"外骨骼装甲",
+        "description": "一款配备火箭发射器和加特林机枪的外骨骼装甲，提供对重型单位和小型目标群的可靠灵活性。",
+        "traits": "Explosive、Vehicle、Anti-Tank、Medium Armor Penetrating",
+        "source": "Robotics Workshop",
+        "stratagemType": "Vehicle"
+      },
+      {
+        "name": "M-102 Gunner FRV",
+        "cooldown": "480s",
+        "cost": "25000 补给币",
+        "unlockLevel": "",
+        "nameEn": "M-102 Gunner FRV"
+      },
+      {
+        "name": "TD-220 Bastion MK XVI",
+        "cooldown": "780s",
+        "cost": "35000 补给币",
+        "unlockLevel": "",
+        "nameEn": "TD-220 Bastion MK XVI",
+        "nameZh": "堡垒MK XVI",
+        "description": "一款重装甲坦克歼击车，配备120mm高速主炮和重型同轴机枪。",
+        "traits": "Vehicle、Explosive、Anti-Tank、Heavy Armor Penetrating",
+        "source": "Hangar",
+        "stratagemType": "Vehicle"
+      },
+      {
+        "name": "EXO-55 Breakthrough Exosuit",
+        "cooldown": "420s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "EXO-55 Breakthrough Exosuit",
+        "nameZh": "EXO-55 \"突破\"外骨骼装甲",
+        "description": "一款配备高射炮和弹道护盾的外骨骼装甲，专为中近距离战斗优化。"
+      },
+      {
+        "name": "EXO-51 Lumberer Exosuit",
+        "cooldown": "420s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "EXO-51 Lumberer Exosuit",
+        "nameZh": "EXO-51 \"伐木者\"外骨骼装甲",
+        "description": "重新发明了第一次银河战争的伐木者，这款外骨骼配备了火焰喷射器和反坦克炮。",
+        "traits": "Explosive、Vehicle、Incendiary、Anti-Tank",
+        "source": "[[Exo Experts Premium Warbond#Page 2|Exo Experts]] <small>{{Tooltip|P2|Page 2}}</small>",
+        "stratagemType": "Vehicle"
+      }
+    ],
+    "logistics": [
+      {
+        "name": "Eagle Rearm",
+        "cooldown": "0s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "Eagle Rearm",
+        "nameZh": "重新武装\"飞鹰\"",
+        "stratagemType": "Ship"
+      },
+      {
+        "name": "Reinforce",
+        "cooldown": "0s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "Reinforce",
+        "nameZh": "增援",
+        "description": "队友随时都会悲惨地牺牲。",
+        "stratagemType": "Ship"
+      },
+      {
+        "name": "Resupply",
+        "cooldown": "180s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "Resupply",
+        "nameZh": "重新补给",
+        "stratagemType": "Ship"
+      }
+    ]
+  },
+  "defensive": {
+    "sentries": [
+      {
+        "name": "A/MG-43 Machine Gun Sentry",
+        "cooldown": "90s",
+        "cost": "1500 补给币",
+        "unlockLevel": "",
+        "nameEn": "A/MG-43 Machine Gun Sentry",
+        "nameZh": "哨戒机枪",
+        "description": "一种敏捷的自动机枪炮塔。即使地狱潜水员处于交叉火力中也会向目标射击。",
+        "traits": "Hellpod、Sentry、Medium Armor Penetrating",
+        "source": "Robotics Workshop",
+        "stratagemType": "Sentry"
+      },
+      {
+        "name": "A/G-16 Gatling Sentry",
+        "cooldown": "150s",
+        "cost": "4000 补给币",
+        "unlockLevel": "",
+        "nameEn": "A/G-16 Gatling Sentry",
+        "nameZh": "加特林哨戒炮",
+        "description": "一种射速极高的自动炮塔。注意：不会检查友方单位是否在火力线上。",
+        "traits": "Hellpod、Sentry、Medium Armor Penetrating",
+        "source": "Robotics Workshop",
+        "stratagemType": "Sentry"
+      },
+      {
+        "name": "A/AC-8 Autocannon Sentry",
+        "cooldown": "150s",
+        "cost": "6000 补给币",
+        "unlockLevel": "",
+        "nameEn": "A/AC-8 Autocannon Sentry",
+        "nameZh": "A/AC-8 自动哨戒炮",
+        "description": "一种自动火炮炮塔，发射反坦克弹药，射程远。牺牲了机动性换取射程和威力。",
+        "traits": "Hellpod、Sentry、Anti-Tank",
+        "source": "Robotics Workshop",
+        "stratagemType": "Sentry"
+      },
+      {
+        "name": "A/M-12 Mortar Sentry",
+        "cooldown": "180s",
+        "cost": "7000 补给币",
+        "unlockLevel": "",
+        "nameEn": "A/M-12 Mortar Sentry",
+        "nameZh": "迫击哨戒炮",
+        "description": "一种以高弧线发射强力炮弹的炮塔。擅长远程作战，能够攻击掩体后方的目标。",
+        "traits": "Hellpod、Explosive、Sentry、Medium Armor Penetrating",
+        "source": "Robotics Workshop",
+        "stratagemType": "Sentry"
+      },
+      {
+        "name": "A/MLS-4X Rocket Sentry",
+        "cooldown": "150s",
+        "cost": "7500 补给币",
+        "unlockLevel": "",
+        "nameEn": "A/MLS-4X Rocket Sentry",
+        "nameZh": "A/MLS-4X 火箭哨戒炮",
+        "description": "一种强大的自动化炮塔，擅长对抗装甲目标。炮塔主要瞄准较大的敌人。",
+        "traits": "Hellpod、Explosive、Sentry、Anti-Tank",
+        "source": "Robotics Workshop",
+        "stratagemType": "Sentry"
+      },
+      {
+        "name": "A/ARC-3 Tesla Tower",
+        "cooldown": "120s",
+        "cost": "8000 补给币",
+        "unlockLevel": "",
+        "nameEn": "A/ARC-3 Tesla Tower",
+        "nameZh": "特斯拉塔",
+        "description": "一种向近距离目标发射电荷的炮塔。为避免友军伤害，请保持卧姿。",
+        "traits": "Hellpod、Sentry",
+        "source": "Bridge",
+        "stratagemType": "Sentry"
+      },
+      {
+        "name": "A/M-23 EMS Mortar Sentry",
+        "cooldown": "180s",
+        "cost": "8000 补给币",
+        "unlockLevel": "",
+        "nameEn": "A/M-23 EMS Mortar Sentry",
+        "nameZh": "电磁冲击波迫击哨戒炮",
+        "description": "一种发射静电场发生器的炮塔，减缓敌人的推进。",
+        "traits": "Hellpod、Explosive、Sentry",
+        "source": "Robotics Workshop",
+        "stratagemType": "Sentry"
+      },
+      {
+        "name": "A/LAS-98 Laser Sentry",
+        "cooldown": "150s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "A/LAS-98 Laser Sentry",
+        "nameZh": "A/LAS-98 激光哨戒炮",
+        "description": "一种发射强大而精准激光束的炮塔。警告：超载散热器可能导致不良后果。",
+        "traits": "Hellpod、Sentry、Heavy Armor Penetrating、Heat、Beam",
+        "source": "[[Control Group Premium Warbond#Page 2|Control Group]] <small>{{Tooltip|P2|Page 2}}</small>",
+        "stratagemType": "Sentry"
+      },
+      {
+        "name": "A/FLAM-40 Flame Sentry",
+        "cooldown": "100s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "A/FLAM-40 Flame Sentry",
+        "nameZh": "火焰喷射哨戒炮",
+        "description": "一种自动火焰喷射炮塔。警告：燃料罐在破裂时容易爆炸。",
+        "traits": "Hellpod、Incendiary、Sentry",
+        "source": "[[Urban Legends Premium Warbond#Page 2|Urban Legends]] <small>{{Tooltip|P2|Page 2}}</small>",
+        "stratagemType": "Sentry"
+      },
+      {
+        "name": "A/GM-17 Gas Mortar Sentry",
+        "cooldown": "180s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "A/GM-17 Gas Mortar Sentry",
+        "nameZh": "瓦斯迫击哨戒炮",
+        "description": "一种自动发射毒气弹的炮塔。其瞄准系统优先选择尚未表现出毒气吸入症状的敌对单位。建议用户在产生的人群控制区域的显著上风处停留。",
+        "traits": "Hellpod、Explosive、Sentry",
+        "source": "[[Entrenched Division Premium Warbond#Page 2|Entrenched Division]] <small>{{Tooltip|P2|Page 2}}</small>",
+        "stratagemType": "Sentry"
+      }
+    ],
+    "emplacements": [
+      {
+        "name": "MD-6 Anti-Personnel Minefield",
+        "cooldown": "120s",
+        "cost": "1500 补给币",
+        "unlockLevel": "",
+        "nameEn": "MD-6 Anti-Personnel Minefield",
+        "nameZh": "反步兵雷区",
+        "description": "部署防御性反步兵雷区，以阻止敌人推进。",
+        "traits": "Hellpod、Explosive、Medium Armor Penetrating",
+        "source": "Engineering Bay",
+        "stratagemType": "Emplacement"
+      },
+      {
+        "name": "MD-I4 Incendiary Mines",
+        "cooldown": "120s",
+        "cost": "4000 补给币",
+        "unlockLevel": "",
+        "nameEn": "MD-I4 Incendiary Mines",
+        "nameZh": "燃烧地雷",
+        "description": "部署防御性燃烧雷区，触发时会点燃地形和目标。",
+        "traits": "Hellpod、Explosive、Incendiary",
+        "source": "Engineering Bay",
+        "stratagemType": "Emplacement"
+      },
+      {
+        "name": "MD-17 Anti-Tank Mines",
+        "cooldown": "120s",
+        "cost": "7000 补给币",
+        "unlockLevel": "",
+        "nameEn": "MD-17 Anti-Tank Mines",
+        "nameZh": "反坦克地雷",
+        "description": "散布强力反坦克地雷，造成重型穿甲伤害。雷区密度相对较小地雷较低。",
+        "traits": "Hellpod、Explosive、Anti-Tank",
+        "source": "Engineering Bay",
+        "stratagemType": "Emplacement"
+      },
+      {
+        "name": "FX-12 Shield Generator Relay",
+        "cooldown": "90s",
+        "cost": "9000 补给币",
+        "unlockLevel": "",
+        "nameEn": "FX-12 Shield Generator Relay",
+        "nameZh": "防护罩生成中继器",
+        "description": "一种静止能量护盾，提供对弹丸的防护。部署后有有限的使用寿命。",
+        "traits": "Hellpod",
+        "source": "Bridge",
+        "stratagemType": "Emplacement"
+      },
+      {
+        "name": "E/MG-101 HMG Emplacement",
+        "cooldown": "180s",
+        "cost": "10000 补给币",
+        "unlockLevel": "",
+        "nameEn": "E/MG-101 HMG Emplacement",
+        "nameZh": "E/MG-101 重机枪部署支架",
+        "description": "一种有人操作的机枪工事，对轻甲目标提供卓越火力。转向缓慢，请明智放置。",
+        "traits": "Hellpod、Heavy Armor Penetrating",
+        "source": "Bridge",
+        "stratagemType": "Emplacement"
+      },
+      {
+        "name": "E/GL-21 Grenadier Battlement",
+        "cooldown": "120s",
+        "cost": "10000 补给币",
+        "unlockLevel": "",
+        "nameEn": "E/GL-21 Grenadier Battlement",
+        "nameZh": "E/GL-21 掷弹兵防卫墙",
+        "description": "一种带有榴弹发射器的静止弹道掩体。可以保护多个地狱潜水员免受轻武器火力伤害。",
+        "traits": "Hellpod、Explosive、Medium Armor Penetrating",
+        "source": "Bridge",
+        "stratagemType": "Emplacement"
+      },
+      {
+        "name": "MD-8 Gas Mines",
+        "cooldown": "120s",
+        "cost": "12000 补给币",
+        "unlockLevel": "",
+        "nameEn": "MD-8 Gas Mines",
+        "nameZh": "毒气地雷",
+        "description": "部署在激活时释放毒气的地雷，暂时使大多数敌人致盲并减速。",
+        "traits": "Hellpod、Explosive、Caustic",
+        "source": "Engineering Bay",
+        "stratagemType": "Emplacement"
+      },
+      {
+        "name": "E/AT-12 Anti-Tank Emplacement",
+        "cooldown": "180s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "E/AT-12 Anti-Tank Emplacement",
+        "nameZh": "E/AT-12 反坦克炮台",
+        "description": "一种强大的有人操作火炮工事，能够在远距离消灭装甲目标。",
+        "traits": "Hellpod、Anti-Tank",
+        "source": "[[Urban Legends Premium Warbond#Page 3|Urban Legends]] <small>{{Tooltip|P3|Page 3}}</small>",
+        "stratagemType": "Emplacement"
+      }
+    ]
+  },
+  "mission": {
+    "objectives": [
+      {
+        "name": "SoS Beacon",
+        "cooldown": "0s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "SoS Beacon",
+        "nameZh": "求救信标",
+        "stratagemType": "Ship"
+      },
+      {
+        "name": "Call In Super Destroyer",
+        "cooldown": "",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "Call In Super Destroyer",
+        "nameZh": "呼叫超级驱逐舰",
+        "stratagemType": "Ship"
+      },
+      {
+        "name": "Cargo Container",
+        "cooldown": "0s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "Cargo Container",
+        "nameZh": "货物集装箱",
+        "stratagemType": "Objective"
+      },
+      {
+        "name": "Dark Fluid Vessel",
+        "cooldown": "30s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "Dark Fluid Vessel",
+        "nameZh": "暗流体背包",
+        "traits": "Hellpod、Backpack",
+        "stratagemType": "Objective"
+      },
+      {
+        "name": "Hive Breaker Drill",
+        "cooldown": "0s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "Hive Breaker Drill",
+        "nameZh": "蜂巢破坏钻",
+        "stratagemType": "Objective"
+      },
+      {
+        "name": "NUX-223 Hellbomb",
+        "cooldown": "30s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "NUX-223 Hellbomb",
+        "nameZh": "NUX-223 地狱火炸弹",
+        "stratagemType": "Objective"
+      },
+      {
+        "name": "Prospecting Drill",
+        "cooldown": "0s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "Prospecting Drill",
+        "nameZh": "勘探钻",
+        "stratagemType": "Objective"
+      },
+      {
+        "name": "SEAF Artillery",
+        "cooldown": "0s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "SEAF Artillery",
+        "nameZh": "超级地球武装部队大炮",
+        "stratagemType": "Objective"
+      },
+      {
+        "name": "Seismic Probe",
+        "cooldown": "0s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "Seismic Probe",
+        "nameZh": "地震探测器",
+        "stratagemType": "Objective"
+      },
+      {
+        "name": "SSSD Delivery",
+        "cooldown": "0s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "SSSD Delivery",
+        "nameZh": "运送超级固态硬盘",
+        "stratagemType": "Objective"
+      },
+      {
+        "name": "Super Earth Flag",
+        "cooldown": "0s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "Super Earth Flag",
+        "nameZh": "超级地球旗帜",
+        "stratagemType": "Objective"
+      },
+      {
+        "name": "Tectonic Drill",
+        "cooldown": "0s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "Tectonic Drill",
+        "nameZh": "地壳钻",
+        "stratagemType": "Objective"
+      },
+      {
+        "name": "Upload Data",
+        "cooldown": "0s",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "Upload Data",
+        "nameZh": "上传数据",
+        "stratagemType": "Objective"
+      },
+      {
+        "name": "Reinforcement Pods",
+        "cooldown": "",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "Reinforcement Pods",
+        "nameZh": "增援舱",
+        "description": "hellpods将在任务开始时部署到此位置。由于超级驱逐舰不在，正常增援将不可用。确保此地点将获得额外增援，他们将直接从此位置部署。",
+        "stratagemType": "Objective"
+      },
+      {
+        "name": "Orbital Illumination Flare",
+        "cooldown": "",
+        "cost": "",
+        "unlockLevel": "",
+        "nameEn": "Orbital Illumination Flare",
+        "nameZh": "轨道照明弹",
+        "stratagemType": "Other"
+      }
+    ]
+  }
+}

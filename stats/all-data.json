@@ -1,0 +1,1437 @@
+{
+  "enemies": {
+    "terminids": {
+      "name": "终结族",
+      "subfactions": [
+        {
+          "name": "基础终结族",
+          "enemies": [
+            {
+              "name": "Scavenger",
+              "description": "The lowliest of Terminids, slow and weak, but capable of attracting nearby bug breaches."
+            },
+            {
+              "name": "Bile Spitter",
+              "description": "One of the smallest Terminids, but still deadly with its ranged acid spit."
+            },
+            {
+              "name": "Pouncer",
+              "description": "Agile Terminids that are able to leap great distances to attack Helldivers."
+            },
+            {
+              "name": "Hunter",
+              "description": "Stealthy Terminids engaging in ambush tactics, able to leap great distances and slow Helldivers with their tongue."
+            },
+            {
+              "name": "Shrieker",
+              "description": "Flying Terminids specialized in hit-and-run tactics."
+            },
+            {
+              "name": "Warrior",
+              "description": "Medium sized Terminid adept in close-quarters combat."
+            },
+            {
+              "name": "Bile Warrior",
+              "description": "A mutated variant of the Warrior that explodes upon death."
+            },
+            {
+              "name": "Alpha Warrior",
+              "description": "A faster and deadlier variant of the Warrior. Spawned by Alpha Commanders."
+            },
+            {
+              "name": "Hive Guard",
+              "description": "A variant of the Warrior with medium armor covering its head and legs."
+            },
+            {
+              "name": "Nursing Spewer",
+              "description": "A sluggish, medium armored Terminid that can spew corrosive bile over a wide area."
+            },
+            {
+              "name": "Bile Spewer",
+              "description": "An armored variant of the Nursing Spewer capable of launching Bile mortars."
+            },
+            {
+              "name": "Brood Commander",
+              "description": "Leadership-class Terminid capable of coordinating attacks and deploying reinforcements."
+            },
+            {
+              "name": "Alpha Commander",
+              "description": "A heavier variant of the Brood Commander, capable of calling in Alpha Warriors."
+            },
+            {
+              "name": "Stalker",
+              "description": "A specialized Terminid capable of turning partially invisible and ambushing Helldivers. Spawns from [Stalker Lairs](/wiki/Stalker%5FLair \"Stalker Lair\")."
+            },
+            {
+              "name": "Charger",
+              "description": "Fast-moving Terminid specialized in charging attacks. Covered head to claw in heavy armor."
+            },
+            {
+              "name": "Spore Charger",
+              "description": "A Charger variant that creates a thick fog and a massive explosion on death."
+            },
+            {
+              "name": "Charger Behemoth",
+              "description": "A Charger variant with even more durable armor."
+            },
+            {
+              "name": "Impaler",
+              "description": "Heavily armored Terminid that uses large, bladed tentacles to disrupt Helldiver movements."
+            },
+            {
+              "name": "Bile Titan",
+              "description": "Massive Terminid with a potent bile attack, stomp attacks, and heavy armor."
+            },
+            {
+              "name": "Dragonroach",
+              "description": "Massive flying Terminid with a potent fire breath attack and heavy armor."
+            },
+            {
+              "name": "Hive Lord",
+              "description": "Gigantic Terminid capable of traversing underground, expelling bile and crushing targets with its body weight."
+            }
+          ]
+        },
+        {
+          "name": "掠食变体",
+          "enemies": [
+            {
+              "name": "Predator Hunter",
+              "description": "A mutated variant of the Hunter that is significantly more aggressive, capable of cloaking, and can spew bile."
+            },
+            {
+              "name": "Predator Stalker",
+              "description": "A mutated, more aggressive variant of the Stalker that is unable to cloak but spawns as a regular part of patrols."
+            }
+          ]
+        },
+        {
+          "name": "孢子爆发变体",
+          "enemies": [
+            {
+              "name": "Spore Burst Scavenger",
+              "description": "A mutated variant of the Scavenger that explodes into a deadly spore cloud upon death."
+            },
+            {
+              "name": "Spore Burst Hunter",
+              "description": "A mutated variant of the Hunter that explodes into a deadly spore cloud upon death."
+            },
+            {
+              "name": "Spore Burst Warrior",
+              "description": "A mutated variant of the Warrior that explodes into a deadly spore cloud upon death."
+            },
+            {
+              "name": "Spore Burst Bile Titan",
+              "description": "A mutated variant of the Bile Titan with a potent bile spew capable of buffing nearby enemies."
+            }
+          ]
+        },
+        {
+          "name": "裂隙变体",
+          "enemies": [
+            {
+              "name": "Rupture Warrior",
+              "description": "A burrowing variant of the Warrior."
+            },
+            {
+              "name": "Rupture Spewer",
+              "description": "A burrowing variant of the Bile Spewer."
+            },
+            {
+              "name": "Rupture Charger",
+              "description": "A burrowing variant of the Charger."
+            }
+          ]
+        }
+      ]
+    },
+    "automatons": {
+      "name": "机器人",
+      "subfactions": [
+        {
+          "name": "基础机器人",
+          "enemies": [
+            {
+              "name": "Trooper",
+              "description": "Light Automaton unit armed with a fusion SMG and explosive grenades."
+            },
+            {
+              "name": "Brawler",
+              "description": "Light Automaton unit armed with twin heated blades that specializes in close quarters combat."
+            },
+            {
+              "name": "Commissar",
+              "description": "Light Automaton squad leader armed with sidearm and heat blade for versatile offensive options."
+            },
+            {
+              "name": "Rocket Raider",
+              "description": "Light Automaton unit armed with a rocket launcher."
+            },
+            {
+              "name": "Assault Raider",
+              "description": "Light Automaton unit armed with a fusion pistol, a blade, and a jetpack."
+            },
+            {
+              "name": "Marauder",
+              "description": "Reinforced Automaton unit armed with a fusion rifle and explosive grenades."
+            },
+            {
+              "name": "MG Raider",
+              "description": "Reinforced Automaton unit armed with a fusion machine gun, explosive grenades, and a volatile backpack with a tendency to explode."
+            },
+            {
+              "name": "Berserker",
+              "description": "Durable Automaton unit armed with dual chainsaws that specialize in close quarters combat."
+            },
+            {
+              "name": "Devastator",
+              "description": "Medium-armored Automaton unit armed with fusion assault cannons."
+            },
+            {
+              "name": "Rocket Devastator",
+              "description": "Devastator variant armed with fusion arm cannons and shoulder-mounted rocket launchers, capable of hitting Helldivers behind cover."
+            },
+            {
+              "name": "Heavy Devastator",
+              "description": "Devastator variant armed with a fusion machine gun and a large shield, capable of suppressing Helldivers and blocking incoming fire."
+            },
+            {
+              "name": "Scout Strider",
+              "description": "Armored Automaton recon walker, armed with a heavy fusion repeater and manned by a single Trooper shielded from small arms fire from the front."
+            },
+            {
+              "name": "Reinforced Scout Strider",
+              "description": "A reinforced variant of the Scout Strider armed with rockets and armor surrounding the entire pilot."
+            },
+            {
+              "name": "Hulk Obliterator",
+              "description": "Large, heavily armored Automaton unit armed with dual rocket launchers."
+            },
+            {
+              "name": "Hulk Scorcher",
+              "description": "Hulk variant armed with a heavy flamethrower and large sawblade, specializing in close quarters combat."
+            },
+            {
+              "name": "Hulk Bruiser",
+              "description": "Hulk variant equipped with a burst rocket launcher and fusion autocannon."
+            },
+            {
+              "name": "War Strider",
+              "description": "Heavily armored Automaton walker unit armed with Heavy Fusion Repeaters and explosive grenade launchers."
+            },
+            {
+              "name": "Annihilator Tank",
+              "description": "Tank-armored Automaton unit armed with fusion machine guns and a large cannon."
+            },
+            {
+              "name": "Shredder Tank",
+              "description": "Tank variant armed with a quad-linked heavy fusion cycler turret."
+            },
+            {
+              "name": "Barrager Tank",
+              "description": "Tank variant armed with a large missile array capable of direct & mortar fire."
+            },
+            {
+              "name": "Gunship",
+              "description": "Medium-armored flying Automaton unit armed with fusion machine guns and rockets."
+            },
+            {
+              "name": "Dropship",
+              "description": "Unarmed Automaton ship that drops in fellow Automaton units in response to a Bot Drop flare."
+            },
+            {
+              "name": "Factory Strider",
+              "description": "Massive Automaton quad-walker, armed with twin fusion gatling guns and a large burst-cannon. Capable of creating and deploying squads of [Devastators](/wiki/Devastator \"Devastator\")."
+            }
+          ]
+        },
+        {
+          "name": "飞鹰旅",
+          "enemies": [
+            {
+              "name": "Jet Brigade Commissar",
+              "description": "Commissar variant equipped with a jetpack for leaping large distances."
+            },
+            {
+              "name": "Jet Brigade Trooper",
+              "description": "Trooper variant equipped with a jetpack for leaping large distances."
+            },
+            {
+              "name": "Jet Brigade MG Raider",
+              "description": "MG Raider variant equipped with a jetpack for leaping large distances."
+            },
+            {
+              "name": "Jet Brigade Devastator",
+              "description": "Devastator variant equipped with a jetpack for leaping large distances."
+            },
+            {
+              "name": "Jet Brigade Hulk Scorcher",
+              "description": "A variant of the [Hulk Scorcher](/wiki/Hulk%5FScorcher \"Hulk Scorcher\") equipped with a large jetpack, allowing them to leap great distances."
+            },
+            {
+              "name": "Jet Brigade Hulk Bruiser",
+              "description": "A variant of the [Hulk Bruiser](/wiki/Hulk%5FBruiser \"Hulk Bruiser\") equipped with a large jetpack, allowing them to leap great distances."
+            }
+          ]
+        },
+        {
+          "name": "焚烧军团",
+          "enemies": [
+            {
+              "name": "Pyro Trooper",
+              "description": "Reinforced Automaton unit equipped with a flamethrower and a backpack-mounted fuel tank."
+            },
+            {
+              "name": "Incendiary Rocket Raider",
+              "description": "Light Automaton unit armed with a specialized rocket launcher."
+            },
+            {
+              "name": "Incendiary MG Devastator",
+              "description": "Heavy Devastator variant with a slower firing incendiary fusion machine gun."
+            },
+            {
+              "name": "Conflagration Devastator",
+              "description": "Devastator variant armed with an incendiary fusion shotgun and a large shield, capable of suppressing Helldivers and blocking incoming fire."
+            },
+            {
+              "name": "Hulk Firebomber",
+              "description": "Hulk variant equipped with a large flamethrower and incendiary grenade launcher."
+            }
+          ]
+        },
+        {
+          "name": "生化人军团",
+          "enemies": [
+            {
+              "name": "Radical",
+              "description": "Cybernetically enhanced human soldiers equipped with a heavy shotgun and \"techno-martial arts.\""
+            },
+            {
+              "name": "Agitator",
+              "description": "Cyborg field commanders, able to take direct command of their Automaton underlings."
+            },
+            {
+              "name": "Vox Engine",
+              "description": "Massive Cyborg Mech equipped with heavy fusion cannons, a missile array and gatling guns."
+            }
+          ]
+        }
+      ]
+    },
+    "illuminate": {
+      "name": "光明族",
+      "subfactions": [
+        {
+          "name": "基础光明族",
+          "enemies": [
+            {
+              "name": "Voteless",
+              "description": "An Agile skirmisher unit that attacks in hordes."
+            },
+            {
+              "name": "Watcher",
+              "description": "Flying drone equipped with arc weaponry and the ability to call for reinforcements."
+            },
+            {
+              "name": "Overseer",
+              "description": "Elite unit equipped with an energy shield and a deadly lance capable of launching an explosive projectile, usually accompanies hordes of Voteless."
+            },
+            {
+              "name": "Elevated Overseer",
+              "description": "Elite unit equipped with automatic plasma rifles and jet-packs, usually accompanies hordes of Voteless."
+            },
+            {
+              "name": "Crescent Overseer",
+              "description": "Elite unit equipped with a large plasma cannon, capable of direct & mortar fire, usually accompanies hordes of Voteless."
+            },
+            {
+              "name": "Fleshmob",
+              "description": "An amalgamation of Voteless corpses, this large Illuminate unit specializes in close quarters combat and charges at Helldivers to attack."
+            },
+            {
+              "name": "Harvester",
+              "description": "Massive autonomous tripod with an energy shield and a large laser weapon. Can also use arc weaponry in close-quarters."
+            },
+            {
+              "name": "Stingray",
+              "description": "Flying Illuminate unit that deploys strafing runs against Helldivers, dealing massive damage over a large area."
+            },
+            {
+              "name": "Warp Ship",
+              "description": "Transport aircraft used for deploying reinforcements for the Illuminate."
+            },
+            {
+              "name": "Leviathan",
+              "description": "Tank-armored flying Illuminate unit, armed with large beams cannons and bomb bays."
+            },
+            {
+              "name": "Illuminate Overship",
+              "description": "Unarmed host ships, these units act as command centers for Illuminate ground forces."
+            }
+          ]
+        },
+        {
+          "name": "掠夺者",
+          "enemies": [
+            {
+              "name": "Veracitor",
+              "description": "A piloted Illuminate war machine, with arm-like appendages."
+            },
+            {
+              "name": "Gatekeeper",
+              "description": "A piloted Illuminate war machine, with plasma guns and increased armor."
+            },
+            {
+              "name": "Obtruder",
+              "description": "Swarming drones that fire plasma projectiles and travel in groups. A variation of the watcher."
+            }
+          ]
+        }
+      ]
+    },
+    "superEarth": {
+      "name": "超级地球",
+      "subfactions": [
+        {
+          "name": "友军",
+          "enemies": [
+            {
+              "name": "Civilian",
+              "description": "Unarmed Super Earth citizens, mostly found running away from danger."
+            },
+            {
+              "name": "SEAF Soldier",
+              "description": "Lightly-armored Super Earth ground troops, armed with assault rifles and explosive grenades."
+            },
+            {
+              "name": "Helldiver",
+              "description": "Super Earth's elite fighting force, these units can be equipped with a variety of weapons, stratagems, and employ a variety of tactics."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "weapons": {
+    "primary": {
+      "assaultRifle": [
+        {
+          "name": "AR-23 Liberator",
+          "armorPenetration": ""
+        },
+        {
+          "name": "AR-23P Liberator Penetrator",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "AR-23C Liberator Concussive",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "StA-52 Assault Rifle",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "AR-32 Pacifier",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "AR-2 Coyote",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "MA5C Assault Rifle",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "AR-23A Liberator Carbine",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "AR-61 Tenderizer",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "BR-14 Adjudicator",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "AR/GL-21 One-Two",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "AR-59 Suppressor",
+          "armorPenetration": "Light"
+        }
+      ],
+      "marksmanRifle": [
+        {
+          "name": "R-2 Amendment",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "R-2124 Constitution",
+          "armorPenetration": ""
+        },
+        {
+          "name": "R-6 Deadeye",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "R-63 Diligence",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "R-63CS Diligence Counter Sniper",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "R-72 Censor",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "R-4 Hyena",
+          "armorPenetration": "Medium"
+        }
+      ],
+      "submachineGun": [
+        {
+          "name": "MP-98 Knight",
+          "armorPenetration": ""
+        },
+        {
+          "name": "StA-11 SMG",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "M7S SMG",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "SMG-32 Reprimand",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "SMG-37 Defender",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "SMG-72 Pummeler",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "SMG/FLAM-34 Stoker",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "SMG-203 Gallant",
+          "armorPenetration": "Medium"
+        }
+      ],
+      "shotgun": [
+        {
+          "name": "SG-8 Punisher",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "SG-8S Slugger",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "SG-20 Halt",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "SG-451 Cookout",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "DBS-2 Double Freedom",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "M90A Shotgun",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "SG-225 Breaker",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "SG-225SP Breaker Spray&Pray",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "SG-225IE Breaker Incendiary",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "SG-97 Sweeper",
+          "armorPenetration": "Medium"
+        }
+      ],
+      "explosive": [
+        {
+          "name": "CB-9 Exploding Crossbow",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "R-36 Eruptor",
+          "armorPenetration": "Heavy"
+        }
+      ],
+      "energy": [
+        {
+          "name": "SG-8P Punisher Plasma",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "PLAS-39 Accelerator Rifle",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "ARC-12 Blitzer",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "LAS-5 Scythe",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "LAS-16 Sickle",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "LAS-17 Double-Edge Sickle",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "PLAS-1 Scorcher",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "PLAS-101 Purifier",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "LAS-13 Trident",
+          "armorPenetration": "Light"
+        }
+      ],
+      "special": [
+        {
+          "name": "VG-70 Variable",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "FLAM-66 Torcher",
+          "armorPenetration": "Heavy"
+        },
+        {
+          "name": "JAR-5 Dominator",
+          "armorPenetration": "Medium"
+        }
+      ]
+    },
+    "secondary": {
+      "pistol": [
+        {
+          "name": "P-92 Warrant",
+          "armorPenetration": ""
+        },
+        {
+          "name": "P-2 Peacemaker",
+          "armorPenetration": ""
+        },
+        {
+          "name": "P-19 Redeemer",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "P-113 Verdict",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "M6C/SOCOM Pistol",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "P-4 Senator",
+          "armorPenetration": "Heavy"
+        },
+        {
+          "name": "P-69 Veto",
+          "armorPenetration": "Medium"
+        }
+      ],
+      "melee": [
+        {
+          "name": "CQC-19 Stun Lance",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "CQC-2 Saber",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "CQC-30 Stun Baton",
+          "armorPenetration": ""
+        },
+        {
+          "name": "CQC-5 Combat Hatchet",
+          "armorPenetration": ""
+        },
+        {
+          "name": "CQC-73 Entrenchment Tool",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "CQC-42 Machete",
+          "armorPenetration": ""
+        }
+      ],
+      "special": [
+        {
+          "name": "P-11 Stim Pistol",
+          "armorPenetration": ""
+        },
+        {
+          "name": "SG-22 Bushwhacker",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "LAS-58 Talon",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "P-72 Crisper",
+          "armorPenetration": "Heavy"
+        },
+        {
+          "name": "GP-31 Grenade Pistol",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "LAS-7 Dagger",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "GP-20 Ultimatum",
+          "armorPenetration": "Anti-Tank II"
+        },
+        {
+          "name": "PLAS-15 Loyalist",
+          "armorPenetration": "Light"
+        },
+        {
+          "name": "P-35 Re-Educator",
+          "armorPenetration": "Heavy"
+        },
+        {
+          "name": "P-33 Missile Pistol",
+          "armorPenetration": "Anti-Tank I"
+        }
+      ]
+    },
+    "throwable": {
+      "standard": [
+        {
+          "name": "TED-63 Dynamite",
+          "armorPenetration": "Heavy"
+        },
+        {
+          "name": "G-6 Frag",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "G-12 High Explosive",
+          "armorPenetration": ""
+        },
+        {
+          "name": "G-10 Incendiary",
+          "armorPenetration": "Medium"
+        },
+        {
+          "name": "G-7 Pineapple",
+          "armorPenetration": "Medium"
+        }
+      ],
+      "special": [
+        {
+          "name": "G-16 Impact",
+          "armorPenetration": "Heavy"
+        },
+        {
+          "name": "G-13 Incendiary Impact",
+          "armorPenetration": "Medium"
+        }
+      ]
+    },
+    "support": []
+  },
+  "stratagems": {
+    "offensive": {
+      "orbital": [
+        {
+          "name": "Orbital Precision Strike",
+          "cooldown": "90s",
+          "cost": "免费",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Orbital Gatling Barrage",
+          "cooldown": "70s",
+          "cost": "1500 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Orbital Gas Strike",
+          "cooldown": "75s",
+          "cost": "4000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Orbital 120mm HE Barrage",
+          "cooldown": "180s",
+          "cost": "4000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Orbital Airburst Strike",
+          "cooldown": "100s",
+          "cost": "4000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Orbital Smoke Strike",
+          "cooldown": "75s",
+          "cost": "4000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Orbital EMS Strike",
+          "cooldown": "75s",
+          "cost": "6000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Orbital 380mm HE Barrage",
+          "cooldown": "240s",
+          "cost": "7500 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Orbital Walking Barrage",
+          "cooldown": "240s",
+          "cost": "7500 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Orbital Laser",
+          "cooldown": "300s",
+          "cost": "10000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Orbital Napalm Barrage",
+          "cooldown": "240s",
+          "cost": "10000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Orbital Railcannon Strike",
+          "cooldown": "180s",
+          "cost": "10000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Eagle Strafing Run",
+          "cooldown": "15s",
+          "cost": "1500 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Eagle Airstrike",
+          "cooldown": "15s",
+          "cost": "4000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Eagle Cluster Bomb",
+          "cooldown": "15s",
+          "cost": "4000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Eagle Smoke Strike",
+          "cooldown": "15s",
+          "cost": "4000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Eagle Napalm Airstrike",
+          "cooldown": "15s",
+          "cost": "5000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Eagle 110mm Rocket Pods",
+          "cooldown": "15s",
+          "cost": "7500 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Eagle 500kg Bomb",
+          "cooldown": "15s",
+          "cost": "10000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "MG-43 Machine Gun",
+          "cooldown": "480s",
+          "cost": "免费",
+          "unlockLevel": ""
+        },
+        {
+          "name": "EAT-17 Expendable Anti-Tank",
+          "cooldown": "70s",
+          "cost": "3000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "M-105 Stalwart",
+          "cooldown": "480s",
+          "cost": "3500 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "LAS-98 Laser Cannon",
+          "cooldown": "480s",
+          "cost": "4000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "APW-1 Anti-Materiel Rifle",
+          "cooldown": "480s",
+          "cost": "5000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "GL-21 Grenade Launcher",
+          "cooldown": "480s",
+          "cost": "6000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "GR-8 Recoilless Rifle",
+          "cooldown": "480s",
+          "cost": "6000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "FLAM-40 Flamethrower",
+          "cooldown": "480s",
+          "cost": "6000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "MG-206 Heavy Machine Gun",
+          "cooldown": "480s",
+          "cost": "6000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "AC-8 Autocannon",
+          "cooldown": "480s",
+          "cost": "7000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "ARC-3 Arc Thrower",
+          "cooldown": "480s",
+          "cost": "7000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "LAS-99 Quasar Cannon",
+          "cooldown": "480s",
+          "cost": "7500 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "RL-77 Airburst Rocket Launcher",
+          "cooldown": "480s",
+          "cost": "8000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "MLS-4X Commando",
+          "cooldown": "120s",
+          "cost": "8000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "FAF-14 Spear",
+          "cooldown": "480s",
+          "cost": "9000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "RS-422 Railgun",
+          "cooldown": "480s",
+          "cost": "10000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "StA-X3 W.A.S.P. Launcher",
+          "cooldown": "480s",
+          "cost": "12000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "CQC-20 Breaching Hammer",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "PLAS-45 Epoch",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "MGX-42 Bullet Storm",
+          "cooldown": "70s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "S-11 Speargun",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "CQC-9 Defoliation Tool",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "TX-41 Sterilizer",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "EAT-700 Expendable Napalm",
+          "cooldown": "140s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "EAT-411 Leveller",
+          "cooldown": "140s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "GL-52 De-Escalator",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "GL-28 Belt-Fed Grenade Launcher",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "B/MD C4 Pack",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "MS-11 Solo Silo",
+          "cooldown": "180s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "B/FLAM-80 Cremator",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "M-1000 Maxigun",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "CQC-1 One True Flag",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "B-1 Supply Pack",
+          "cooldown": "480s",
+          "cost": "4000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "LIFT-850 Jump Pack",
+          "cooldown": "480s",
+          "cost": "6000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "SH-20 Ballistic Shield Backpack",
+          "cooldown": "240s",
+          "cost": "6000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "AX/AR-23 Guard Dog",
+          "cooldown": "480s",
+          "cost": "7500 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "AX/LAS-5 Rover",
+          "cooldown": "480s",
+          "cost": "7500 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "SH-32 Shield Generator Pack",
+          "cooldown": "480s",
+          "cost": "10000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "SH-51 Directional Shield",
+          "cooldown": "300s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "AX/FLAM-75 Hot Dog",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "B-100 Portable Hellbomb",
+          "cooldown": "300s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "AX/ARC-3 K-9",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "LIFT-860 Hover Pack",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "AX/TX-13 Dog Breath",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "LIFT-182 Warp Pack",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "M-103 Supply FRV",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "M-104 Incinerator FRV",
+          "cooldown": "480s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "EXO-49 Emancipator Exosuit",
+          "cooldown": "420s",
+          "cost": "20000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "EXO-45 Patriot Exosuit",
+          "cooldown": "420s",
+          "cost": "20000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "M-102 Fast Recon Vehicle",
+          "cooldown": "480s",
+          "cost": "25000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "TD-220 Bastion MK XVI",
+          "cooldown": "780s",
+          "cost": "35000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "EXO-55 Breakthrough Exosuit",
+          "cooldown": "420s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "EXO-51 Lumberer Exosuit",
+          "cooldown": "420s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "A/MG-43 Machine Gun Sentry",
+          "cooldown": "90s",
+          "cost": "1500 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "A/G-16 Gatling Sentry",
+          "cooldown": "150s",
+          "cost": "4000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "A/AC-8 Autocannon Sentry",
+          "cooldown": "150s",
+          "cost": "6000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "A/M-12 Mortar Sentry",
+          "cooldown": "180s",
+          "cost": "7000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "A/MLS-4X Rocket Sentry",
+          "cooldown": "150s",
+          "cost": "7500 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "A/ARC-3 Tesla Tower",
+          "cooldown": "120s",
+          "cost": "8000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "A/M-23 EMS Mortar Sentry",
+          "cooldown": "180s",
+          "cost": "8000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "A/LAS-98 Laser Sentry",
+          "cooldown": "150s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "A/FLAM-40 Flame Sentry",
+          "cooldown": "100s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "A/GM-17 Gas Mortar Sentry",
+          "cooldown": "180s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "MD-6 Anti-Personnel Minefield",
+          "cooldown": "120s",
+          "cost": "1500 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "MD-I4 Incendiary Mines",
+          "cooldown": "120s",
+          "cost": "4000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "MD-17 Anti-Tank Mines",
+          "cooldown": "120s",
+          "cost": "7000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "FX-12 Shield Generator Relay",
+          "cooldown": "90s",
+          "cost": "9000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "E/MG-101 HMG Emplacement",
+          "cooldown": "180s",
+          "cost": "10000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "E/GL-21 Grenadier Battlement",
+          "cooldown": "120s",
+          "cost": "10000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "MD-8 Gas Mines",
+          "cooldown": "120s",
+          "cost": "12000 补给币",
+          "unlockLevel": ""
+        },
+        {
+          "name": "E/AT-12 Anti-Tank Emplacement",
+          "cooldown": "180s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Call In Super Destroyer",
+          "cooldown": "",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Eagle Rearm",
+          "cooldown": "0s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Resupply",
+          "cooldown": "180s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "SoS Beacon",
+          "cooldown": "0s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Reinforce",
+          "cooldown": "0s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Cargo Container",
+          "cooldown": "0s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Dark Fluid Vessel",
+          "cooldown": "30s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "NUX-223 Hellbomb",
+          "cooldown": "30s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "SEAF Artillery",
+          "cooldown": "0s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Seismic Probe",
+          "cooldown": "0s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Super Earth Flag",
+          "cooldown": "0s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Tectonic Drill",
+          "cooldown": "0s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Upload Data",
+          "cooldown": "0s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Hive Breaker Drill",
+          "cooldown": "0s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Reinforcement Pods",
+          "cooldown": "",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "SSSD Delivery",
+          "cooldown": "0s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Prospecting Drill",
+          "cooldown": "0s",
+          "cost": "",
+          "unlockLevel": ""
+        },
+        {
+          "name": "Orbital Illumination Flare",
+          "cooldown": "",
+          "cost": "",
+          "unlockLevel": ""
+        }
+      ],
+      "eagle": []
+    },
+    "supply": {
+      "supportWeapons": [],
+      "backpacks": [],
+      "vehicles": []
+    },
+    "defensive": {
+      "sentries": [],
+      "emplacements": []
+    },
+    "mission": []
+  }
+}

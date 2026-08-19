@@ -1,0 +1,2153 @@
+{
+  "_metadata": {
+    "version": "2.0.0",
+    "description": "深度机制数据 - 包含机制关系图、计算公式、交互规则、协同克制关系",
+    "updated": "2026-07-28"
+  },
+
+  "damageSystem": {
+    "_description": "伤害系统核心机制 - 定义伤害类型、护甲穿透、敌人弱点的交互关系",
+    
+    "damageTypes": {
+      "ballistic": {
+        "name": "弹道",
+        "nameZh": "弹道",
+        "icon": "bullet",
+        "baseBehavior": "常规弹道伤害，无特殊效果",
+        "strengths": ["中距离稳定输出", "对无甲/轻甲目标高效"],
+        "weaknesses": ["重甲目标伤害衰减", "对能量护盾无效"],
+        "formula": {
+          "effectiveDamage": "baseDamage × armorMultiplier × rangeMultiplier",
+          "armorMultiplier": "1.0 (AP >= AV) | 0.65 (AP = AV) | 0.0 (AP < AV)",
+          "rangeMultiplier": "1.0 (optimal range内) | 0.8 (衰减区) | 0.5 (远距离)"
+        }
+      },
+      "explosion": {
+        "name": "爆炸",
+        "nameZh": "爆炸",
+        "icon": "explosion",
+        "baseBehavior": "范围伤害，可穿透结构",
+        "strengths": ["AOE清场", "对聚集敌人高效", "可穿透部分护甲"],
+        "weaknesses": ["对单个高价值目标效率低", "可能伤及队友/环境物体"],
+        "formula": {
+          "directDamage": "baseDamage × armorMultiplier (中心点)",
+          "splashDamage": "baseDamage × 0.5 × distanceFactor (半径内)",
+          "distanceFactor": "1.0 (中心) | 0.8 (0.5R) | 0.5 (边缘)"
+        }
+      },
+      "fire": {
+        "name": "火焰",
+        "nameZh": "火焰",
+        "icon": "fire",
+        "baseBehavior": "即时伤害 + 持续灼烧伤害(DoT)",
+        "strengths": ["对终结族额外伤害", "点燃DoT持续伤害", "可清理孢子/粘液"],
+        "weaknesses": ["被水分/酸性环境克制", "对机器人效果减半", "可能引发环境爆炸"],
+        "dot": {
+          "duration": 3,
+          "tickInterval": 0.5,
+          "tickDamage": "baseDamage × 0.15",
+          "totalDotDamage": "baseDamage × 0.9"
+        }
+      },
+      "incendiaryHeavy": {
+        "name": "重型燃烧",
+        "nameZh": "重型燃烧",
+        "icon": "fire_big",
+        "baseBehavior": "高额即时伤害 + 额外高DoT",
+        "strengths": ["对大型敌人DoT倍增", "适合应对泰坦级单位"],
+        "weaknesses": ["冷却长", "弹药稀缺"],
+        "dot": {
+          "duration": 5,
+          "tickInterval": 0.25,
+          "tickDamage": "baseDamage × 0.25",
+          "totalDotDamage": "baseDamage × 5.0"
+        }
+      },
+      "arc": {
+        "name": "电弧",
+        "nameZh": "电弧",
+        "icon": "electric",
+        "baseBehavior": "链式闪电，可穿透护甲，附加眩晕",
+        "strengths": ["对机器人/电子单位额外伤害", "链式攻击多个目标", "附加1秒眩晕"],
+        "weaknesses": ["对有机生物效果减半", "需要导电环境(金属/潮湿)"],
+        "chain": {
+          "maxTargets": 5,
+          "falloff": "每跳衰减30%",
+          "stunChance": 0.8
+        }
+      },
+      "plasma": {
+        "name": "等离子",
+        "nameZh": "等离子",
+        "icon": "plasma",
+        "baseBehavior": "能量伤害，对护盾/护甲高效",
+        "strengths": ["穿透护盾/重甲", "对光能族特攻", "命中即爆炸"],
+        "weaknesses": ["弹药稀缺", "高后坐力"],
+        "shieldBonus": "对护盾单位额外+50%伤害"
+      },
+      "acid": {
+        "name": "酸液",
+        "nameZh": "酸液",
+        "icon": "acid",
+        "baseBehavior": "穿甲腐蚀 + 减速",
+        "strengths": ["穿透护甲无视AP检查", "附加减速debuff", "持续腐蚀伤害"],
+        "weaknesses": ["对非生物目标效果差", "可能腐蚀环境物体"],
+        "effects": {
+          "slowPercent": 30,
+          "slowDuration": 2,
+          "armorPierceOverride": true
+        }
+      },
+      "gas": {
+        "name": "毒气",
+        "nameZh": "毒气",
+        "icon": "gas",
+        "baseBehavior": "范围持续伤害 + 减速 + 混乱",
+        "strengths": ["对群体敌人高效", "附加混乱状态", "持续时间长"],
+        "weaknesses": ["对戴面具/防护的目标无效", "可能影响队友"],
+        "modes": {
+          "mk1": {
+            "duration": 6,
+            "tickDamage": "baseDamage × 0.2",
+            "confusionDuration": 5
+          },
+          "mk2": {
+            "duration": 10,
+            "tickDamage": "baseDamage × 0.3",
+            "confusionDuration": 9
+          }
+        }
+      },
+      "impact": {
+        "name": "冲击",
+        "nameZh": "冲击",
+        "icon": "impact",
+        "baseBehavior": "击退/眩晕伤害",
+        "strengths": ["击退后创造进攻窗口", "对快速敌人有效"],
+        "weaknesses": ["对大型/重装目标无效", "低伤害输出"],
+        "effects": {
+          "knockbackForce": 25,
+          "stunChance": 0.3
+        }
+      },
+      "continuousLaser": {
+        "name": "持续激光",
+        "nameZh": "持续激光",
+        "icon": "laser",
+        "baseBehavior": "持续光束伤害，无弹道下坠",
+        "strengths": ["无弹道下坠", "即时命中", "可切割轻型掩体"],
+        "weaknesses": ["过热机制", "对镜子/反射表面无效"],
+        "overheat": {
+          "threshold": 100,
+          "cooldown": 5
+        }
+      },
+      "melee": {
+        "name": "近战",
+        "nameZh": "近战",
+        "icon": "sword",
+        "baseBehavior": "近距离无声攻击",
+        "strengths": ["潜行时无声", "可连续击退锁定", "不需要弹药"],
+        "weaknesses": ["攻击距离极短", "容易遭受反击"],
+        "quickMelee": {
+          "standardDamage": 75,
+          "vsDurable": 8,
+          "staggerForce": 25,
+          "pushForce": 30
+        }
+      }
+    },
+
+    "armorPierceSystem": {
+      "_description": "护甲穿透等级与敌人护甲值的匹配关系",
+      "levels": {
+        "unarmored": {
+          "level": 0,
+          "name": "无甲",
+          "nameZh": "无甲",
+          "damageReceived": 1.0
+        },
+        "light": {
+          "level": 1,
+          "name": "轻型",
+          "nameZh": "轻型",
+          "damageReceived": 1.0,
+          "weakTo": ["ballistic", "explosion", "fire"]
+        },
+        "medium": {
+          "level": 2,
+          "name": "中型",
+          "nameZh": "中型",
+          "damageReceived": {
+            "lightAP": 1.0,
+            "mediumAP": 0.65,
+            "heavyAP": 0.0
+          },
+          "weakTo": ["mediumAP_weapons", "heavyAP_weapons", "explosion"]
+        },
+        "heavy": {
+          "level": 3,
+          "name": "重型",
+          "nameZh": "重型",
+          "damageReceived": {
+            "lightAP": 0.0,
+            "mediumAP": 0.65,
+            "heavyAP": 1.0
+          },
+          "weakTo": ["heavyAP_weapons", "explosion", "plasma"]
+        },
+        "titanium": {
+          "level": 4,
+          "name": "钛合金",
+          "nameZh": "钛合金",
+          "damageReceived": {
+            "lightAP": 0.0,
+            "mediumAP": 0.0,
+            "heavyAP": 0.65
+          },
+          "weakTo": ["explosion", "plasma", "railgun"]
+        }
+      },
+      "hitResult": {
+        "redHitmarker": {
+          "condition": "weaponAP > enemyAV",
+          "damageMultiplier": 1.0,
+          "description": "红色命中 - 完全穿透"
+        },
+        "whiteHitmarker": {
+          "condition": "weaponAP = enemyAV",
+          "damageMultiplier": 0.65,
+          "description": "白色命中 - 部分穿透"
+        },
+        "ricochet": {
+          "condition": "weaponAP < enemyAV",
+          "damageMultiplier": 0.0,
+          "description": "弹跳 - 无法穿透"
+        }
+      }
+    },
+
+    "factionWeaknesses": {
+      "terminids": {
+        "name": "终结族",
+        "nameZh": "终结族",
+        "primaryWeaknesses": ["fire", "explosion"],
+        "secondaryWeaknesses": ["ballistic"],
+        "resistances": ["acid"],
+        "specialNotes": [
+          "终结族对火焰伤害有150%加成",
+          "大型终结族(泰坦级)对爆炸伤害最敏感",
+          "孢子爆发变种死亡时释放酸液，使用远程武器"
+        ],
+        "damageMultipliers": {
+          "fire": 1.5,
+          "explosion": 1.3,
+          "ballistic": 1.0,
+          "plasma": 1.1,
+          "arc": 0.7,
+          "acid": 0.5
+        }
+      },
+      "automatons": {
+        "name": "机器人",
+        "nameZh": "机器人",
+        "primaryWeaknesses": ["arc", "plasma"],
+        "secondaryWeaknesses": ["heavyAP_weapons", "laser"],
+        "resistances": ["fire", "ballistic_light"],
+        "specialNotes": [
+          "电弧伤害对机器人有200%加成(电子系统过载)",
+          "重型护甲目标(毁灭者/裁决者)需要重型穿甲",
+          "机器人对火焰伤害有50%抗性",
+          "电子战单位(如炮艇)对电磁伤害100%额外"
+        ],
+        "damageMultipliers": {
+          "arc": 2.0,
+          "plasma": 1.5,
+          "heavyAP": 1.3,
+          "ballistic": 0.7,
+          "fire": 0.5,
+          "explosion": 0.9
+        }
+      },
+      "illuminate": {
+        "name": "光能族",
+        "nameZh": "光能族",
+        "primaryWeaknesses": ["explosion", "plasma"],
+        "secondaryWeaknesses": ["heavyAP_weapons"],
+        "resistances": ["ballistic", "fire"],
+        "specialNotes": [
+          "光能族有能量护盾系统，先破盾再打本体",
+          "等离子伤害对护盾有额外加成",
+          "精神控制单位对特定伤害类型免疫",
+          "利维坦级单位需要轨道打击才能有效伤害"
+        ],
+        "damageMultipliers": {
+          "plasma": 1.5,
+          "explosion": 1.3,
+          "heavyAP": 1.2,
+          "ballistic": 0.8,
+          "fire": 0.7,
+          "arc": 1.0
+        },
+        "shieldSystem": {
+          "shieldHP": "bodyHP × 0.5",
+          "shieldRegen": "0 (战斗中不恢复)",
+          "shieldRecoveryDelay": 5,
+          "shieldBreakBonus": "等离子/爆炸伤害对护盾×1.5"
+        }
+      }
+    },
+
+    "stateEffectInteractions": {
+      "_description": "状态效果之间的叠加、覆盖、增强关系",
+      "stackingRules": [
+        {
+          "combination": ["fire", "fire"],
+          "result": "不叠加，取最高DoT",
+          "durationRule": "最长持续时间优先"
+        },
+        {
+          "combination": ["fire", "acid"],
+          "result": "同时生效，酸液可延缓火焰熄灭",
+          "damageBonus": "火焰DoT持续时间+1秒"
+        },
+        {
+          "combination": ["fire", "gas"],
+          "result": "气体被点燃时爆炸",
+          "effect": "范围爆炸伤害+50%燃烧"
+        },
+        {
+          "combination": ["stun", "stun"],
+          "result": "不叠加，重置为最长时间",
+          "durationRule": "最大持续时间优先"
+        },
+        {
+          "combination": ["knockback", "stun"],
+          "result": "击退优先于眩晕，眩晕重置",
+          "note": "先击退再眩晕"
+        },
+        {
+          "combination": ["slow", "slow"],
+          "result": "不叠加，取最大减速比例",
+          "durationRule": "最长持续时间优先"
+        }
+      ],
+      "breakRules": {
+        "fireBreaksOn": ["water", "acid"],
+        "stunBreaksOn": ["damage_break"],
+        "slowBreaksOn": ["explosion"]
+      }
+    }
+  },
+
+  "spawnSystem": {
+    "_description": "敌人生成机制 - 定义生成规则、倍率、触发条件",
+    
+    "coreMechanics": {
+      "safeBubble": {
+        "radius": 75,
+        "description": "玩家周围75米为安全区，敌人不会在此范围内生成"
+      },
+      "patrolSpawnDistance": {
+        "min": 90,
+        "max": 150,
+        "base": 125,
+        "description": "巡逻队在玩家90-150米范围内生成"
+      },
+      "regionalInfluence": {
+        "radius": 150,
+        "spawnRateBonus": 0.5,
+        "description": "在目标/据点/撤离点150米范围内，生成速率+50%"
+      },
+      "extractionInfluence": {
+        "radius": 250,
+        "spawnRateBonus": 0.3,
+        "description": "撤离点250米范围内生成速率+30%"
+      }
+    },
+
+    "patrolSpawnRules": {
+      "_description": "巡逻队生成 - 最核心的生成机制",
+      
+      "baseSpawnInterval": {
+        "terminids": 8,
+        "automatons": 10,
+        "illuminate": 12
+      },
+      
+      "playerCountMultiplier": {
+        "1_player": 1.0,
+        "2_players": 0.833,
+        "3_players": 0.75,
+        "4_players": 0.67
+      },
+      
+      "separationRule": {
+        "threshold": 75,
+        "description": "玩家分离超过75米视为独立小队，各自独立生成巡逻队"
+      },
+      
+      "distanceMultiplier": {
+        "distanceFromObjective": {
+          "<50m": 0.5,
+          "50-150m": 1.0,
+          ">150m": 1.5
+        },
+        "distanceFromSpawn": {
+          "<200m": 2.0,
+          ">200m": 1.0
+        }
+      },
+      
+      "objectiveCompletionEffect": {
+        "primaryCompleted": 0.75,
+        "allNestsDestroyed": 0.8,
+        "description": "完成主要目标/摧毁所有据点后生成速率变化"
+      },
+      
+      "finalFormula": "spawnInterval = baseInterval × playerCountMult × distanceMult × objectiveMult"
+    },
+
+    "reinforcementMechanics": {
+      "triggerTypes": {
+        "dropPod": {
+          "description": "运输机空投增援",
+          "maxDelay": "基线生成间隔 × 1/6",
+          "enemyTypes": ["heavy_enemies", "elite_units"]
+        },
+        "wormholeRift": {
+          "description": "虫洞裂口生成敌人",
+          "maxDelay": "基线生成间隔 × 1/6",
+          "enemyTypes": ["special_enemies", "boss_units"],
+          "independentSpawn": true
+        }
+      },
+      
+      "respawnPenalty": {
+        "description": "玩家死亡会影响生成",
+        "effect": "消耗复活点数增加当前生成池",
+        "maxStacks": 3
+      }
+    },
+
+    "difficultyModifiers": {
+      "levelMultpliers": {
+        "trivial": { "spawnRate": 0.5, "enemyHealth": 0.7, "enemyDamage": 0.7 },
+        "easy": { "spawnRate": 0.7, "enemyHealth": 0.85, "enemyDamage": 0.85 },
+        "medium": { "spawnRate": 1.0, "enemyHealth": 1.0, "enemyDamage": 1.0 },
+        "hard": { "spawnRate": 1.3, "enemyHealth": 1.2, "enemyDamage": 1.2 },
+        "challenging": { "spawnRate": 1.6, "enemyHealth": 1.4, "enemyDamage": 1.4 },
+        "helldive": { "spawnRate": 2.0, "enemyHealth": 1.7, "enemyDamage": 1.7 },
+        "superHelldive": { "spawnRate": 2.5, "enemyHealth": 2.0, "enemyDamage": 2.0 }
+      }
+    }
+  },
+
+  "stealthSystem": {
+    "_description": "潜行与检测机制",
+    
+    "detectionMechanics": {
+      "detectionSteps": {
+        "suspicion": {
+          "state": "怀疑",
+          "stateEn": "Suspicion",
+          "trigger": "敌人感知到异常(声音/移动)",
+          "playerVisible": false,
+          "enemyBehavior": "停下搜索，降低警戒状态",
+          "timeout": 5
+        },
+        "alert": {
+          "state": "警觉",
+          "stateEn": "Alert",
+          "trigger": "敌人确认玩家位置(视线锁定)",
+          "playerVisible": true,
+          "enemyBehavior": "转向目标、呼叫增援",
+          "timeout": 10
+        },
+        "engaged": {
+          "state": "交战",
+          "stateEn": "Engaged",
+          "trigger": "敌人开始攻击",
+          "playerVisible": true,
+          "enemyBehavior": "全力攻击、追击"
+        }
+      },
+      
+      "detectionRanges": {
+        "sound": {
+          "walking": 10,
+          "running": 25,
+          "sprinting": 40,
+          "crouching": 3
+        },
+        "sight": {
+          "night": 8,
+          "fog": 12,
+          "storm": 15,
+          "normal": 25,
+          "clear": 35
+        }
+      },
+      
+      "environmentalModifiers": {
+        "night": { "sightRange": 0.5, "soundRange": 0.8 },
+        "snowstorm": { "sightRange": 0.6, "soundRange": 0.7 },
+        "fog": { "sightRange": 0.6, "soundRange": 1.0 },
+        "acidRain": { "sightRange": 0.8, "soundRange": 1.2 }
+      }
+    },
+    
+    "stealthTechniques": [
+      {
+        "technique": "匍匐移动",
+        "effect": "降低被发现概率70%",
+        "tradeoff": "移动速度降低50%"
+      },
+      {
+        "technique": "绕后接触",
+        "effect": "从敌人盲区接近",
+        "tradeoff": "需要预判敌人巡逻路线"
+      },
+      {
+        "technique": "声音诱饵",
+        "effect": "使用哨戒炮/诱饵转移敌人注意力",
+        "tradeoff": "有限数量"
+      },
+      {
+        "technique": "优先击杀呼叫者",
+        "effect": "防止增援到达",
+        "tradeoff": "击杀后其他敌人可能警觉"
+      }
+    ]
+  },
+
+  "environmentalInteractions": {
+    "_description": "环境条件与战斗系统的交互关系",
+    
+    "weatherEffects": {
+      "acidStorm": {
+        "name": "酸雨",
+        "damageModifier": {
+          "playerArmor": -0.3,
+          "enemyArmor": -0.3
+        },
+        "visionModifier": -0.1,
+        "special": "腐蚀地面物体"
+      },
+      "blizzard": {
+        "name": "暴风雪",
+        "movementModifier": -0.2,
+        "visionModifier": -0.3,
+        "weaponEffect": "武器过热速度-30%",
+        "special": "敌人声音探测范围-20%"
+      },
+      "extremeCold": {
+        "name": "极寒",
+        "fireRateModifier": -0.2,
+        "overheatDelay": 50,
+        "special": "武器过热延迟50%"
+      },
+      "fireTornado": {
+        "name": "火焰龙卷风",
+        "damage": {
+          "player": "持续伤害",
+          "enemy": "持续伤害"
+        },
+        "special": "路径上所有单位受伤害"
+      },
+      "intenseHeat": {
+        "name": "酷热",
+        "staminaDrain": 0.3,
+        "overheatSpeed": 0.5,
+        "special": "耐力消耗加快30%"
+      },
+      "ionStorm": {
+        "name": "离子风暴",
+        "stratagemEffect": "间歇禁用战备呼叫",
+        "stratagemCooldown": "冷却时间×1.5",
+        "special": "每30秒禁用10秒"
+      },
+      "meteorStorm": {
+        "name": "流星雨",
+        "damage": {
+          "player": 50,
+          "enemy": 200
+        },
+        "interval": 15,
+        "special": "随机位置高伤害"
+      },
+      "rainstorm": {
+        "name": "暴雨",
+        "visionModifier": -0.2,
+        "soundModifier": -0.1,
+        "special": "降低双方视野"
+      },
+      "sandstorm": {
+        "name": "沙尘暴",
+        "movementModifier": -0.15,
+        "visionModifier": -0.4,
+        "special": "大幅降低视野"
+      },
+      "thickFog": {
+        "name": "浓雾",
+        "visionModifier": -0.15,
+        "special": "轻微降低视野"
+      },
+      "tremors": {
+        "name": "地震",
+        "stunChance": 0.3,
+        "stunDuration": 1.5,
+        "special": "随机触发眩晕"
+      },
+      "volcanicActivity": {
+        "name": "火山活动",
+        "damage": {
+          "lava": "持续伤害",
+          "eruption": "大范围伤害"
+        },
+        "special": "周期性喷发"
+      }
+    },
+    
+    "terrainHazards": {
+      "lava": {
+        "type": "持续伤害",
+        "damagePerSecond": 50,
+        "counter": "火焰抗性护甲"
+      },
+      "acidFlower": {
+        "type": "接触伤害",
+        "damagePerSecond": 30,
+        "slowEffect": 0.3,
+        "counter": "远距离攻击"
+      },
+      "bugMine": {
+        "type": "爆炸伤害",
+        "damage": 200,
+        "trigger": "接触",
+        "counter": "远距离射击摧毁"
+      },
+      "icePlant": {
+        "type": "减速",
+        "slowEffect": 0.5,
+        "duration": 3,
+        "counter": "快速击杀"
+      },
+      "spikePlant": {
+        "type": "流血",
+        "damagePerSecond": 15,
+        "duration": 5,
+        "counter": "医疗支援"
+      }
+    }
+  },
+
+  "synergySystem": {
+    "_description": "机制间的协同与克制关系 - 用于智能配装推荐",
+    
+    "weaponSynergies": [
+      {
+        "combination": ["fire_weapon", "napalm_airstrike"],
+        "type": "damage_amplification",
+        "description": "火焰武器点燃的敌人被凝固汽油弹命中时，爆炸伤害+50%",
+        "multiplier": 1.5
+      },
+      {
+        "combination": ["explosive_weapon", "gas_grenade"],
+        "type": "detonation_chain",
+        "description": "爆炸武器可引爆气体区域，造成连锁爆炸",
+        "effect": "范围伤害×2"
+      },
+      {
+        "combination": ["arc_weapon", "heavy_armor"],
+        "type": "damage_amplification",
+        "description": "电弧对重甲目标有额外伤害加成",
+        "multiplier": 1.3
+      },
+      {
+        "combination": ["plasma_weapon", "shielded_enemy"],
+        "type": "shield_breaker",
+        "description": "等离子伤害优先击破护盾",
+        "shieldBonus": 1.5
+      },
+      {
+        "combination": ["acid_weapon", "fire_weapon"],
+        "type": "doT_extension",
+        "description": "酸液腐蚀延长火焰DoT持续时间",
+        "durationBonus": "+50%"
+      }
+    ],
+    
+    "stratagemSynergies": [
+      {
+        "combination": ["ems_strike", "heavy_weapon"],
+        "type": "opening_combo",
+        "description": "电磁眩晕后重型武器安全输出",
+        "damageWindow": "3秒眩晕"
+      },
+      {
+        "combination": ["smoke_strike", "stealth"],
+        "type": "stealth_assist",
+        "description": "烟雾弹掩护潜行撤退",
+        "stealthBonus": "被发现概率-60%"
+      },
+      {
+        "combination": ["supply_pack", "rapid_fire_weapon"],
+        "type": "sustainability",
+        "description": "补给背包支持高射速武器持续输出",
+        "ammoBonus": "弹药+50%"
+      },
+      {
+        "combination": ["medical_pack", "regen_armor"],
+        "type": "healing_synergy",
+        "description": "医疗支援配合再生护甲最大化生存",
+        "healingBonus": "+30%"
+      }
+    ],
+    
+    "counterRelations": [
+      {
+        "weapon": "fire_weapons",
+        "counterTarget": "terminids",
+        "effectiveness": 1.5,
+        "note": "终结族对火焰有额外弱点"
+      },
+      {
+        "weapon": "arc_weapons",
+        "counterTarget": "automatons",
+        "effectiveness": 2.0,
+        "note": "电弧对机器人造成双倍伤害"
+      },
+      {
+        "weapon": "plasma_weapons",
+        "counterTarget": "illuminate",
+        "effectiveness": 1.5,
+        "note": "等离子对光能族护盾特攻"
+      },
+      {
+        "weapon": "explosive_weapons",
+        "counterTarget": "all_factions",
+        "effectiveness": 1.2,
+        "note": "爆炸是通用有效伤害类型"
+      }
+    ],
+
+    "environmentWeaponMatchup": [
+      {
+        "environment": "volcano",
+        "bestWeapons": ["plasma", "heavy_ballistic"],
+        "worstWeapons": ["fire", "incendiary"],
+        "reason": "高温环境下火焰武器效率降低"
+      },
+      {
+        "environment": "snow",
+        "bestWeapons": ["rapid_fire", "laser"],
+        "worstWeapons": ["explosive"],
+        "reason": "雪地降低爆炸效果，适合快速射击"
+      },
+      {
+        "environment": "swamp",
+        "bestWeapons": ["explosive", "gas"],
+        "worstWeapons": ["ballistic_low"],
+        "reason": "开阔地形适合范围伤害"
+      },
+      {
+        "environment": "cave",
+        "bestWeapons": ["shotgun", "melee", "arc"],
+        "worstWeapons": ["sniper", "railgun"],
+        "reason": "近距离作战环境"
+      }
+    ]
+  },
+
+  "tacticalIntelligence": {
+    "_description": "战术情报 - 基于机制的战术建议系统",
+    
+    "missionTypeStrategies": {
+      "destroy": {
+        "primaryGoal": "摧毁目标设施",
+        "recommendedDamageTypes": ["explosion", "heavyAP"],
+        "keyMechanics": ["destructionThreshold", "structureDamage"],
+        "tacticalFlow": [
+          "1. 侦察目标位置",
+          "2. 用重型穿甲/爆炸武器削弱护甲",
+          "3. 使用轨道打击/飞鹰空袭摧毁",
+          "4. 清理残余敌人后撤离"
+        ]
+      },
+      "defend": {
+        "primaryGoal": "守住阵地",
+        "recommendedDamageTypes": ["ballistic", "fire", "explosion"],
+        "keyMechanics": ["spawnControl", "chokepointDefense"],
+        "tacticalFlow": [
+          "1. 建立防御阵地(哨戒炮/护盾)",
+          "2. 控制关键通道",
+          "3. 高射速武器压制虫群",
+          "4. 补给支援保持持续作战"
+        ]
+      },
+      "eliminate": {
+        "primaryGoal": "击杀精英/BOSS",
+        "recommendedDamageTypes": ["heavyAP", "plasma", "arc"],
+        "keyMechanics": ["weakpointTargeting", "bossPatterns"],
+        "tacticalFlow": [
+          "1. 识别BOSS类型和弱点",
+          "2. 使用克制武器集火弱点",
+          "3. 团队配合分担伤害",
+          "4. 保持移动避免反击"
+        ]
+      },
+      "collect": {
+        "primaryGoal": "收集样本/数据",
+        "recommendedDamageTypes": ["ballistic", "melee"],
+        "keyMechanics": ["speedMovement", "threatAvoidance"],
+        "tacticalFlow": [
+          "1. 快速移动收集样本",
+          "2. 避免不必要的战斗",
+          "3. 使用近战处理少量敌人",
+          "4. 高效撤离"
+        ]
+      },
+      "escort": {
+        "primaryGoal": "保护目标安全",
+        "recommendedDamageTypes": ["ballistic", "fire", "shield"],
+        "keyMechanics": ["formationDefense", "threatPriority"],
+        "tacticalFlow": [
+          "1. 保持保护阵型",
+          "2. 优先清理威胁目标",
+          "3. 护盾/医疗支援",
+          "4. 稳步推进"
+        ]
+      }
+    },
+    
+    "difficultyScaling": {
+      "easy": {
+        "enemyHealthMultiplier": 0.7,
+        "enemyDamageMultiplier": 0.7,
+        "spawnRateMultiplier": 0.5,
+        "recommendedTeamSize": "1-2人",
+        "notes": "适合新手，敌人数量少且脆弱"
+      },
+      "normal": {
+        "enemyHealthMultiplier": 0.85,
+        "enemyDamageMultiplier": 0.85,
+        "spawnRateMultiplier": 0.7,
+        "recommendedTeamSize": "2-3人",
+        "notes": "标准体验，适度挑战"
+      },
+      "hard": {
+        "enemyHealthMultiplier": 1.2,
+        "enemyDamageMultiplier": 1.2,
+        "spawnRateMultiplier": 1.3,
+        "recommendedTeamSize": "3-4人",
+        "notes": "敌人强化明显，需要团队协作"
+      },
+      "challenging": {
+        "enemyHealthMultiplier": 1.4,
+        "enemyDamageMultiplier": 1.4,
+        "spawnRateMultiplier": 1.6,
+        "recommendedTeamSize": "4人",
+        "notes": "精英敌人登场，需要精密配合"
+      },
+      "helldive": {
+        "enemyHealthMultiplier": 1.7,
+        "enemyDamageMultiplier": 1.7,
+        "spawnRateMultiplier": 2.0,
+        "recommendedTeamSize": "4人",
+        "notes": "泰坦级敌人频繁出现，重火力必备"
+      },
+      "superHelldive": {
+        "enemyHealthMultiplier": 2.0,
+        "enemyDamageMultiplier": 2.0,
+        "spawnRateMultiplier": 2.5,
+        "recommendedTeamSize": "4人",
+        "notes": "极限挑战，每个决策都至关重要"
+      }
+    }
+  },
+
+  "planetSystem": {
+    "_description": "星球系统深度机制 - 包含星球分类、环境交互、生物群系武器匹配和战术建议",
+    
+    "biomeCategories": {
+      "frozenBiomes": {
+        "name": "冰冻生物群系",
+        "biomes": ["Icy Glaciers", "Boneyard"],
+        "biomesZh": ["冰冷冰川", "墓地"],
+        "environmentalPenalties": {
+          "weaponRateOfFire": -0.2,
+          "weaponOverheatDelay": 0.5,
+          "movementSpeed": -0.1,
+          "visibility": -0.2
+        },
+        "recommendedWeapons": ["arc", "plasma", "heavyAP"],
+        "recommendedStratagems": ["EMS Strike", "Ice Spear"],
+        "tacticalTips": [
+          "低温环境下武器射速降低20%，选择高射速武器弥补",
+          "暴风雪降低移动和视野，使用哨戒炮和自动武器",
+          "极寒环境延迟武器过热，可以持续火力输出"
+        ]
+      },
+      "volcanicBiomes": {
+        "name": "火山生物群系",
+        "biomes": ["Volcanic Jungle", "Volcanic Plains"],
+        "biomesZh": ["火山丛林", "火山平原"],
+        "environmentalPenalties": {
+          "playerArmor": -0.3,
+          "enemyArmor": -0.2,
+          "fireDamageBonus": 0.2
+        },
+        "environmentalHazards": {
+          "lavaPools": {
+            "damagePerSecond": 50,
+            "radius": 5,
+            "counter": "远距离攻击"
+          },
+          "volcanicEruptions": {
+            "damage": 200,
+            "interval": 30,
+            "warningTime": 5
+          }
+        },
+        "recommendedWeapons": ["plasma", "heavyBallistic"],
+        "recommendedStratagems": ["Orbital Laser", "Railcannon Strike"],
+        "tacticalTips": [
+          "熔岩池造成持续伤害，避免靠近",
+          "火山喷发定期发生，注意预警时间",
+          "等离子武器在高温环境下效率提升"
+        ]
+      },
+      "acidBiomes": {
+        "name": "酸性生物群系",
+        "biomes": ["Acidic Badlands"],
+        "biomesZh": ["酸性荒地"],
+        "environmentalPenalties": {
+          "playerArmor": -0.3,
+          "enemyArmor": -0.3,
+          "corrosionRate": 0.1
+        },
+        "environmentalHazards": {
+          "acidPuddles": {
+            "damagePerSecond": 30,
+            "slowEffect": 0.3,
+            "duration": 4
+          }
+        },
+        "recommendedWeapons": ["ballistic", "arc"],
+        "recommendedStratagems": ["Shield Generator", "Medical Supply"],
+        "tacticalTips": [
+          "酸液会腐蚀护甲，携带医疗支援",
+          "酸液坑减速并造成持续伤害",
+          "电弧武器在潮湿环境中链式攻击效率更高"
+        ]
+      },
+      "toxicBiomes": {
+        "name": "毒雾生物群系",
+        "biomes": ["Deadlands", "Haunted Swamp"],
+        "biomesZh": ["死亡之地", "闹鬼沼泽"],
+        "environmentalPenalties": {
+          "visibility": -0.3,
+          "detectionRange": -0.2
+        },
+        "recommendedWeapons": ["shotgun", "melee", "arc"],
+        "recommendedStratagems": ["Flamethrower", "Gas Grenade"],
+        "tacticalTips": [
+          "浓雾降低视野和敌人发现距离",
+          "近战和霰弹枪在低能见度下优势明显",
+          "使用火焰武器清理毒雾和孢子"
+        ]
+      },
+      "sandyBiomes": {
+        "name": "沙漠生物群系",
+        "biomes": ["Desert Dunes", "Desert Cliffs", "Rocky Canyons"],
+        "biomesZh": ["沙漠沙丘", "沙漠悬崖", "岩石峡谷"],
+        "environmentalPenalties": {
+          "staminaDrain": 0.3,
+          "weaponOverheatSpeed": 0.5,
+          "visibility": -0.2
+        },
+        "environmentalHazards": {
+          "tremors": {
+            "stunChance": 0.3,
+            "stunDuration": 1.5,
+            "interval": 15
+          }
+        },
+        "recommendedWeapons": ["ballistic", "sniper", "railgun"],
+        "recommendedStratagems": ["Heavy Ammo", "Stamina Booster"],
+        "tacticalTips": [
+          "酷热环境加速耐力消耗，使用耐力强化",
+          "地震随机眩晕玩家，保持移动",
+          "开阔地形适合远距离精准射击"
+        ]
+      },
+      "swampBiomes": {
+        "name": "沼泽生物群系",
+        "biomes": ["Basic Swamp", "Haunted Swamp"],
+        "biomesZh": ["基础沼泽", "闹鬼沼泽"],
+        "environmentalPenalties": {
+          "movementSpeed": -0.15,
+          "visibility": -0.1
+        },
+        "environmentalHazards": {
+          "swampGas": {
+            "damagePerSecond": 15,
+            "confusionChance": 0.2,
+            "duration": 5
+          }
+        },
+        "recommendedWeapons": ["explosive", "gas", "shotgun"],
+        "recommendedStratagems": ["Napalm Airstrike", "Supply Pack"],
+        "tacticalTips": [
+          "沼泽移动速度降低15%，使用爆炸性武器",
+          "沼泽气造成混乱和伤害",
+          "密集植被适合气体和范围伤害"
+        ]
+      },
+      "jungleBiomes": {
+        "name": "丛林生物群系",
+        "biomes": ["Ionic Jungle", "Ethereal Jungle", "Volcanic Jungle"],
+        "biomesZh": ["离子丛林", "空灵丛林", "火山丛林"],
+        "environmentalPenalties": {
+          "visibility": -0.15,
+          "maneuverability": -0.1
+        },
+        "recommendedWeapons": ["shotgun", "arc", "plasma"],
+        "recommendedStratagems": ["Arc Towers", "Supply Pack"],
+        "tacticalTips": [
+          "丛林植被降低能见度，适合伏击",
+          "等离子武器对护盾型敌人高效",
+          "离子风暴可能间歇禁用战备"
+        ]
+      },
+      "crimsonBiomes": {
+        "name": "赤红生物群系",
+        "biomes": ["Ionic Crimson"],
+        "biomesZh": ["离子红境"],
+        "environmentalPenalties": {
+          "stratagemCooldown": 0.25,
+          "stratagemDisableChance": 0.1
+        },
+        "recommendedWeapons": ["ballistic", "explosive"],
+        "recommendedStratagems": ["Airstrike", "Railcannon"],
+        "tacticalTips": [
+          "离子风暴可能间歇禁用战备",
+          "装备轨道波动增加冷却时间",
+          "依赖常规武器和手动战术"
+        ]
+      },
+      "plainsBiomes": {
+        "name": "平原生物群系",
+        "biomes": ["Plains", "Scorched Moor", "Tundra"],
+        "biomesZh": ["平原", "烧焦的沼泽", "冻原"],
+        "environmentalPenalties": {
+          "visibility": 0
+        },
+        "recommendedWeapons": ["ballistic", "sniper", "explosive"],
+        "recommendedStratagems": ["Orbital Strike", "Heavy Ammo"],
+        "tacticalTips": [
+          "开阔地形适合远程和范围伤害",
+          "冻原环境有轻微移动惩罚",
+          "优先控制关键点和通道"
+        ]
+      },
+      "specialBiomes": {
+        "name": "特殊生物群系",
+        "biomes": ["Moon", "Supercolony"],
+        "biomesZh": ["月球", "超级殖民地"],
+        "environmentalPenalties": {
+          "gravityModifier": -0.2,
+          "visibility": -0.2
+        },
+        "recommendedWeapons": ["ballistic", "explosive", "plasma"],
+        "recommendedStratagems": ["Orbital Laser", "Reinforcement Pods"],
+        "tacticalTips": [
+          "低重力环境影响弹道",
+          "月球表面无大气，爆炸效果降低",
+          "超级殖民地敌人密集，需要持续火力"
+        ]
+      }
+    },
+
+    "environmentalConditionFormulas": {
+      "_description": "环境条件对战斗参数的影响公式",
+      
+      "temperatureEffects": {
+        "extremeCold": {
+          "rateOfFireModifier": "-20%",
+          "overheatDelay": "+50%",
+          "movementModifier": "-10%",
+          "duration": "持续整个任务"
+        },
+        "intenseHeat": {
+          "staminaDrainModifier": "+30%",
+          "overheatSpeedModifier": "+50%",
+          "rateOfFireModifier": "0%",
+          "duration": "周期性出现"
+        },
+        "normal": {
+          "rateOfFireModifier": "0%",
+          "overheatDelay": "0%",
+          "movementModifier": "0%"
+        }
+      },
+
+      "visibilityEffects": {
+        "thickFog": {
+          "enemySightRange": "-30%",
+          "playerSightRange": "-15%",
+          "enemyDetectionRange": "-20%"
+        },
+        "blizzard": {
+          "enemySightRange": "-20%",
+          "playerSightRange": "-30%",
+          "soundRange": "-20%"
+        },
+        "sandstorm": {
+          "enemySightRange": "-40%",
+          "playerSightRange": "-50%",
+          "movementModifier": "-15%"
+        },
+        "rainstorm": {
+          "enemySightRange": "-10%",
+          "playerSightRange": "-20%",
+          "soundRange": "-10%"
+        }
+      },
+
+      "weatherDamageEffects": {
+        "acidStorm": {
+          "playerArmorReduction": "-30%",
+          "enemyArmorReduction": "-30%",
+          "corrosionRate": "持续腐蚀"
+        },
+        "fireTornado": {
+          "playerDamage": "持续伤害",
+          "enemyDamage": "持续伤害",
+          "radius": 15
+        },
+        "meteorStorm": {
+          "playerDamage": 50,
+          "enemyDamage": 200,
+          "interval": 15,
+          "radius": 20
+        },
+        "volcanicActivity": {
+          "lavaDamage": 50,
+          "eruptionDamage": 300,
+          "eruptionInterval": 45
+        }
+      },
+
+      "stratagemInterference": {
+        "ionStorm": {
+          "disableChance": "100% 每30秒",
+          "disableDuration": 10,
+          "cooldownMultiplier": 1.25
+        },
+        "crimsonStorm": {
+          "disableChance": "25% 概率",
+          "disableDuration": 5,
+          "cooldownMultiplier": 1.15
+        }
+      }
+    },
+
+    "planetFactionInteraction": {
+      "_description": "星球阵营对敌方行为的影响",
+      
+      "superEarthPlanets": {
+        "characteristics": "安全区、有民用设施、可能有SEAF友军",
+        "missionTypes": ["防御", "反攻", "夺还"],
+        "enemyBehavior": {
+          "moreCautious": true,
+          "avoidPopulationCenters": true,
+          "focusOnMilitaryTargets": true
+        },
+        "recommendedApproach": [
+          "利用民用建筑作为掩体",
+          "SEAF单位可以提供辅助火力",
+          "保护平民可以获得额外奖励"
+        ]
+      },
+
+      "enemyControlledPlanets": {
+        "characteristics": "敌方据点、有敌方设施、敌方势力集中",
+        "missionTypes": ["进攻", "清除", "占领"],
+        "enemyBehavior": {
+          "moreAggressive": true,
+          "defendFixedPositions": true,
+          "useHeavyWeapons": true
+        },
+        "recommendedApproach": [
+          "使用重火力突破防线",
+          "优先摧毁敌方生产设施",
+          "小心敌方重型单位"
+        ]
+      },
+
+      "illuminateHomeworlds": {
+        "characteristics": "光能族家园、有能量结构、精神控制区域",
+        "missionTypes": ["歼灭", "破坏", "清除"],
+        "enemyBehavior": {
+          "useShields": true,
+          "teleportWhenLowHP": true,
+          "groupAttackBehavior": true
+        },
+        "recommendedApproach": [
+          "等离子武器破盾",
+          "集中火力防止传送逃跑",
+          "注意精神控制区域"
+        ]
+      }
+    },
+
+    "planetSelectionStrategy": {
+      "_description": "根据星球特征选择合适的作战策略",
+      
+      "difficultyAssessment": {
+        "environmentalDifficulty": {
+          "low": ["Tundra", "Plains"],
+          "medium": ["Icy Glaciers", "Basic Swamp", "Desert Dunes"],
+          "high": ["Acidic Badlands", "Deadlands", "Haunted Swamp"],
+          "extreme": ["Moon", "Supercolony"]
+        },
+        "factionDifficulty": {
+          "low": "Super Earth (己方控制)",
+          "medium": "Automatons (敌方常规)",
+          "high": "Terminids (终结族密集)",
+          "extreme": "Illuminate (光能族精英)"
+        },
+        "combinedDifficultyFormula": "baseDifficulty × (1 + envMultiplier + factionMultiplier) where envMultiplier = 0.1-0.3, factionMultiplier = 0.1-0.4"
+      },
+
+      "recommendedPlaystyles": {
+        "stealthPlanets": {
+          "biomes": ["Haunted Swamp", "Deadlands", "Basic Swamp"],
+          "environmentalConditions": ["Thick Fog", "None"],
+          "recommendedBuild": ["Stealth Armor", "Sniper Rifle", "Suppressed Weapons"],
+          "tacticalAdvantage": "浓雾降低敌人发现距离，适合潜行击杀"
+        },
+        "assaultPlanets": {
+          "biomes": ["Desert Dunes", "Desert Cliffs", "Plains"],
+          "environmentalConditions": ["Intense Heat", "Sandstorms", "None"],
+          "recommendedBuild": ["Heavy Armor", "Shotgun", "Explosive Weapons"],
+          "tacticalAdvantage": "开阔地形适合正面突击和重火力输出"
+        },
+        "defensePlanets": {
+          "biomes": ["Tundra", "Rocky Canyons", "Icy Glaciers"],
+          "environmentalConditions": ["Blizzards", "Tremors", "Extreme Cold"],
+          "recommendedBuild": ["Shield Generator", "Turret Stratagems", "Area Denial"],
+          "tacticalAdvantage": "恶劣环境有利于防御方，降低敌方进攻效率"
+        },
+        "reconPlanets": {
+          "biomes": ["Ethereal Jungle", "Ionic Jungle", "Volcanic Jungle"],
+          "environmentalConditions": ["None", "Rainstorms"],
+          "recommendedBuild": ["Light Armor", "Scout Weapons", "Mobility Stratagems"],
+          "tacticalAdvantage": "植被茂密适合侦察和快速部署"
+        }
+      },
+
+      "resourceScoring": {
+        "sampleScore": {
+          "highYield": ["Deadlands", "Acidic Badlands", "Volcanic Jungle"],
+          "mediumYield": ["Desert Dunes", "Icy Glaciers", "Basic Swamp"],
+          "lowYield": ["Tundra", "Plains", "Moon"]
+        },
+        "strategyScore": {
+          "easyStrategy": ["Tundra", "Plains", "Desert Dunes"],
+          "moderateStrategy": ["Icy Glaciers", "Basic Swamp", "Rocky Canyons"],
+          "hardStrategy": ["Deadlands", "Acidic Badlands", "Haunted Swamp"],
+          "brutalStrategy": ["Moon", "Supercolony", "Ionic Crimson"]
+        }
+      }
+    },
+
+    "planetTacticalBriefingTemplate": {
+      "_description": "星球战术简报模板 - 用于生成任务前的战术分析",
+      
+      "sections": [
+        {
+          "section": "星球概况",
+          "content": [
+            "星球名称和星区",
+            "生物群系类型",
+            "所属阵营"
+          ]
+        },
+        {
+          "section": "环境条件分析",
+          "content": [
+            "当前环境条件列表",
+            "环境条件对战斗的具体影响",
+            "可能的环境危险"
+          ]
+        },
+        {
+          "section": "敌方威胁评估",
+          "content": [
+            "敌方类型和可能出现的单位",
+            "敌方据点和防御结构",
+            "敌方特殊战术"
+          ]
+        },
+        {
+          "section": "推荐装备",
+          "content": [
+            "推荐主武器和副武器",
+            "推荐战备装备",
+            "推荐护甲和被动能力"
+          ]
+        },
+        {
+          "section": "战术建议",
+          "content": [
+            "推荐战术风格",
+            "关键注意事项",
+            "撤离路线规划"
+          ]
+        }
+      ]
+    }
+  },
+
+  "communityInsights": {
+    "_description": "B站社区实战评价 - 基于神之艾露西、上官筱幽、冻肉、Ac小程哥等权威UP主的配装经验与排行榜",
+    "updated": "2026-07-31",
+    "sources": [
+      { "name": "神之艾露西", "uid": "23458920", "contribution": "个人向武器与战备排行榜系列，详细的AP/伤害数据分析" },
+      { "name": "上官筱幽", "uid": "3162526", "contribution": "绝地潜兵超级攻略，2000小时游戏经验，三线配装体系" },
+      { "name": "冻肉", "uid": "625175987", "contribution": "单通全清一命实战视频，验证配装实际强度" },
+      { "name": "Ac小程哥", "uid": "390339031", "contribution": "全武器战备配装推荐攻略，月度版本更新" }
+    ],
+
+    "weaponTierList": {
+      "_description": "社区主武器分级（T0=版本答案, T1=主力选择, T2=备选, Trap=陷阱）- 基于神之艾露西排行榜+上官筱幽攻略+Ac小程哥月度版",
+      "terminids": {
+        "T0": [
+          { "weapon": "R-36 爆裂铳", "nameEn": "R-36 Eviscerator", "reason": "高总伤、重穿甲、范围伤害，经典老登首选，拉栓慢但DPS极高，可炸巢可反重" },
+          { "weapon": "PLAS-1 焦土", "nameEn": "PLAS-1 Scorcher", "reason": "中甲穿透+爆炸伤害，高伤射速平衡，虫群任务首选，对绿胖/盾虫高效" },
+          { "weapon": "FLAM-66 火炬手", "nameEn": "FLAM-66 Torch", "reason": "火焰对终结族×1.5加成，持续灼烧清杂，对孢子/跳虫群极其高效" },
+          { "weapon": "CB-9 爆燃弩", "nameEn": "CB-9 Crossbow", "reason": "持续燃烧+范围伤害，清理密集虫群表现稳定，炸巢能力强" }
+        ],
+        "T1": [
+          { "weapon": "ARC-12 雷霆", "nameEn": "ARC-12 Thunderbolt", "reason": "中穿+无限弹药+群体电晕，正面30度除牛泰坦外无敌，可单杀肉瘤体" },
+          { "weapon": "LAS-17 双刃镰刀", "nameEn": "LAS-17 Double-Edged Sickle", "reason": "无限弹药高DPS，自伤换输出，高手向清杂神器" },
+          { "weapon": "AR-2 野狼", "nameEn": "AR-2 Coyote", "reason": "高伤害中甲穿透，综合性能凌驾所有突击步枪，泛用性强" },
+          { "weapon": "SG-225 破裂者", "nameEn": "SG-225 Breaker", "reason": "高射速低后坐力，清场首选，近身爆发极高" },
+          { "weapon": "SG-225IE 高燃\"破裂者\"", "nameEn": "SG-225IE Breaker Incendiary", "reason": "燃烧弹+霰弹，对虫群有持续灼烧加成" }
+        ],
+        "T2": [
+          { "weapon": "LAS-16 镰刀", "nameEn": "LAS-16 Sickle", "reason": "无限弹药激光，过热机制，稳定但缺乏爆发" },
+          { "weapon": "SMG-37 防卫者", "nameEn": "SMG-37 Defender", "reason": "可单手操作，配合火焰手枪移动输出，前期性价比高" },
+          { "weapon": "AR-23A \"解放者\"卡宾枪", "nameEn": "AR-23A Liberator Carbine", "reason": "高射速大弹匣，压制力强，东线泛用选择" },
+          { "weapon": "JAR-5 主宰", "nameEn": "JAR-5 Dominator", "reason": "单发高伤害，可击杀重甲单位，但射速慢" }
+        ],
+        "Trap": [
+          { "weapon": "AR-61 肉锤", "nameEn": "AR-60 Tenderizer", "reason": "数值平庸，缺乏特色，综合性能不足" },
+          { "weapon": "R-2124 宪法", "nameEn": "R-2124 Constitution", "reason": "唯一一把一号位近战武器，实战意义极低" }
+        ]
+      },
+      "automatons": {
+        "T0": [
+          { "weapon": "ARC-12 雷霆", "nameEn": "ARC-12 Thunderbolt", "reason": "电弧对机器人×2.0伤害，链式闪电瘫痪机械单位，群体电晕控场" },
+          { "weapon": "R-36 爆裂铳", "nameEn": "R-36 Eviscerator", "reason": "重穿甲高爆发，正面硬刚重型机甲，可拆构筑者" },
+          { "weapon": "PLAS-1 焦土", "nameEn": "PLAS-1 Scorcher", "reason": "中甲穿透+爆炸，对付蹂躏者/纵步者高效" },
+          { "weapon": "BR-14 审判者", "nameEn": "BR-14 Adjudicator", "reason": "中甲穿透突击步枪，可半自动，轻松毁灭轻/中型机器人" }
+        ],
+        "T1": [
+          { "weapon": "AR-23P 穿甲\"解放者\"", "nameEn": "AR-23P Liberator Penetrator", "reason": "高泛用性、手感舒适、中甲穿透，机器人通用选择" },
+          { "weapon": "LAS-17 双刃镰刀", "nameEn": "LAS-17 Double-Edged Sickle", "reason": "无限弹药高DPS，对机器人中甲单位稳定输出" },
+          { "weapon": "PLAS-101 净化者", "nameEn": "PLAS-101 Purifier", "reason": "蓄力高伤，可应对重甲，需操作技巧" },
+          { "weapon": "AR-2 野狼", "nameEn": "AR-2 Coyote", "reason": "高伤害中穿，综合性能优秀" }
+        ],
+        "T2": [
+          { "weapon": "SG-225 破裂者", "nameEn": "SG-225 Breaker", "reason": "近身清杂有效，但中距离对机器人乏力" },
+          { "weapon": "MP-98 骑士", "nameEn": "MP-98 Knight", "reason": "高DPS移动射击，但机器人爆炸环境生存差" },
+          { "weapon": "R-63 勤勉", "nameEn": "R-63 Diligence", "reason": "精准射手步枪，枪法好可加分，爆头有效" }
+        ],
+        "Trap": [
+          { "weapon": "FLAM-66 火炬手", "nameEn": "FLAM-66 Torch", "reason": "机器人对火焰×0.5抗性，实战效果极差" },
+          { "weapon": "CB-9 爆燃弩", "nameEn": "CB-9 Crossbow", "reason": "燃烧对机器人无效，弹道下坠影响中远距离对枪" }
+        ]
+      },
+      "illuminate": {
+        "T0": [
+          { "weapon": "R-36 爆裂铳", "nameEn": "R-36 Eviscerator", "reason": "南线S级，爆炸×1.3+破盾高效，可处理飞碟/三足/肉瘤体" },
+          { "weapon": "LAS-17 双刃镰刀", "nameEn": "LAS-17 Double-Edged Sickle", "reason": "南线S级，无限弹药高DPS，光能者低甲高血特性使其如鱼得水" },
+          { "weapon": "VG-70 变数", "nameEn": "VG-70 Variable", "reason": "南线S级，全弹模式4165伤害可秒杀猎杀器，齐射模式快速清监视者" },
+          { "weapon": "PLAS-1 焦土", "nameEn": "PLAS-1 Scorcher", "reason": "中穿+爆炸，对付光能步兵/飞兵高效，南线通用首选" }
+        ],
+        "T1": [
+          { "weapon": "ARC-12 雷霆", "nameEn": "ARC-12 Thunderbolt", "reason": "电弧控场，可电晕肉瘤体/猎杀器，群体电晕防止突脸" },
+          { "weapon": "AR-2 野狼", "nameEn": "AR-2 Coyote", "reason": "高伤害中穿，对付绿胖头部弱点高效" },
+          { "weapon": "CB-9 爆燃弩", "nameEn": "CB-9 Crossbow", "reason": "范围伤害清理密集步兵，炸巢能力强" },
+          { "weapon": "PLAS-101 净化者", "nameEn": "PLAS-101 Purifier", "reason": "蓄力破盾高效，对三足/飞碟有奇效" },
+          { "weapon": "SG-225IE 高燃\"破裂者\"", "nameEn": "SG-225IE Breaker Incendiary", "reason": "燃烧霰弹，对无护盾光能步兵高效" }
+        ],
+        "T2": [
+          { "weapon": "MP-98 骑士", "nameEn": "MP-98 Knight", "reason": "高DPS移动射击，对低甲光能者有效但需注意生存" },
+          { "weapon": "AR-23A \"解放者\"卡宾枪", "nameEn": "AR-23A Liberator Carbine", "reason": "高射速大弹匣，对步兵压制力强" },
+          { "weapon": "SMG-37 防卫者", "nameEn": "SMG-37 Defender", "reason": "可单手操作，机动性高，南线通用备选" }
+        ],
+        "Trap": [
+          { "weapon": "FLAM-66 火炬手", "nameEn": "FLAM-66 Torch", "reason": "光能族对火焰×0.7抗性，实战效果差" }
+        ]
+      }
+    },
+
+    "secondaryWeaponTierList": {
+      "_description": "社区副武器分级 - 基于上官筱幽攻略和神之艾露西排行榜",
+      "T0": [
+        { "weapon": "GP-20 最后通牒", "nameEn": "GP-20 Last Argument", "reason": "三线通用T0，反重应急神器，可秒牛/泰坦/飞碟，补包流派核心" },
+        { "weapon": "P-4 参议员", "nameEn": "P-4 Senator", "reason": "西线T0，225重甲穿透，可击杀蹂躏者/巨型者，高单发伤害" }
+      ],
+      "T1": [
+        { "weapon": "P-92 法令", "nameEn": "P-92 Verdict", "reason": "南线T1，中甲穿透三连发，可锁定飞兵，对付监视者高效" },
+        { "weapon": "GP-31 榴弹手枪", "nameEn": "GP-31 Grenade Pistol", "reason": "东线T1，炸巢神器，应急反重，补包流派备选" },
+        { "weapon": "P-113 裁决", "nameEn": "P-113 Verdict", "reason": "东线T1，105中甲穿透，可击退指挥官/隐身虫" },
+        { "weapon": "LAS-58 猛爪", "nameEn": "LAS-58 Talon", "reason": "激光左轮，高DPS，东线无后座流派副手" },
+        { "weapon": "SG-22 游击兵", "nameEn": "SG-22 Bushwhacker", "reason": "三连发霰弹手枪，近身爆发高，应急自保" }
+      ],
+      "T2": [
+        { "weapon": "P-69 否决者", "nameEn": "P-69 Quencer", "reason": "中规中矩，东线P-113上位但优势不大，西线南线不如实弹手枪" },
+        { "weapon": "P-19 救世主", "nameEn": "P-19 Savior", "reason": "高射速大弹匣，前期过渡，后期乏力" },
+        { "weapon": "P-33 制导手枪", "nameEn": "P-33 Seeker", "reason": "导引模式锁定飞兵，但子弹慢难以命中近敌" }
+      ]
+    },
+
+    "grenadeTierList": {
+      "_description": "社区手雷分级 - 基于上官筱幽攻略和阿-龙门自用配装",
+      "T0": [
+        { "weapon": "G-4 毒气榴弹", "nameEn": "G-4 Gas Grenade", "reason": "东线南线T0，控制+清杂，筛选威胁度，压烟神器，120s对齐虫族拉烟间隔" },
+        { "weapon": "G-123 铂热弹", "nameEn": "G-123 Thermite", "reason": "西线T0，反重拆迁，1颗秒牛/飞碟，2颗秒泰坦，对付重甲核心" },
+        { "weapon": "G-23 眩晕弹", "nameEn": "G-23 Stun", "reason": "通用T0，控制精英单位，创造输出窗口，应对突脸" }
+      ],
+      "T1": [
+        { "weapon": "TED-63 炸药", "nameEn": "TED-63 Impact", "reason": "西线T1，反重拆迁，瞬爆特性适合应对移动工厂/坦克" },
+        { "weapon": "G-13 燃烧冲击弹", "nameEn": "G-13 Incendiary Impact", "reason": "东线T1，瞬爆+燃烧，清杂高效" },
+        { "weapon": "G-142 烟花术", "nameEn": "G-142 Pyrotechnic", "reason": "东线T1，拆巢反牛，多段爆炸" }
+      ],
+      "T2": [
+        { "weapon": "G-12 高爆弹", "nameEn": "G-12 High-Explosive", "reason": "通用备选，标准爆炸伤害" },
+        { "weapon": "G-6 破片弹", "nameEn": "G-6 Frag", "reason": "反人员，但对重甲无效" },
+        { "weapon": "G-48 千兆级榴弹", "nameEn": "G-48 Anti-Tank", "reason": "AP5但被砍穿甲，光能者拉跨，实战不如通牒" }
+      ],
+      "Trap": [
+        { "weapon": "G-10 燃烧弹", "nameEn": "G-10 Fire", "reason": "燃烧持续但范围小，不如G-13冲击弹实用" }
+      ]
+    },
+
+    "stratagemTierList": {
+      "_description": "社区战备分级 - 基于上官筱幽攻略、Ac小程哥配装、冻肉单通验证",
+      "supportWeapon": {
+        "T0": [
+          { "weapon": "榴弹发射器", "nameEn": "GL-21 Grenade Launcher", "reason": "东线T0三号位，清杂反重炸巢全能，补包流派核心" },
+          { "weapon": "无后坐力炮", "nameEn": "Recoilless Rifle", "reason": "西线T0反重，一击破甲，可远程拆炮台/坦克" },
+          { "weapon": "反器材步枪", "nameEn": "Anti-Materiel Rifle", "reason": "西线T0，中穿高伤，可拆构筑者/加农炮台" },
+          { "weapon": "M-105 卫士", "nameEn": "M-105 Stalwart", "reason": "东线T0，高射速大弹匣，清杂神器，补包流派" },
+          { "weapon": "W.A.S.P.发射器", "nameEn": "W.A.S.P.", "reason": "南线T0，远程锁定，飞碟3发/三足4发，抗压表现极好" },
+          { "weapon": "LAS-98 激光炮", "nameEn": "LAS-98 Laser Cannon", "reason": "南线T0，持续光束，对付飞兵/步兵高效，无限弹药" },
+          { "weapon": "ARC-3 电弧发射器", "nameEn": "ARC-3 Arc Thrower", "reason": "南线T0，定住除泰坦外所有敌人，控场神器" },
+          { "weapon": "RS-422 磁轨炮", "nameEn": "RS-422 Railcannon", "reason": "西线T0，反坦克级穿甲，一发秒牛，满蓄力破甲" },
+          { "weapon": "AC-8 自动炮", "nameEn": "AC-8 Autocannon", "reason": "西线T0，中穿高伤，可拆炮台/构筑者，远距离对枪" }
+        ],
+        "T1": [
+          { "weapon": "PLAS-45 纪元", "nameEn": "PLAS-45 Plasmatic", "reason": "综合A，5穿800范围伤害，西线A东线B南线B，电浆炮泛用" },
+          { "weapon": "MGX-42 子弹风暴", "nameEn": "MGX-42 Bullet Storm", "reason": "南线T1，高DPS持续输出，对付步兵群高效" },
+          { "weapon": "MLS-4X 突击队", "nameEn": "MLS-4X Commando", "reason": "西线T1，4发制导火箭，可拆炮台/飞船" },
+          { "weapon": "S-11 矛枪", "nameEn": "S-11 Spear", "reason": "东线T1，制导反重，可秒牛但锁定不稳定" },
+          { "weapon": "飞矛", "nameEn": "Spear", "reason": "西线T1，反重上限高，但锁定问题" },
+          { "weapon": "LAS-99 类星体加农炮", "nameEn": "LAS-99 Quasar", "reason": "不占背包反重，但CD长火力差" },
+          { "weapon": "MG-43 机枪", "nameEn": "MG-43 Machine Gun", "reason": "中穿清杂，稳定输出但穿甲不足" },
+          { "weapon": "重机枪", "nameEn": "Heavy Machine Gun", "reason": "重穿高伤，需架设，防守任务有效" }
+        ],
+        "T2": [
+          { "weapon": "火焰喷射器", "nameEn": "Flamethrower", "reason": "东线备选，加强后有自保能力但依旧易烧自己" },
+          { "weapon": "B/FLAM-80 焚燃者", "nameEn": "B/FLAM-80 Flamethrower", "reason": "重型喷火器，射程25m持续60s，但西线意味不明" },
+          { "weapon": "消耗性反坦克武器", "nameEn": "EAT-17", "reason": "应急反重，CD短但火力不足" },
+          { "weapon": "空爆火箭弹发射器", "nameEn": "Airburst Rocket Launcher", "reason": "清杂高效但自杀概率高，慎用" }
+        ]
+      },
+      "backpack": {
+        "T0": [
+          { "weapon": "补给背包", "nameEn": "Supply Pack", "reason": "三线T0背包位，东线几乎必配，续航基石，补弹补针" },
+          { "weapon": "便携式地狱火炸弹", "nameEn": "Hellfire Backpack", "reason": "西线T0，防空反重，双干扰保险，队里至少一个" }
+        ],
+        "T1": [
+          { "weapon": "护盾生成背包", "nameEn": "Shield Generator Pack", "reason": "通用T1，护盾保护，南线抗压有效" },
+          { "weapon": "喷射背包", "nameEn": "Jump Pack", "reason": "南线T1，机动性提升，脱离包围" },
+          { "weapon": "LIFT-182 传送背包", "nameEn": "LIFT-182 Warp Pack", "reason": "南线T1，传送机动，房主配装" },
+          { "weapon": "弹道护盾背包", "nameEn": "Ballistic Shield Backpack", "reason": "西线T1，挡子弹破片，搭配主宰/反器材" }
+        ],
+        "T2": [
+          { "weapon": "\"护卫犬\"", "nameEn": "Guard Dog", "reason": "实弹狗摸鱼严重，激光狗伤害低，毒狗强控无伤害，电狗强但TK" },
+          { "weapon": "LIFT-860 悬浮背包", "nameEn": "LIFT-860 Hover Pack", "reason": "花活，提升电榴弹打击能力但安全性问题" }
+        ]
+      },
+      "orbital": {
+        "T0": [
+          { "weapon": "\"飞鹰\"500KG炸弹", "nameEn": "Eagle 500kg Bomb", "reason": "三线T0红战备，反重拆巢核心，高爆发AOE" },
+          { "weapon": "\"飞鹰\"空袭", "nameEn": "Eagle Airstrike", "reason": "三线T0，兼顾反重+清杂，通用性最强" },
+          { "weapon": "轨道激光炮", "nameEn": "Orbital Laser", "reason": "三线T0，持续高伤，对付重型单位可靠" },
+          { "weapon": "轨道凝固汽油弹火力网", "nameEn": "Orbital Napalm Barrage", "reason": "东线T0，火焰持续封锁，压烟清杂" }
+        ],
+        "T1": [
+          { "weapon": "\"飞鹰\"集束炸弹", "nameEn": "Eagle Cluster Bomb", "reason": "清杂神器，但对重甲无效" },
+          { "weapon": "轨道380MM高爆弹火力网", "nameEn": "Orbital 380MM Barrage", "reason": "拆迁清场，但CD长" },
+          { "weapon": "轨道加特林火力网", "nameEn": "Orbital Gatling Barrage", "reason": "东线T1，快速清杂压烟" },
+          { "weapon": "轨道电磁冲击波攻击", "nameEn": "Orbital EMS Strike", "reason": "西线T1，眩晕机械单位，创造输出窗口" },
+          { "weapon": "\"飞鹰\"110MM火箭巢", "nameEn": "Eagle 110MM Rocket Pods", "reason": "反重有效，可拆炮台" }
+        ],
+        "T2": [
+          { "weapon": "\"飞鹰\"机枪扫射", "nameEn": "Eagle Strafing Run", "reason": "清杂备选，但不如集束炸弹" },
+          { "weapon": "轨道120MM高爆弹火力网", "nameEn": "Orbital 120MM Barrage", "reason": "通用拆迁，但效率一般" },
+          { "weapon": "轨道游走火力网", "nameEn": "Orbital Walking Barrage", "reason": "清点可用但不稳定" }
+        ],
+        "Trap": [
+          { "weapon": "轨道精准攻击", "nameEn": "Orbital Precision Strike", "reason": "CD长伤害低，实战效率差" }
+        ]
+      },
+      "turret": {
+        "T0": [
+          { "weapon": "加特林哨戒炮", "nameEn": "Gatling Sentry", "reason": "三线T0炮台，高射速清杂，架低甲无敌" },
+          { "weapon": "A/MLS-4X 火箭哨戒炮", "nameEn": "Rocket Sentry", "reason": "西线南线T0，反重反甲，机器人保卫必备" },
+          { "weapon": "反坦克炮台", "nameEn": "Anti-Tank Emplacement", "reason": "西线T0指定轮椅，自动锁定重型单位" }
+        ],
+        "T1": [
+          { "weapon": "哨戒机枪", "nameEn": "Machine Gun Sentry", "reason": "通用T1，稳定清杂，一分钟一个灵活部署" },
+          { "weapon": "A/AC-8 自动哨戒炮", "nameEn": "Autocannon Sentry", "reason": "西线T1，中穿高伤，对付中型单位" },
+          { "weapon": "特斯拉塔", "nameEn": "Tesla Tower", "reason": "南线T1，范围电击，克制集群步兵，注意TK" }
+        ],
+        "T2": [
+          { "weapon": "瓦斯迫击哨戒炮", "nameEn": "Gas Mortar Sentry", "reason": "实战不如毒气手雷，对高机动/大型单位无效" },
+          { "weapon": "迫击哨戒炮", "nameEn": "Mortar Sentry", "reason": "天天TK，非防爆甲慎用" }
+        ]
+      },
+      "vehicle": {
+        "T0": [
+          { "weapon": "EXO-45 \"爱国者\"外骨骼装甲", "nameEn": "Patriot Exosuit", "reason": "南线T0机甲，火箭+机炮，抗压表现极好" },
+          { "weapon": "EXO-49 \"解放者\"外骨骼装甲", "nameEn": "Emancipator Exosuit", "reason": "双机炮，清杂反重均衡" }
+        ],
+        "T1": [
+          { "weapon": "M-103 补给FRV", "nameEn": "Supply FRV", "reason": "侦察车很强，野队没必要但换挡注意翻车" }
+        ]
+      }
+    },
+
+    "armorTierList": {
+      "_description": "社区护甲分级（v2.0重制版）- 基于被动技能等级+护甲类型+实战表现综合评估。参考来源：Helldivers Wiki、PC Gamer、Steam社区、上官筱幽攻略、阿-龙门实战数据",
+      "ratingPrinciples": {
+        "coreRule": "被动技能远比护甲数值重要 - 游戏内护甲数值存在BUG，不提供正确保护",
+        "factors": [
+          "被动技能等级（权重70%）- 核心判定标准",
+          "护甲类型定位（权重20%）- 轻/中/重甲的场景适配",
+          "护甲数值辅助（权重10%）- 同被动下的细微差异",
+          "任务场景适配（动态）- 根据任务类型调整评级"
+        ]
+      },
+      "passiveTiers": {
+        "S-tier": {
+          "name": "S级被动（必选）",
+          "weight": 95,
+          "passives": {
+            "Democracy Protects": {
+              "nameZh": "民主护佑",
+              "rating": 95,
+              "analysis": "50%几率免疫致命伤害，防止胸腔出血流血。高难度任务中可极大提升生存能力，相当于多条命",
+              "recommendedArmors": ["DP-40 联邦英雄(25奖章)", "DP-11 人民冠军(100奖章)", "DP-53 自由救星(超级市民版)"]
+            },
+            "Med-Kit": {
+              "nameZh": "急救包",
+              "rating": 92,
+              "analysis": "+2注射器容量，注射器持续时间+2秒。额外治疗资源在高难度下极为珍贵，延长治疗效果提供关键生存窗口",
+              "recommendedArmors": ["CM-09 碎骨杀手(15奖章)", "CM-14 医师(70奖章)"]
+            }
+          }
+        },
+        "A-tier": {
+          "name": "A级被动（强力推荐）",
+          "weight": 82,
+          "passives": {
+            "Engineering Kit": {
+              "nameZh": "工程包",
+              "rating": 85,
+              "analysis": "+2手雷容量，蹲伏/趴卧后坐力-30%。额外手雷在任何场景都有用，尤其是炸巢、应对精英单位",
+              "recommendedArmors": ["CE-35 战壕工程师(10奖章)", "CE-27 裂地者(50奖章)", "CE-64 掷弹兵(150信用点)"]
+            },
+            "Fortified": {
+              "nameZh": "强化",
+              "rating": 80,
+              "analysis": "爆炸伤害-50%，后坐力-30%。爆炸抗性在西线机器人战役极为关键，应对炮击、火箭、爆炸",
+              "recommendedArmors": ["FS-05 神射手(6奖章)", "FS-23 战斗大师(35奖章)", "FS-38 根除者(75信用点)"]
+            }
+          }
+        },
+        "B-tier": {
+          "name": "B级被动（推荐选择）",
+          "weight": 72,
+          "passives": {
+            "Servo-Assisted": {
+              "nameZh": "伺服辅助",
+              "rating": 75,
+              "analysis": "肢体生命+50%，投掷距离+30%。肢体生命加成在高强度战斗中减少致残风险",
+              "recommendedArmors": ["SA-25 钢铁士兵(60奖章)", "FS-61 无畏(150信用点)"]
+            },
+            "Extra Padding": {
+              "nameZh": "额外垫料",
+              "rating": 70,
+              "analysis": "提升护甲值。重甲版本提供最高200护甲值，是防御任务首选",
+              "recommendedArmors": ["B-01 战术(默认)", "B-27 强化突击兵(200信用点)", "B-08 轻装枪手(25信用点)"]
+            },
+            "Unflinching": {
+              "nameZh": "毫不畏缩",
+              "rating": 68,
+              "analysis": "防止受击畏缩，提升护甲等级。对狙击玩家有价值",
+              "recommendedArmors": ["UF-50 猎犬(70信用点)", "UF-16 督察员(6奖章)"]
+            },
+            "Siege-Ready": {
+              "nameZh": "蓄势出击",
+              "rating": 65,
+              "analysis": "主武器装填+30%，弹药容量+20%。续航型被动，适合持久战",
+              "recommendedArmors": ["DP-8 山峦鳞甲(40奖章)", "SR-18 路障(100信用点)"]
+            }
+          }
+        },
+        "C-tier": {
+          "name": "C级被动（特定场景）",
+          "weight": 55,
+          "passives": {
+            "Scout": {
+              "nameZh": "侦察",
+              "rating": 58,
+              "analysis": "雷达扫描+30%，敌人探测-30%。速通/潜行流派专用",
+              "recommendedArmors": ["SC-34 深入敌阵(3奖章)", "SA-04 技术兵(60奖章)"]
+            },
+            "Peak Physique": {
+              "nameZh": "健壮体格",
+              "rating": 55,
+              "analysis": "近战伤害+40%，武器操控性提升。近战流派可选",
+              "recommendedArmors": ["PH-9 掠食者(60奖章)", "PH-56 捷豹(75信用点)"]
+            },
+            "Inflammable": {
+              "nameZh": "易燃易爆",
+              "rating": 52,
+              "analysis": "火焰伤害抗性+75%。东线火焰环境专用",
+              "recommendedArmors": ["I-09 热力追踪(20奖章)", "I-92 消防队(125信用点)"]
+            },
+            "Ballistic Padding": {
+              "nameZh": "防弹内衬",
+              "rating": 50,
+              "analysis": "胸部伤害-25%，爆炸伤害-25%。特定环境防护",
+              "recommendedArmors": ["BP-32 杰克军靴(25信用点)"]
+            }
+          }
+        },
+        "D-tier": {
+          "name": "D级被动（实用性低）",
+          "weight": 35,
+          "passives": {
+            "Gunslinger": {
+              "nameZh": "神枪手",
+              "rating": 42,
+              "analysis": "副武器装填+40%，拔枪+50%。依赖副武器的流派可考虑",
+              "recommendedArmors": ["GS-11 民主代理人(30奖章)"]
+            },
+            "Desert Stormer": {
+              "nameZh": "沙漠突击者",
+              "rating": 38,
+              "analysis": "多属性抗性40%，投掷距离+20%。属性覆盖广但强度不足",
+              "recommendedArmors": ["DS-10 巨兽猎手(60奖章)"]
+            },
+            "Advanced Filtration": {
+              "nameZh": "高级过滤能力",
+              "rating": 35,
+              "analysis": "毒气抗性80%。仅在毒气环境有用，通用性差",
+              "recommendedArmors": ["AF-50 毒瘴游骑兵(70奖章)"]
+            },
+            "Democracy Protects (Light)": {
+              "nameZh": "民主护佑(轻甲型)",
+              "rating": 35,
+              "analysis": "50%几率免死但轻甲防护太低，难以触发被动",
+              "recommendedArmors": ["DP-00 战术(庆祝版)"]
+            }
+          }
+        },
+        "F-tier": {
+          "name": "F级被动（不推荐）",
+          "weight": 15,
+          "passives": {
+            "Reduced Signature": {
+              "nameZh": "踪迹清除",
+              "rating": 20,
+              "analysis": "噪音-50%，敌人探测-40%。潜行流理论上可用，但实战收益极低",
+              "recommendedArmors": ["RS-100 制裁者(50奖章)"]
+            },
+            "Oxygenator": {
+              "nameZh": "供氧器",
+              "rating": 18,
+              "analysis": "移动/奔跑速度提升，滑铲增强。移速提升微弱，不值得一个被动槽",
+              "recommendedArmors": ["O-3 自由之魂(75奖章)"]
+            },
+            "Electrical Conduit": {
+              "nameZh": "电路导管",
+              "rating": 15,
+              "analysis": "电弧抗性95%。仅对抗ARC-12雷霆武器有用，通用性极差",
+              "recommendedArmors": ["EX-00 原型X(80奖章)"]
+            },
+            "Reinforced Epaulettes": {
+              "nameZh": "强化肩章",
+              "rating": 12,
+              "analysis": "主武器装填+30%，防肢体重伤+50%，近战+20%。效果分散，不专注",
+              "recommendedArmors": ["RE-1861 阅兵指挥官(90奖章)"]
+            },
+            "Integrated Explosives": {
+              "nameZh": "集成炸药",
+              "rating": 10,
+              "analysis": "死亡后1.5秒爆炸，投掷物+2。死亡爆炸是陷阱，投掷物加成尚可",
+              "recommendedArmors": ["IE-57 奋不顾身(100信用点)"]
+            }
+          }
+        }
+      },
+      "armorTypeRating": {
+        "medium": {
+          "type": "中型护甲",
+          "baseRating": 75,
+          "strengths": ["最佳平衡", "适用所有任务类型", "伤害减免与机动性平衡"],
+          "weaknesses": ["无突出特点", "需要被动技能支撑"],
+          "scenarios": ["通用任务", "进攻防守", "高难度挑战"],
+          "note": "综合评分最高的护甲类型，推荐大多数玩家选择"
+        },
+        "heavy": {
+          "type": "重型护甲",
+          "baseRating": 65,
+          "strengths": ["最高伤害减免", "硬抗炮击/爆炸", "防守任务神器"],
+          "weaknesses": ["移速极低(450)", "耐力恢复极慢(50)", "炸巢效率低下"],
+          "scenarios": ["防守任务", "塔防", "固定点位", "西线机器人"],
+          "note": "特定场景T0，通用场景T2。移动惩罚极大，仅适合定点防守"
+        },
+        "light": {
+          "type": "轻型护甲",
+          "baseRating": 40,
+          "strengths": ["最高机动性", "最快耐力恢复", "探索/速通利器"],
+          "weaknesses": ["伤害减免最低", "高难度难以存活", "爆炸环境必死"],
+          "scenarios": ["速通", "探索", "低难度任务", "潜行流"],
+          "note": "被动技能优秀的轻甲可升至T1-T2，普通轻甲仅T3"
+        }
+      },
+      "topArmors": [
+        {
+          "rank": 1,
+          "name": "CM-09 碎骨杀手",
+          "type": "中型",
+          "passive": "急救包",
+          "compositeRating": 92,
+          "tier": "S",
+          "cost": "15奖章",
+          "analysis": "性价比之王。S级被动+中甲基础，15奖章即可解锁。额外注射器在高难度下是生命保障",
+          "bestFor": ["终结族", "光能族", "高难度", "任何任务"],
+          "weakness": ["无明显缺点"]
+        },
+        {
+          "rank": 2,
+          "name": "DP-40 联邦英雄",
+          "type": "中型",
+          "passive": "民主护佑",
+          "compositeRating": 95,
+          "tier": "S",
+          "cost": "25奖章",
+          "analysis": "最强被动+中甲，50%免死概率在N10任务中是质变级提升。提前解锁版本",
+          "bestFor": ["高难度", "机器人", "终结族", "光能族"],
+          "weakness": ["需要25奖章"]
+        },
+        {
+          "rank": 3,
+          "name": "CE-35 战壕工程师",
+          "type": "中型",
+          "passive": "工程包",
+          "compositeRating": 85,
+          "tier": "A",
+          "cost": "10奖章",
+          "analysis": "A级被动+中甲，10奖章解锁性价比极高。+2手雷在任何场景都有用",
+          "bestFor": ["终结族", "通用任务", "炸巢"],
+          "weakness": ["无治疗加成"]
+        },
+        {
+          "rank": 4,
+          "name": "CE-27 裂地者",
+          "type": "中型",
+          "passive": "工程包",
+          "compositeRating": 83,
+          "tier": "A",
+          "cost": "50奖章",
+          "analysis": "工程包被动+中甲，与CE-35同款被动但需要更多奖章",
+          "bestFor": ["通用任务", "投掷物流派"],
+          "weakness": ["性价比低于CE-35"]
+        },
+        {
+          "rank": 5,
+          "name": "B-01 战术",
+          "type": "中型",
+          "passive": "额外垫料",
+          "compositeRating": 78,
+          "tier": "A",
+          "cost": "默认",
+          "analysis": "默认解锁，额外垫料提供额外护甲值。新手友好，但被动等级不如S/A级",
+          "bestFor": ["新手", "通用任务"],
+          "weakness": ["被动等级较低"]
+        },
+        {
+          "rank": 6,
+          "name": "FS-61 无畏",
+          "type": "重型",
+          "passive": "伺服辅助",
+          "compositeRating": 72,
+          "tier": "A",
+          "cost": "150信用点",
+          "analysis": "重甲+伺服辅助，肢体生命+50%，投掷+30%。适合定点防守",
+          "bestFor": ["防守任务", "西线机器人", "塔防"],
+          "weakness": ["移速极低，不适合进攻"]
+        },
+        {
+          "rank": 7,
+          "name": "CM-14 医师",
+          "type": "中型",
+          "passive": "急救包",
+          "compositeRating": 88,
+          "tier": "S",
+          "cost": "70奖章",
+          "analysis": "急救包被动+中甲，与CM-09同款被动但需要更多奖章",
+          "bestFor": ["高难度", "医疗流派"],
+          "weakness": ["性价比低于CM-09"]
+        },
+        {
+          "rank": 8,
+          "name": "SA-25 钢铁士兵",
+          "type": "中型",
+          "passive": "伺服辅助",
+          "compositeRating": 75,
+          "tier": "B",
+          "cost": "60奖章",
+          "analysis": "伺服辅助被动，肢体生命和投掷距离加成。60奖章解锁",
+          "bestFor": ["通用任务", "投掷物流派"],
+          "weakness": ["被动等级B级"]
+        },
+        {
+          "rank": 9,
+          "name": "DP-11 人民冠军",
+          "type": "中型",
+          "passive": "民主护佑",
+          "compositeRating": 90,
+          "tier": "S",
+          "cost": "100奖章",
+          "analysis": "民主护佑被动，与DP-40同款被动但需要100奖章。性价比低",
+          "bestFor": ["高难度", "需要免死"],
+          "weakness": ["性价比远低于DP-40"]
+        },
+        {
+          "rank": 10,
+          "name": "CE-64 掷弹兵",
+          "type": "重型",
+          "passive": "工程包",
+          "compositeRating": 70,
+          "tier": "A",
+          "cost": "150信用点",
+          "analysis": "重甲+工程包，+2手雷。适合定点防守的投掷物流派",
+          "bestFor": ["防守任务", "投掷物流派"],
+          "weakness": ["移速极低，不适合进攻"]
+        },
+        {
+          "rank": 11,
+          "name": "FS-23 战斗大师",
+          "type": "重型",
+          "passive": "强化",
+          "compositeRating": 68,
+          "tier": "A",
+          "cost": "35奖章",
+          "analysis": "重甲+强化，爆炸-50%。35奖章解锁，西线防守首选",
+          "bestFor": ["西线机器人", "防守任务"],
+          "weakness": ["移速极低"]
+        },
+        {
+          "rank": 12,
+          "name": "SC-34 深入敌阵",
+          "type": "轻型",
+          "passive": "侦察",
+          "compositeRating": 52,
+          "tier": "C",
+          "cost": "3奖章",
+          "analysis": "轻甲+侦察，雷达扫描+30%。速通/潜行流派唯一选择",
+          "bestFor": ["速通", "探索", "潜行流"],
+          "weakness": ["防护极低，高难度必死"]
+        }
+      ],
+      "scenarioRecommendations": {
+        "terminids_eastern": {
+          "best": ["CM-09 碎骨杀手", "DP-40 联邦英雄", "CE-35 战壕工程师"],
+          "reasons": ["东线虫海需要高生存+手雷清杂", "民主护佑在虫潮中多次救回", "工程包+2手雷炸巢必备"],
+          "avoid": ["轻甲（爆炸环境必死）", "F/D级被动"]
+        },
+        "automatons_western": {
+          "best": ["DP-40 联邦英雄", "FS-23 战斗大师", "FS-61 无畏"],
+          "reasons": ["西线爆炸/炮击密集，需要爆炸抗性", "重甲+强化应对炮火", "民主护佑应对火箭/炮弹"],
+          "avoid": ["轻甲（爆炸环境必死）", "无爆炸抗性的护甲"]
+        },
+        "illuminate_southern": {
+          "best": ["CM-09 碎骨杀手", "B-01 战术", "EX-03 原型3"],
+          "reasons": ["光能族激光/电弧威胁", "原型3提供电弧抗性", "中甲通用适配"],
+          "avoid": ["重甲（移动不便）", "D/F级被动"]
+        }
+      }
+    },
+
+    "loadoutStyles": {
+      "terminids_eastern_front": {
+        "name": "东线终结族配装思路",
+        "corePrinciple": "火焰/爆炸为主，毒气控场，补包流派核心",
+        "mainWeaponPriority": ["R-36 爆裂铳", "PLAS-1 焦土", "FLAM-66 火炬手", "CB-9 爆燃弩"],
+        "secondaryPriority": ["GP-20 最后通牒", "GP-31 榴弹手枪", "P-113 裁决"],
+        "grenadePriority": ["G-4 毒气榴弹", "G-123 铂热弹", "G-23 眩晕弹"],
+        "supportWeaponPriority": ["榴弹发射器", "M-105 卫士", "S-11 矛枪", "反器材步枪"],
+        "backpackPriority": ["补给背包", "便携式地狱火炸弹"],
+        "stratagemPriority": ["\"飞鹰\"500KG炸弹", "\"飞鹰\"空袭", "轨道凝固汽油弹火力网", "轨道激光炮", "加特林哨戒炮", "毒气地雷"],
+        "armorStyle": {
+          "defense": "重甲流派 - B-27强化突击兵/CE-64掷弹兵，抗压守点，适合防守任务",
+          "offense": "中甲流派 - B-01战术/CM-09碎骨杀手，平衡攻防，适合进攻任务",
+          "speedrun": "轻甲流派 - SC-34深入敌阵，极致机动，适合速通"
+        },
+        "keyTactics": [
+          "补包+最后通牒解放反重绑定三号位，配装自由度大增",
+          "毒气筛选威胁度，只关注泰坦/牛/孢子牛/穿刺等精英",
+          "必须有防突脸虫子能力(主手)，至少一个大压烟战备(轨道火/毒地雷)",
+          "掠食旅突脸压力巨大，推荐火喷毒狗抱团走"
+        ],
+        "avoid": ["电锯（陷阱）", "轻甲（生存不足）", "纯弹道武器（对重甲无效）"]
+      },
+      "automatons_western_front": {
+        "name": "西线机器人配装思路",
+        "corePrinciple": "电弧/穿甲优先，重甲正面硬刚，反坦克炮台核心",
+        "mainWeaponPriority": ["ARC-12 雷霆", "R-36 爆裂铳", "PLAS-1 焦土", "BR-14 审判者"],
+        "secondaryPriority": ["GP-20 最后通牒", "P-4 参议员"],
+        "grenadePriority": ["G-123 铂热弹", "TED-63 炸药", "G-23 眩晕弹"],
+        "supportWeaponPriority": ["无后坐力炮", "反器材步枪", "RS-422 磁轨炮", "AC-8 自动炮"],
+        "backpackPriority": ["便携式地狱火炸弹", "补给背包", "弹道护盾背包"],
+        "stratagemPriority": ["轨道电磁冲击波攻击", "\"飞鹰\"500KG炸弹", "\"飞鹰\"空袭", "反坦克炮台", "A/MLS-4X 火箭哨戒炮"],
+        "armorStyle": {
+          "defense": "重甲流派 - B-27强化突击兵/DP-40联邦英雄，硬抗炮火，防守核心",
+          "offense": "重甲+电弧 - FS-61无畏+ARC-12雷霆，瘫痪后输出，进攻首选",
+          "speedrun": "不推荐速通 - 机器人火力密集，移速低更安全"
+        },
+        "keyTactics": [
+          "无后座=反重核心，你说得对这就是反重",
+          "地狱火背包防空，队里至少一个以防双干扰",
+          "主手最好中穿(轻穿也行但你要一直瞄准吗)，副手通牒锁死，手雷铝热锁死",
+          "防爆轻可以被地雷炸正好不死，几乎全是中距离对枪，炮塔发挥很好",
+          "小心火箭塔/小加农炮台，不要贸然往堡垒里冲"
+        ],
+        "avoid": ["纯火焰武器（50%抗性）", "轻甲（爆炸环境必死）", "火焰喷射器（意味不明）"]
+      },
+      "illuminate_southern_front": {
+        "name": "南线光能族配装思路",
+        "corePrinciple": "爆炸/激光破盾，等离子特攻，WASP抗压",
+        "mainWeaponPriority": ["R-36 爆裂铳", "LAS-17 双刃镰刀", "VG-70 变数", "PLAS-1 焦土"],
+        "secondaryPriority": ["GP-20 最后通牒", "P-92 法令", "P-4 参议员"],
+        "grenadePriority": ["G-4 毒气榴弹", "G-23 眩晕弹", "G-123 铂热弹"],
+        "supportWeaponPriority": ["W.A.S.P.发射器", "LAS-98 激光炮", "ARC-3 电弧发射器", "PLAS-45 纪元"],
+        "backpackPriority": ["补给背包", "喷射背包", "LIFT-182 传送背包"],
+        "stratagemPriority": ["\"飞鹰\"500KG炸弹", "加特林哨戒炮", "轨道激光炮", "EXO-45 \"爱国者\"外骨骼装甲", "A/MLS-4X 火箭哨戒炮"],
+        "armorStyle": {
+          "defense": "重甲流派 - 塔防必备，适合防守任务",
+          "offense": "中甲流派 - B-01战术/EX-16原型16，平衡机动与防护，原型16提供电抗",
+          "speedrun": "中甲+机动装备 - 喷射/传送背包，速通首选"
+        },
+        "keyTactics": [
+          "南线怪比东线还多，巡逻队菜但增援质量高且拉的快，注意清理探机",
+          "WASP快锁定快发射，优先解决飞包兵和探机威胁，一轮齐射处理所有怪",
+          "拆巨石任务不要贸然推进，守军巨多，慢慢往里清或地狱火rush",
+          "别打任何有利维坦的图，封锁屏障这个debuff躲着打",
+          "爆裂铳+实弹副手+毒雷是纯混子配装，啥都能打"
+        ],
+        "avoid": ["火焰武器（×0.7抗性）", "弹道武器（×0.8抗性）", "迫击炮（对高机动/大型单位无效）"]
+      }
+    },
+
+    "specificLoadoutBuilds": {
+      "_description": "UP主具体配装构建 - 来源于实战验证的完整配装",
+      "terminids": [
+        {
+          "name": "补包榴弹轮椅流",
+          "source": "阿-龙门/上官筱幽",
+          "build": {
+            "main": "PLAS-1 焦土 / FLAM-66 火炬手",
+            "secondary": "GP-20 最后通牒",
+            "grenade": "G-4 毒气榴弹",
+            "support": "榴弹发射器",
+            "backpack": "补给背包",
+            "stratagems": ["\"飞鹰\"500KG炸弹", "毒气地雷"]
+          },
+          "notes": "经典全能轮椅选择，补包+最后通牒解放反重绑定，榴弹清杂炸巢，500反重，毒地雷压烟"
+        },
+        {
+          "name": "无后座反重流",
+          "source": "阿-龙门",
+          "build": {
+            "main": "CB-9 爆燃弩 / R-36 爆裂铳",
+            "secondary": "LAS-58 猛爪",
+            "grenade": "G-4 毒气榴弹",
+            "support": "无后坐力炮",
+            "backpack": "无后座背包",
+            "stratagems": ["轨道加特林火力网", "\"飞鹰\"500KG炸弹", "毒气地雷"]
+          },
+          "notes": "房主配装，放弃部分拆巢能力确保压四人烟能力，难度最低新人优先"
+        }
+      ],
+      "automatons": [
+        {
+          "name": "无后座反重流",
+          "source": "阿-龙门",
+          "build": {
+            "main": "ARC-12 雷霆 / R-36 爆裂铳",
+            "secondary": "P-4 参议员",
+            "grenade": "G-123 铂热弹",
+            "support": "无后坐力炮",
+            "backpack": "无后座背包",
+            "stratagems": ["\"飞鹰\"空袭", "反坦克炮台", "A/MLS-4X 火箭哨戒炮"]
+          },
+          "notes": "你说得对这就是反重，主手中穿副手通牒手雷铝热锁死"
+        },
+        {
+          "name": "地狱火防空流",
+          "source": "阿-龙门",
+          "build": {
+            "main": "BR-14 审判者 / AR-23P 穿甲\"解放者\"",
+            "secondary": "GP-20 最后通牒",
+            "grenade": "G-123 铂热弹",
+            "support": "消耗性反坦克武器",
+            "backpack": "便携式地狱火炸弹",
+            "stratagems": ["\"飞鹰\"500KG炸弹", "轨道电磁冲击波攻击", "反坦克炮台"]
+          },
+          "notes": "房主配装，有车队任务必带反坦克炮台，队里至少一个地狱火背包以防双干扰"
+        }
+      ],
+      "illuminate": [
+        {
+          "name": "跳包激光大炮流",
+          "source": "阿-龙门",
+          "build": {
+            "main": "R-36 爆裂铳",
+            "secondary": "P-4 参议员 / GP-20 最后通牒",
+            "grenade": "G-4 毒气榴弹",
+            "support": "LAS-98 激光炮",
+            "backpack": "喷射背包",
+            "stratagems": ["\"飞鹰\"凝固汽油弹空袭", "加特林哨戒炮"]
+          },
+          "notes": "纯混子配装，啥都能打，慢点也无妨，跳包提升机动性"
+        },
+        {
+          "name": "WASP抗压流",
+          "source": "阿-龙门/Ac小程哥",
+          "build": {
+            "main": "R-36 爆裂铳 / PLAS-1 焦土",
+            "secondary": "GP-20 最后通牒",
+            "grenade": "G-4 毒气榴弹",
+            "support": "W.A.S.P.发射器",
+            "backpack": "补给背包",
+            "stratagems": ["轨道120MM高爆弹火力网", "\"飞鹰\"凝固汽油弹空袭", "加特林哨戒炮"]
+          },
+          "notes": "WASP南线抗压表现极好，快锁定快发射优先解决飞包兵和探机威胁"
+        },
+        {
+          "name": "南线通用配装①",
+          "source": "Ac小程哥",
+          "build": {
+            "main": "AR-2 野狼 / PLAS-1 焦土 / CB-9 爆燃弩",
+            "secondary": "GP-20 最后通牒",
+            "grenade": "G-4 毒气榴弹",
+            "support": "LAS-98 激光炮 / ARC-3 电弧发射器 / PLAS-45 纪元",
+            "backpack": "补给背包 / EXO-45 \"爱国者\"外骨骼装甲",
+            "stratagems": ["\"飞鹰\"500KG炸弹 / 加特林哨戒炮", "轨道激光炮 / A/MLS-4X 火箭哨戒炮"]
+          },
+          "notes": "通用任务闪电战/取回侦察机/解放拓殖地/撤离居民/击退入侵舰队/击沉统御舰"
+        }
+      ]
+    },
+
+    "mechanicsTips": {
+      "_description": "B站视频中提到的关键机制要点 - 基于神之艾露西和上官筱幽的机制科普",
+      "armorPenetration": {
+        "detail": "武器的穿甲值(AP)必须≥敌人的护甲值(AV)才能造成全额伤害(红色命中标记)。AP=AV时造成65%伤害(白色命中标记)。AP<AV时0%伤害(跳弹)。",
+        "formula": "实际伤害 = 基础伤害 × 穿甲系数(1.0/0.65/0.0)",
+        "importance": "最核心的伤害机制，直接决定武器对特定敌人的有效性",
+        "enemyArmorData": {
+          "terminids": { "泰坦": { "bodyAV": 4, "weakAV": 2 }, "强袭虫": { "bodyAV": 4, "weakAV": 3 }, "指挥官": { "bodyAV": 3, "weakAV": 2 } },
+          "automatons": { "巨型者": { "bodyAV": 4, "weakAV": 2 }, "蹂躏者": { "bodyAV": 3, "weakAV": 2 }, "纵步者": { "bodyAV": 3, "weakAV": 2 } },
+          "illuminate": { "猎杀器": { "bodyAV": 4, "weakAV": 2 }, "肉瘤体": { "bodyAV": 4, "weakAV": 2 }, "监视者": { "bodyAV": 2, "weakAV": 1 } }
+        }
+      },
+      "durabilityDamage": {
+        "formula": "最终伤害 = 基础伤害 × [1 - 坚固度% × (1 - 耐久伤害%)]",
+        "example": "若敌人坚固度80%，武器耐久伤害20%，则最终伤害系数 = 1 - 0.8 × 0.8 = 0.36",
+        "importance": "耐久伤害高的武器对坚固部位(如装甲板)的伤害衰减更小"
+      },
+      "damageMultipliers": {
+        "note": "派系伤害倍率(如火焰对终结族×1.5)不再作为武器评分的核心依据，而是作为参考提示展示给玩家",
+        "rationale": "高DPS武器即使有轻微抗性(×0.7)，实际输出仍可能超过低DPS但克制的武器"
+      },
+      "shieldMechanics": {
+        "illuminate": "光能族护盾系统：护盾HP = 本体HP × 50%，战斗中不恢复。等离子/爆炸对护盾+50%伤害加成。击破护盾后本体才开始受伤。",
+        "tip": "优先击破护盾，再集火本体。等离子武器是护盾克星。"
+      },
+      "burstVsSustain": {
+        "note": "爆发型武器(狙击/蓄力)适合击杀重型单位，持续型武器(高射速)适合清理杂兵",
+        "tradeoff": "爆发武器DPS较低但单发伤害高，适合击杀BOSS；持续武器DPS高但单发伤害低，适合清杂"
+      },
+      "factionSpecificTips": {
+        "terminids": "东线注意不同模板(胖子/指挥官/重甲)的怪物构成差异大，做好配装平衡。游戏思路以全宰了为核心，配装中必须有防突脸虫子能力。",
+        "automatons": "西线几乎全是中距离对枪，炮塔发挥很好。注意清理火箭塔周围的敌人，小心各种小加农炮台，不要贸然往堡垒里冲。",
+        "illuminate": "南线怪比东线还多，巡逻队和守军菜的同时增援质量高且拉的快，注意清理探机(差不多每半分钟从视野死角刷一个)。"
+      }
+    }
+  },
+
+  "implementationGuide": {
+    "_description": "用于指导代码实现的规则说明",
+    
+    "damageCalculationFlow": [
+      "1. 获取武器数值(DPS/单发/射速)和AP等级",
+      "2. 匹配敌人护甲值(AV)",
+      "3. 根据命中结果确定伤害倍率(1.0/0.65/0.0)",
+      "4. 应用武器机制特性(DoT/链式/护盾特攻)",
+      "5. 计算最终有效伤害"
+    ],
+    
+    "loadoutRecommendationFlow": [
+      "1. 分析任务类型和敌人阵营",
+      "2. 评估武器纯数值表现(DPS/单发/射速/操控)",
+      "3. 评估武器战术定位(清杂/反重/拆迁/控场)",
+      "4. 检查武器-战备协同关系",
+      "5. 参考社区实战评价(B站T0/T1分级)",
+      "6. 考虑环境因素影响",
+      "7. 生成推荐组合",
+      "8. 展示敌人弱点/抗性作为参考提示"
+    ],
+    
+    "planetAnalysisFlow": [
+      "1. 识别目标星球的生物群系类型",
+      "2. 查询生物群系对应的环境惩罚/加成",
+      "3. 分析环境条件的具体影响",
+      "4. 评估星球难度等级",
+      "5. 生成星球战术简报",
+      "6. 推荐适合的装备和战术"
+    ],
+    
+    "tacticalDecisionFlow": [
+      "1. 识别当前威胁类型",
+      "2. 查找克制武器/战术",
+      "3. 评估环境加成/减益",
+      "4. 确定最佳行动方案",
+      "5. 执行并观察反馈"
+    ]
+  }
+}

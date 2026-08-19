@@ -1,0 +1,2567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>超级地球真理部 - 战备激活训练</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #d44;
+    --primary-dark: #a33;
+    --primary-light: #f66;
+    --gold: #ffd700;
+    --bg-dark: #0a0a0f;
+    --bg-panel: #1a1a24;
+    --bg-card: #252530;
+    --text-primary: #e0e0e0;
+    --text-secondary: #888;
+    --border-glow: rgba(221, 68, 68, 0.5);
+    --red-strat: #d44;
+    --yellow-strat: #fc3;
+    --blue-strat: #4af;
+    --green-strat: #4d4;
+  }
+
+  html, body { width: 100%; min-height: 100%; }
+
+  body {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Rajdhani', 'Consolas', 'Microsoft YaHei', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+    user-select: none;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 20%, rgba(221, 68, 68, 0.15) 0%, transparent 40%),
+      radial-gradient(ellipse at 85% 80%, rgba(100, 50, 150, 0.12) 0%, transparent 40%),
+      radial-gradient(ellipse at 50% 50%, rgba(20, 40, 60, 0.3) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(221, 68, 68, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(221, 68, 68, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none; z-index: 0;
+  }
+
+  .app-container {
+    position: relative; z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 16px 60px 16px;
+  }
+
+  /* ========== 顶部导航栏 ========== */
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 16px;
+    background: linear-gradient(90deg, rgba(163, 51, 51, 0.9) 0%, rgba(40, 20, 30, 0.95) 50%, rgba(163, 51, 51, 0.9) 100%);
+    border: 1px solid var(--primary);
+    clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
+    margin-bottom: 16px;
+    gap: 12px; flex-wrap: wrap;
+  }
+
+  .logo-section { display: flex; align-items: center; gap: 10px; }
+
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: var(--primary);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1em;
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 10px var(--primary), 0 0 20px rgba(221, 68, 68, 0.5); }
+    50% { box-shadow: 0 0 20px var(--primary), 0 0 40px rgba(221, 68, 68, 0.8); }
+  }
+
+  .logo-text { font-size: 1.3em; font-weight: 700; letter-spacing: 1px; color: #fff; }
+  .logo-text .accent { color: var(--gold); }
+  .logo-sub { font-size: 0.7em; color: var(--text-secondary); letter-spacing: 2px; }
+
+  .top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+  .top-btn {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--primary);
+    color: var(--text-primary);
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 0.9em;
+    border-radius: 4px;
+    transition: all 0.2s;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .top-btn:hover { background: var(--primary); box-shadow: 0 0 12px var(--border-glow); }
+  .top-btn.active { background: var(--primary); box-shadow: 0 0 12px var(--border-glow); }
+
+  /* ========== 面板 ========== */
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid rgba(221, 68, 68, 0.3);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .panel-title {
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-title::before {
+    content: ''; width: 4px; height: 16px;
+    background: var(--primary);
+    border-radius: 2px;
+  }
+
+  /* ========== 设置区 ========== */
+  .settings-row {
+    display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .setting-group {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(0,0,0,0.3);
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .setting-label {
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+  }
+
+  select, .num-input {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid rgba(221, 68, 68, 0.3);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.9em;
+    cursor: pointer;
+  }
+  select:hover { border-color: var(--primary); }
+
+  /* 模式选择 */
+  .mode-tabs { display: flex; gap: 4px; }
+  .mode-tab {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-secondary);
+    padding: 6px 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.9em;
+    transition: all 0.2s;
+  }
+  .mode-tab:hover { color: var(--text-primary); border-color: var(--primary-light); }
+  .mode-tab.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 0 10px var(--border-glow);
+  }
+
+  /* 战线选择 */
+  .faction-tabs { display: flex; gap: 4px; }
+  .faction-tab {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.9em;
+    transition: all 0.2s;
+  }
+  .faction-tab:hover { color: var(--text-primary); border-color: var(--primary-light); }
+  .faction-tab.active {
+    background: linear-gradient(135deg, #6b4a8f, #4a2d6e);
+    color: #fff;
+    border-color: #8a6bbf;
+    box-shadow: 0 0 10px rgba(138, 107, 191, 0.5);
+  }
+
+  /* 显示/隐藏代码切换 - 开关样式 */
+  .code-switch-wrap {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--gold);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .code-switch-label {
+    font-size: 0.85em;
+    color: var(--gold);
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .code-switch-wrap.hidden-mode .code-switch-label {
+    color: var(--text-secondary);
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+  }
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: rgba(255,255,255,0.15);
+    border: 1px solid var(--gold);
+    transition: 0.3s;
+    border-radius: 20px;
+  }
+  .slider:before {
+    content: "";
+    position: absolute;
+    height: 14px;
+    width: 14px;
+    left: 2px;
+    bottom: 2px;
+    background-color: var(--gold);
+    transition: 0.3s;
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(255, 215, 0, 0.5);
+  }
+  input:checked + .slider {
+    background-color: rgba(255, 215, 0, 0.3);
+  }
+  input:checked + .slider:before {
+    transform: translateX(20px);
+  }
+  .switch input:focus + .slider {
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+  }
+
+  /* ========== 分类筛选 ========== */
+  .filter-section { margin-top: 8px; }
+
+  .color-filter-row {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .color-btn {
+    border: 2px solid;
+    background: rgba(0,0,0,0.3);
+    padding: 6px 14px;
+    cursor: pointer;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 0.9em;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-weight: 600;
+  }
+  .color-btn.red { border-color: var(--red-strat); color: var(--red-strat); }
+  .color-btn.yellow { border-color: var(--yellow-strat); color: var(--yellow-strat); }
+  .color-btn.blue { border-color: var(--blue-strat); color: var(--blue-strat); }
+  .color-btn.green { border-color: var(--green-strat); color: var(--green-strat); }
+  .color-btn:hover { background: rgba(255,255,255,0.05); }
+  .color-btn.active.red { background: rgba(221, 68, 68, 0.25); box-shadow: 0 0 10px rgba(221, 68, 68, 0.4); }
+  .color-btn.active.yellow { background: rgba(255, 204, 51, 0.25); box-shadow: 0 0 10px rgba(255, 204, 51, 0.4); }
+  .color-btn.active.blue { background: rgba(68, 170, 255, 0.25); box-shadow: 0 0 10px rgba(68, 170, 255, 0.4); }
+  .color-btn.active.green { background: rgba(77, 221, 77, 0.25); box-shadow: 0 0 10px rgba(77, 221, 77, 0.4); }
+
+  .quick-btn {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.8em;
+    transition: all 0.2s;
+  }
+  .quick-btn:hover { color: var(--text-primary); border-color: var(--primary-light); }
+
+  .chip-row {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .chip {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-secondary);
+    padding: 5px 12px;
+    cursor: pointer;
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 0.85em;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .chip:hover { border-color: var(--primary-light); color: var(--text-primary); }
+  .chip.active { background: rgba(221, 68, 68, 0.2); border-color: var(--primary); color: var(--text-primary); }
+  .chip.red.active { background: rgba(221, 68, 68, 0.2); border-color: var(--red-strat); box-shadow: 0 0 8px rgba(221, 68, 68, 0.3); }
+  .chip.yellow.active { background: rgba(255, 204, 51, 0.2); border-color: var(--yellow-strat); box-shadow: 0 0 8px rgba(255, 204, 51, 0.3); }
+  .chip.blue.active { background: rgba(68, 170, 255, 0.2); border-color: var(--blue-strat); box-shadow: 0 0 8px rgba(68, 170, 255, 0.3); }
+  .chip.green.active { background: rgba(77, 221, 77, 0.2); border-color: var(--green-strat); box-shadow: 0 0 8px rgba(77, 221, 77, 0.3); }
+  .chip-count { font-size: 0.8em; opacity: 0.7; }
+
+  .pool-info {
+    margin-top: 10px;
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    text-align: right;
+  }
+  .pool-info strong { color: var(--gold); }
+
+  /* ========== 统计区 ========== */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .stat-box {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 10px;
+    text-align: center;
+  }
+  .stat-label { font-size: 0.7em; color: var(--text-secondary); letter-spacing: 1px; text-transform: uppercase; }
+  .stat-value { font-size: 1.6em; font-weight: 700; margin-top: 4px; }
+  .stat-value.correct { color: var(--green-strat); }
+  .stat-value.wrong { color: var(--red-strat); }
+  .stat-value.rate { color: var(--gold); }
+  .stat-value.combo { color: var(--primary-light); }
+
+  .progress-bar {
+    height: 6px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--gold));
+    transition: width 0.3s;
+    width: 0%;
+  }
+  .progress-text { font-size: 0.75em; color: var(--text-secondary); margin-top: 4px; text-align: center; }
+
+  /* ========== 训练主区 ========== */
+  .trainer-area {
+    background: var(--bg-panel);
+    border: 1px solid rgba(221, 68, 68, 0.3);
+    border-radius: 8px;
+    padding: 24px;
+    min-height: 400px;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    gap: 24px;
+  }
+
+  .trainer-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    padding: 16px;
+    border-right: 1px solid rgba(221, 68, 68, 0.2);
+    gap: 16px;
+  }
+
+  .trainer-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .trainer-area.idle::before {
+    content: '⚙ 准备就绪';
+    position: absolute;
+    font-size: 2em;
+    color: var(--text-secondary);
+    opacity: 0.3;
+  }
+
+  .trainer-area.active { border-color: var(--primary); box-shadow: 0 0 20px rgba(221, 68, 68, 0.2) inset; }
+
+  /* 战备信息 */
+  .stratagem-display-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .stratagem-icon-col {
+    flex-shrink: 0;
+  }
+
+  .stratagem-info-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .stratagem-info {
+    text-align: left;
+    width: 100%;
+  }
+
+  .stratagem-icon-large {
+    width: 100px; height: 100px;
+    margin: 0;
+    background: var(--bg-card);
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3em;
+    box-shadow: 0 0 20px rgba(221, 68, 68, 0.3);
+    overflow: hidden;
+  }
+  .stratagem-icon-large img { width: 100%; height: 100%; object-fit: contain; }
+  .stratagem-icon-large.red { border-color: var(--red-strat); box-shadow: 0 0 20px rgba(221, 68, 68, 0.3); }
+  .stratagem-icon-large.yellow { border-color: var(--yellow-strat); box-shadow: 0 0 20px rgba(255, 204, 51, 0.3); }
+  .stratagem-icon-large.blue { border-color: var(--blue-strat); box-shadow: 0 0 20px rgba(68, 170, 255, 0.3); }
+  .stratagem-icon-large.green { border-color: var(--green-strat); box-shadow: 0 0 20px rgba(77, 221, 77, 0.3); }
+  .icon-loading {
+    color: var(--text-secondary);
+    font-size: 0.75em;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .stratagem-name { font-size: 1.5em; font-weight: 700; color: #fff; text-align: left; }
+
+  .stratagem-tags { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-start; flex-wrap: wrap; }
+  .tag {
+    font-size: 0.75em;
+    padding: 2px 8px;
+    border-radius: 10px;
+    border: 1px solid;
+  }
+  .tag.red { color: var(--red-strat); border-color: var(--red-strat); background: rgba(221, 68, 68, 0.1); }
+  .tag.yellow { color: var(--yellow-strat); border-color: var(--yellow-strat); background: rgba(255, 204, 51, 0.1); }
+  .tag.blue { color: var(--blue-strat); border-color: var(--blue-strat); background: rgba(68, 170, 255, 0.1); }
+  .tag.green { color: var(--green-strat); border-color: var(--green-strat); background: rgba(77, 221, 77, 0.1); }
+  .tag.faction { color: #b89cff; border-color: #8a6bbf; background: rgba(138, 107, 191, 0.15); font-weight: 600; }
+
+  /* 代码提示（学习模式） */
+  .code-hint {
+    margin: 0;
+    padding: 8px 16px;
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px dashed var(--gold);
+    border-radius: 6px;
+    color: var(--gold);
+    font-size: 1.4em;
+    letter-spacing: 6px;
+    display: none;
+    width: 100%;
+    text-align: left;
+  }
+  .code-hint.visible { display: block; }
+  .code-hint-label { font-size: 0.7em; color: var(--text-secondary); letter-spacing: 1px; margin-bottom: 4px; }
+
+  /* 输入显示 */
+  .input-display {
+    margin: 12px 0;
+    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+    min-height: 56px;
+    align-items: center;
+  }
+
+  .input-slot {
+    width: 44px; height: 44px;
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6em;
+    font-weight: 700;
+    background: rgba(0,0,0,0.3);
+    transition: all 0.2s;
+    color: var(--text-secondary);
+  }
+  .input-slot.filled { color: #fff; border-color: var(--primary-light); background: rgba(221, 68, 68, 0.15); }
+  .input-slot.correct { color: var(--green-strat); border-color: var(--green-strat); background: rgba(77, 221, 77, 0.2); box-shadow: 0 0 8px rgba(77, 221, 77, 0.4); }
+  .input-slot.wrong { color: var(--red-strat); border-color: var(--red-strat); background: rgba(221, 68, 68, 0.3); animation: shake 0.3s; }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  /* 限时条 */
+  .timer-bar-wrap {
+    width: 100%; max-width: 400px;
+    height: 4px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 8px 0;
+    display: none;
+  }
+  .timer-bar-wrap.visible { display: block; }
+  .timer-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green-strat), var(--gold), var(--red-strat));
+    width: 100%;
+    transition: width 0.1s linear;
+  }
+
+  /* ========== 方向键 ========== */
+  .dpad-container {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, 70px);
+    grid-template-rows: repeat(3, 70px);
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .dpad-btn {
+    background: var(--bg-card);
+    border: 2px solid rgba(221, 68, 68, 0.4);
+    color: var(--text-primary);
+    font-size: 1.8em;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: all 0.1s;
+    display: flex; align-items: center; justify-content: center;
+    font-family: inherit;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dpad-btn:hover { border-color: var(--primary); background: rgba(221, 68, 68, 0.15); }
+  .dpad-btn:active, .dpad-btn.pressed {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 0 20px var(--primary), inset 0 0 10px rgba(255, 215, 0, 0.4);
+    transform: scale(0.95);
+  }
+
+  .dpad-up { grid-column: 2; grid-row: 1; }
+  .dpad-left { grid-column: 1; grid-row: 2; }
+  .dpad-right { grid-column: 3; grid-row: 2; }
+  .dpad-down { grid-column: 2; grid-row: 3; }
+
+  .dpad-center {
+    grid-column: 2; grid-row: 2;
+    background: rgba(0,0,0,0.5);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-secondary);
+    font-size: 0.7em;
+  }
+
+  /* 操作按钮 */
+  .action-row {
+    margin-top: 12px;
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  }
+
+  .action-btn {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--text-primary);
+    padding: 8px 18px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95em;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .action-btn:hover { border-color: var(--primary); background: rgba(221, 68, 68, 0.1); }
+  .action-btn.primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-color: var(--primary); }
+  .action-btn.primary:hover { box-shadow: 0 0 15px var(--border-glow); }
+  .action-btn.danger { border-color: var(--red-strat); color: var(--red-strat); }
+  .action-btn.danger:hover { background: rgba(221, 68, 68, 0.2); }
+  .action-btn.gold { border-color: var(--gold); color: var(--gold); }
+  .action-btn.gold:hover { background: rgba(255, 215, 0, 0.1); }
+
+  /* ========== 反馈区 ========== */
+  .feedback {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+    min-height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+    font-size: 1em;
+    width: 100%;
+  }
+  .feedback.idle { color: var(--text-secondary); border: 1px dashed rgba(255,255,255,0.1); }
+  .feedback.success { background: rgba(77, 221, 77, 0.1); border: 1px solid var(--green-strat); color: var(--green-strat); }
+  .feedback.error { background: rgba(221, 68, 68, 0.1); border: 1px solid var(--red-strat); color: var(--red-strat); }
+  .feedback.info { background: rgba(68, 170, 255, 0.1); border: 1px solid var(--blue-strat); color: var(--blue-strat); }
+
+  /* ========== 总结报告 ========== */
+  .report-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    display: none;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .report-overlay.visible { display: flex; }
+
+  .report-card {
+    background: var(--bg-panel);
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 32px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 40px var(--border-glow);
+  }
+
+  .report-title { font-size: 1.8em; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+  .report-subtitle { color: var(--text-secondary); margin-bottom: 20px; }
+
+  .report-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .report-stat {
+    background: var(--bg-card);
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .report-stat-label { font-size: 0.75em; color: var(--text-secondary); letter-spacing: 1px; }
+  .report-stat-value { font-size: 1.8em; font-weight: 700; margin-top: 4px; }
+
+  .report-grade { font-size: 4em; font-weight: 900; margin: 16px 0; }
+
+  /* ========== 帮助浮层 ========== */
+  .help-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1001;
+    display: none;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .help-overlay.visible { display: flex; }
+  .help-card {
+    background: var(--bg-panel);
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 28px;
+    max-width: 560px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 0 40px var(--border-glow);
+  }
+  .help-title { font-size: 1.5em; font-weight: 700; color: var(--gold); margin-bottom: 16px; text-align: center; }
+  .help-body { font-size: 0.95em; line-height: 1.8; color: var(--text-primary); }
+  .help-section { margin-bottom: 16px; }
+  .help-section-title { color: var(--gold); margin-bottom: 6px; font-weight: 600; }
+  .help-body ul { margin-left: 20px; }
+  .help-body li { margin-bottom: 4px; }
+  .help-body p { margin-bottom: 4px; }
+
+  /* ========== 详细选择浮层 ========== */
+  .detail-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1002;
+    display: none;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .detail-overlay.visible { display: flex; }
+  .detail-card {
+    background: var(--bg-panel);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 820px;
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+  }
+  .detail-title { font-size: 1.3em; font-weight: 700; color: var(--gold); margin-bottom: 4px; text-align: center; }
+  .detail-subtitle { color: var(--text-secondary); text-align: center; font-size: 0.85em; margin-bottom: 16px; }
+  .detail-toolbar {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    margin-bottom: 12px; padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .detail-count-text { color: var(--text-secondary); font-size: 0.9em; }
+  .detail-count-text strong { color: var(--gold); font-size: 1.1em; }
+  .detail-list { display: flex; flex-direction: column; gap: 14px; }
+  .detail-group-header {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 10px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 6px;
+    border-left: 3px solid;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.95em;
+  }
+  .detail-group-header.red { border-color: var(--red-strat); color: var(--red-strat); }
+  .detail-group-header.yellow { border-color: var(--yellow-strat); color: var(--yellow-strat); }
+  .detail-group-header.blue { border-color: var(--blue-strat); color: var(--blue-strat); }
+  .detail-group-header.green { border-color: var(--green-strat); color: var(--green-strat); }
+  .detail-group-header input[type="checkbox"] { accent-color: var(--gold); cursor: pointer; width: 16px; height: 16px; }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 6px;
+  }
+  .detail-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 10px;
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 0.85em;
+  }
+  .detail-item:hover { border-color: var(--primary-light); background: rgba(221, 68, 68, 0.08); }
+  .detail-item input[type="checkbox"] { accent-color: var(--gold); cursor: pointer; flex-shrink: 0; width: 15px; height: 15px; }
+  .detail-item-icon {
+    width: 28px; height: 28px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .detail-item-icon::before {
+    content: '⚡';
+    color: var(--text-secondary);
+    font-size: 0.9em;
+  }
+  .detail-item-icon:has(img)::before { content: ''; }
+  .detail-item-icon img { width: 100%; height: 100%; object-fit: contain; }
+  .detail-item-name { flex: 1; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .detail-item-code { color: var(--text-secondary); font-size: 0.9em; letter-spacing: 2px; flex-shrink: 0; }
+  .pool-mode-badge {
+    display: none;
+    margin-left: 8px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 0.8em;
+    font-weight: 600;
+  }
+  .pool-mode-badge.custom { display: inline-block; background: rgba(255, 215, 0, 0.2); color: var(--gold); border: 1px solid var(--gold); }
+
+  /* ========== 响应式 ========== */
+  @media (max-width: 700px) {
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .dpad-container { grid-template-columns: repeat(3, 60px); grid-template-rows: repeat(3, 60px); }
+    .dpad-btn { font-size: 1.4em; }
+    .stratagem-name { font-size: 1.2em; }
+    .input-slot { width: 36px; height: 36px; font-size: 1.2em; }
+    .logo-text { font-size: 1.1em; }
+    .logo-sub { display: none; }
+    .trainer-area { flex-direction: column; padding: 16px; }
+    .trainer-left, .trainer-right { flex: none; width: 100%; border-right: none; border-bottom: 1px solid rgba(221, 68, 68, 0.2); padding: 12px; }
+    .trainer-right { border-bottom: none; }
+    .stratagem-display-row { flex-direction: column; align-items: center; gap: 12px; }
+    .stratagem-info { text-align: center; }
+    .stratagem-name { text-align: center; }
+    .stratagem-tags { justify-content: center; }
+    .code-hint { text-align: center; }
+    .stratagem-icon-large { width: 80px; height: 80px; }
+  }
+
+  /* 加载状态 */
+  .loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-secondary);
+    font-size: 1.1em;
+  }
+  .loading::before {
+    content: '⚙';
+    display: inline-block;
+    animation: spin 1.5s linear infinite;
+    margin-right: 8px;
+  }
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="app-container">
+
+  <!-- 顶部导航栏 -->
+  <div class="top-bar">
+    <div class="logo-section">
+      <div class="logo-icon">⚡</div>
+      <div>
+        <div class="logo-text">超级地球<span class="accent">真理部</span></div>
+        <div class="logo-sub">STRATAGEM TRAINER v1.0</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a href="loadout-visual.html" class="top-btn">⚓ 配装系统</a>
+      <button class="top-btn" id="topHelpBtn" title="使用说明">❓ 帮助</button>
+    </div>
+  </div>
+
+  <!-- 设置面板 -->
+  <div class="panel">
+    <div class="panel-title">训练设置 · TRAINING SETUP</div>
+
+    <!-- 模式 + 显示开关 + 题数 -->
+    <div class="settings-row">
+      <div class="setting-group">
+        <span class="setting-label">模式</span>
+        <div class="mode-tabs" id="modeTabs">
+          <button class="mode-tab active" data-mode="learn">📖 学习</button>
+          <button class="mode-tab" data-mode="practice">🎮 练习</button>
+          <button class="mode-tab" data-mode="challenge">⚡ 挑战</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">战线</span>
+        <div class="faction-tabs" id="factionTabs">
+          <button class="faction-tab active" data-faction="automatons" title="机器人战线">🤖 机器人</button>
+          <button class="faction-tab" data-faction="terminids" title="终结族战线">🐛 终结族</button>
+          <button class="faction-tab" data-faction="illuminate" title="光能族战线">👤 光能族</button>
+        </div>
+      </div>
+
+      <div class="code-switch-wrap">
+        <span class="code-switch-label" id="toggleCodeLabel">显示代码</span>
+        <label class="switch" title="显示/隐藏激活代码">
+            <input type="checkbox" id="toggleCodeBtn" checked>
+            <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">题数</span>
+        <select id="questionCount">
+          <option value="10">10 题</option>
+          <option value="20" selected>20 题</option>
+          <option value="30">30 题</option>
+          <option value="50">50 题</option>
+          <option value="0">全部</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">挑战限时</span>
+        <select id="challengeTime">
+          <option value="3">3 秒</option>
+          <option value="5" selected>5 秒</option>
+          <option value="8">8 秒</option>
+          <option value="0">不限时</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 分类筛选 -->
+    <div class="filter-section">
+      <!-- 颜色大类 -->
+      <div class="color-filter-row">
+        <span class="setting-label">颜色大类：</span>
+        <button class="color-btn red active" data-color="red">🔴 红战备 <span class="chip-count" id="redCount">0</span></button>
+        <button class="color-btn yellow active" data-color="yellow">🟡 黄战备 <span class="chip-count" id="yellowCount">0</span></button>
+        <button class="color-btn blue active" data-color="blue">🔵 蓝战备 <span class="chip-count" id="blueCount">0</span></button>
+        <button class="color-btn green active" data-color="green">🟢 绿战备 <span class="chip-count" id="greenCount">0</span></button>
+        <span style="flex:1"></span>
+        <button class="quick-btn" id="selectAll">全选</button>
+        <button class="quick-btn" id="selectNone">全不选</button>
+        <button class="quick-btn" id="openDetail">📋 详细选择</button>
+      </div>
+
+      <!-- 细分类 -->
+      <div class="chip-row" id="chipRow">
+        <!-- JS 动态生成 -->
+      </div>
+
+      <div class="pool-info">
+        题库：<strong id="poolCount">0</strong> 项战备<span id="poolMode" class="pool-mode-badge"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 统计面板 -->
+  <div class="panel">
+    <div class="panel-title">训练统计 · STATISTICS</div>
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-label">✅ 正确</div>
+        <div class="stat-value correct" id="statCorrect">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">❌ 错误</div>
+        <div class="stat-value wrong" id="statWrong">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">🎯 正确率</div>
+        <div class="stat-value rate" id="statRate">-</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">🔥 连击</div>
+        <div class="stat-value combo" id="statCombo">0</div>
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText">未开始</div>
+  </div>
+
+  <!-- 训练主区 -->
+  <div class="trainer-area idle" id="trainerArea">
+    <div class="loading" id="loadingMsg">加载战备数据中...</div>
+  </div>
+
+  <!-- 总结报告浮层 -->
+  <div class="report-overlay" id="reportOverlay">
+    <div class="report-card">
+      <div class="report-title">训练完成</div>
+      <div class="report-subtitle" id="reportSubtitle">本轮总结报告</div>
+      <div class="report-grade" id="reportGrade">A</div>
+      <div class="report-stats">
+        <div class="report-stat">
+          <div class="report-stat-label">正确</div>
+          <div class="report-stat-value" style="color:var(--green-strat)" id="reportCorrect">0</div>
+        </div>
+        <div class="report-stat">
+          <div class="report-stat-label">错误</div>
+          <div class="report-stat-value" style="color:var(--red-strat)" id="reportWrong">0</div>
+        </div>
+        <div class="report-stat">
+          <div class="report-stat-label">正确率</div>
+          <div class="report-stat-value" style="color:var(--gold)" id="reportRate">0%</div>
+        </div>
+        <div class="report-stat">
+          <div class="report-stat-label">最高连击</div>
+          <div class="report-stat-value" style="color:var(--primary-light)" id="reportCombo">0</div>
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="action-btn primary" id="reportRestart">🔄 再来一轮</button>
+        <button class="action-btn" id="reportClose">✖ 关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 帮助浮层 -->
+  <div class="help-overlay" id="helpOverlay">
+    <div class="help-card">
+      <div class="help-title">使用说明 · HELP</div>
+      <div class="help-body">
+        <div class="help-section">
+          <div class="help-section-title">📖 三种模式</div>
+          <ul>
+            <li><strong>学习模式</strong>：显示激活代码，跟着输入</li>
+            <li><strong>练习模式</strong>：隐藏代码凭记忆输入，错 3 次显示答案</li>
+            <li><strong>挑战模式</strong>：限时输入，超时算错误</li>
+          </ul>
+        </div>
+        <div class="help-section">
+          <div class="help-section-title">👁 显示/隐藏代码</div>
+          <p>所有模式都可点击「显示代码」按钮切换代码可见性</p>
+        </div>
+        <div class="help-section">
+          <div class="help-section-title">🔴🟡🔵🟢 颜色分类</div>
+          <ul>
+            <li><span style="color:var(--red-strat)">红战备</span>：进攻型（轨道 / 飞鹰）</li>
+            <li><span style="color:var(--yellow-strat)">黄战备</span>：任务型（补给 / 增援 / 地狱炸弹等）</li>
+            <li><span style="color:var(--blue-strat)">蓝战备</span>：补给型（支援武器 / 背包 / 载具）</li>
+            <li><span style="color:var(--green-strat)">绿战备</span>：防御型（哨戒炮 / 工事 / 地雷）</li>
+          </ul>
+        </div>
+        <div class="help-section">
+          <div class="help-section-title">⌨️ 键盘操作</div>
+          <ul>
+            <li>方向键 或 WASD：输入方向</li>
+            <li>Space / Enter：跳过</li>
+            <li>Esc：结束训练</li>
+          </ul>
+        </div>
+        <div class="help-section">
+          <div class="help-section-title">📋 详细选择</div>
+          <p>点击「详细选择」可勾选具体战备，进入自选模式；仅练习你想要的战备。</p>
+        </div>
+        <div class="help-section">
+          <div class="help-section-title">🚀 开始</div>
+          <p>选择分类 → 点击「开始训练」</p>
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="action-btn primary" id="helpCloseBtn">✖ 关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 战备详细选择浮层 -->
+  <div class="detail-overlay" id="detailOverlay">
+    <div class="detail-card">
+      <div class="detail-title">📋 战备详细选择</div>
+      <div class="detail-subtitle">勾选想要练习的具体战备，确认后进入自选模式</div>
+      <div class="detail-toolbar">
+        <button class="quick-btn" id="detailSelectAll">全选</button>
+        <button class="quick-btn" id="detailSelectNone">全不选</button>
+        <button class="quick-btn" id="detailInvert">反选</button>
+        <span style="flex:1"></span>
+        <span class="detail-count-text">已选 <strong id="detailSelectedCount">0</strong> 项</span>
+      </div>
+      <div class="detail-list" id="detailList"></div>
+      <div class="action-row" style="margin-top:16px;">
+        <button class="action-btn primary" id="detailConfirm">✓ 确认选择</button>
+        <button class="action-btn gold" id="detailClearCustom">↩ 恢复分类模式</button>
+        <button class="action-btn" id="detailCancel">✖ 关闭</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+'use strict';
+
+// ==================== 战备数据与分类 ====================
+let allStratagems = [];      // 所有战备（带分类信息）
+let currentPool = [];         // 当前题池（按筛选过滤）
+let currentQuestion = null;   // 当前题目
+let currentInput = '';        // 当前用户输入
+let userInputHistory = [];    // 输入历史（用于撤销）
+let questionQueue = [];       // 本轮题目队列
+let currentQuestionIndex = 0; // 当前题目序号
+let stats = { correct: 0, wrong: 0, combo: 0, maxCombo: 0 };
+let isTraining = false;
+let showCode = true;          // 默认显示代码（学习模式）
+let currentMode = 'learn';
+let currentFaction = 'automatons';  // 当前战线：automatons/terminids/illuminate（默认机器人）
+let lastQuestion = null;     // 上一题（避免连续重复）
+let timerInterval = null;
+let questionStartTime = 0;
+let wrongAttempts = 0;        // 当前题答错次数
+let inputLocked = false;      // 输入锁定（过渡期间禁止输入）
+let customSelection = null;    // null=分类模式, Set(nameEn)=自选模式
+
+// 战线专属战备代码映射
+// 仅记录在任务中按战线区分代码的战备；未列出的战备在所有战线使用其原始 code。
+// 数据来源：https://helldivers.wiki.gg/wiki/SSSD_Delivery 等
+//   - 运送超级固态硬盘 (SSSD Delivery)：
+//       机器人战线 (Compromise Automaton Defenses / Sabotage Air Base) → ↓↓↓↓↓↑↑
+//       终结族/光能族战线 (Retrieve Valuable Data / Emergency Evacuation) → ↓↓↓↑↑
+const FACTION_CODES = {
+  'SSSD Delivery': {
+    automatons: '↓↓↓↓↓↑↑',
+    terminids:  '↓↓↓↑↑',
+    illuminate: '↓↓↓↑↑',
+  },
+};
+
+// 根据当前战线获取战备的有效激活代码
+function getEffectiveCode(stratagem, faction = currentFaction) {
+  if (!stratagem) return '';
+  const factionMap = FACTION_CODES[stratagem.nameEn];
+  if (factionMap && factionMap[faction]) return factionMap[faction];
+  return stratagem.code || '';
+}
+
+const stratagemImageMap = {
+    '轨道精准攻击': 'Orbital_Precision_Strike_Stratagem_Icon_Background',
+    'Orbital Precision Strike': 'Orbital_Precision_Strike_Stratagem_Icon_Background',
+    '轨道加特林火力网': 'Orbital_Gatling_Barrage_Stratagem_Icon_Background',
+    'Orbital Gatling Barrage': 'Orbital_Gatling_Barrage_Stratagem_Icon_Background',
+    '轨道空爆攻击': 'Orbital_Airburst_Strike_Stratagem_Icon_Background',
+    'Orbital Airburst Strike': 'Orbital_Airburst_Strike_Stratagem_Icon_Background',
+    '轨道120MM高爆弹火力网': 'Orbital_120mm_HE_Barrage_Stratagem_Icon_Background',
+    'Orbital 120mm HE Barrage': 'Orbital_120mm_HE_Barrage_Stratagem_Icon_Background',
+    '轨道380MM高爆弹火力网': 'Orbital_380mm_HE_Barrage_Stratagem_Icon_Background',
+    'Orbital 380mm HE Barrage': 'Orbital_380mm_HE_Barrage_Stratagem_Icon_Background',
+    '轨道游走火力网': 'Orbital_Walking_Barrage_Stratagem_Icon_Background',
+    'Orbital Walking Barrage': 'Orbital_Walking_Barrage_Stratagem_Icon_Background',
+    '轨道激光炮': 'Orbital_Laser_Stratagem_Icon_Background',
+    'Orbital Laser': 'Orbital_Laser_Stratagem_Icon_Background',
+    '轨道凝固汽油弹火力网': 'Orbital_Napalm_Barrage_Stratagem_Icon_Background',
+    'Orbital Napalm Barrage': 'Orbital_Napalm_Barrage_Stratagem_Icon_Background',
+    '轨道电磁冲击波攻击': 'Orbital_EMS_Strike_Stratagem_Icon_Background',
+    'Orbital EMS Strike': 'Orbital_EMS_Strike_Stratagem_Icon_Background',
+    '轨道毒气攻击': 'Orbital_Gas_Strike_Stratagem_Icon_Background',
+    'Orbital Gas Strike': 'Orbital_Gas_Strike_Stratagem_Icon_Background',
+    '轨道烟雾攻击': 'Orbital_Smoke_Strike_Stratagem_Icon_Background',
+    'Orbital Smoke Strike': 'Orbital_Smoke_Strike_Stratagem_Icon_Background',
+    '轨道炮攻击': 'Orbital_Railcannon_Strike_Stratagem_Icon_Background',
+    'Orbital Railcannon Strike': 'Orbital_Railcannon_Strike_Stratagem_Icon_Background',
+    '轨道照明弹': 'Orbital_Illumination_Flare_Stratagem_Icon_Background',
+    'Orbital Illumination Flare': 'Orbital_Illumination_Flare_Stratagem_Icon_Background',
+    '"飞鹰"空袭': 'Eagle_Airstrike_Stratagem_Icon_Background',
+    'Eagle Airstrike': 'Eagle_Airstrike_Stratagem_Icon_Background',
+    '"飞鹰"集束炸弹': 'Eagle_Cluster_Bomb_Stratagem_Icon_Background',
+    'Eagle Cluster Bomb': 'Eagle_Cluster_Bomb_Stratagem_Icon_Background',
+    '"飞鹰"凝固汽油弹空袭': 'Eagle_Napalm_Airstrike_Stratagem_Icon_Background',
+    'Eagle Napalm Airstrike': 'Eagle_Napalm_Airstrike_Stratagem_Icon_Background',
+    '"飞鹰"烟雾攻击': 'Eagle_Smoke_Strike_Stratagem_Icon_Background',
+    'Eagle Smoke Strike': 'Eagle_Smoke_Strike_Stratagem_Icon_Background',
+    '"飞鹰"110MM火箭巢': 'Eagle_110mm_Rocket_Pods_Stratagem_Icon_Background',
+    'Eagle 110mm Rocket Pods': 'Eagle_110mm_Rocket_Pods_Stratagem_Icon_Background',
+    '"飞鹰"500KG炸弹': 'Eagle_500kg_Bomb_Stratagem_Icon_Background',
+    'Eagle 500kg Bomb': 'Eagle_500kg_Bomb_Stratagem_Icon_Background',
+    '"飞鹰"机枪扫射': 'Eagle_Strafing_Run_Stratagem_Icon_Background',
+    'Eagle Strafing Run': 'Eagle_Strafing_Run_Stratagem_Icon_Background',
+    '重新武装"飞鹰"': 'Eagle_Rearm_Stratagem_Icon_Background',
+    'Eagle Rearm': 'Eagle_Rearm_Stratagem_Icon_Background',
+    'MG-43 机枪': 'Machine_Gun_Stratagem_Icon_Background',
+    'MG-43 Machine Gun': 'Machine_Gun_Stratagem_Icon_Background',
+    'M-105 盟友': 'Stalwart_Stratagem_Icon_Background',
+    'M-105 卫士': 'Stalwart_Stratagem_Icon_Background',
+    'M-105 Stalwart': 'Stalwart_Stratagem_Icon_Background',
+    'MG-206 重机枪': 'Heavy_Machine_Gun_Stratagem_Icon_Background',
+    'MG-206 Heavy Machine Gun': 'Heavy_Machine_Gun_Stratagem_Icon_Background',
+    'AC-8 机炮': 'Autocannon_Stratagem_Icon_Background',
+    'AC-8 自动炮': 'Autocannon_Stratagem_Icon_Background',
+    '机炮': 'Autocannon_Stratagem_Icon_Background',
+    'AC-8 Autocannon': 'Autocannon_Stratagem_Icon_Background',
+    'GL-21 榴弹发射器': 'Grenade_Launcher_Stratagem_Icon_Background',
+    'GL-21 Grenade Launcher': 'Grenade_Launcher_Stratagem_Icon_Background',
+    'FLAM-40 火焰喷射器': 'Flamethrower_Stratagem_Icon_Background',
+    'FLAM-40 Flamethrower': 'Flamethrower_Stratagem_Icon_Background',
+    'ARC-3 电弧发射器': 'Arc_Thrower_Stratagem_Icon_Background',
+    'ARC-3 Arc Thrower': 'Arc_Thrower_Stratagem_Icon_Background',
+    'LAS-98 激光大炮': 'Laser_Cannon_Stratagem_Icon_Background',
+    'LAS-98 激光炮': 'Laser_Cannon_Stratagem_Icon_Background',
+    'LAS-98 Laser Cannon': 'Laser_Cannon_Stratagem_Icon_Background',
+    'LAS-99 类星体炮': 'Quasar_Cannon_Stratagem_Icon_Background',
+    'LAS-99 Quasar Cannon': 'Quasar_Cannon_Stratagem_Icon_Background',
+    'APW-1 反器材步枪': 'Anti-Materiel_Rifle_Stratagem_Icon_Background',
+    'APW-1 Anti-Materiel Rifle': 'Anti-Materiel_Rifle_Stratagem_Icon_Background',
+    'RS-422 磁轨炮': 'Railgun_Stratagem_Icon_Background',
+    'RS-422 Railgun': 'Railgun_Stratagem_Icon_Background',
+    'EAT-17 消耗性反坦克武器': 'Expendable_Anti-Tank_Stratagem_Icon_Background',
+    'EAT-17 Expendable Anti-Tank': 'Expendable_Anti-Tank_Stratagem_Icon_Background',
+    'FAF-14 飞矛': 'Spear_Stratagem_Icon_Background',
+    'FAF-14 Spear': 'Spear_Stratagem_Icon_Background',
+    'RL-77 空爆火箭弹发射器': 'Airburst_Rocket_Launcher_Stratagem_Icon_Background',
+    'RL-77 Airburst Rocket Launcher': 'Airburst_Rocket_Launcher_Stratagem_Icon_Background',
+    'GR-8 无后坐力炮': 'Recoilless_Rifle_Stratagem_Icon_Background',
+    'GR-8 Recoilless Rifle': 'Recoilless_Rifle_Stratagem_Icon_Background',
+    'MLS-4X 突击兵': 'Commando_Stratagem_Icon_Background',
+    'MLS-4X 突击队': 'Commando_Stratagem_Icon_Background',
+    'MLS-4X Commando': 'Commando_Stratagem_Icon_Background',
+    'TX-41 灭菌器': 'Sterilizer_Stratagem_Icon_Background',
+    'TX-41 Sterilizer': 'Sterilizer_Stratagem_Icon_Background',
+    'M-1000 重装机枪': 'Maxigun_Stratagem_Icon_Background',
+    'M-1000 Maxigun': 'Maxigun_Stratagem_Icon_Background',
+    'MGX-42 子弹风暴': 'Bullet_Storm_Stratagem_Icon_Background',
+    'MGX-42 Bullet Storm': 'Bullet_Storm_Stratagem_Icon_Background',
+    'EAT-411 荡平者': 'Leveller_Stratagem_Icon_Background',
+    'EAT-411 Leveller': 'Leveller_Stratagem_Icon_Background',
+    'B/FLAM-80 焚燃者': 'Cremator_Stratagem_Icon_Background',
+    'B/FLAM-80 Cremator': 'Cremator_Stratagem_Icon_Background',
+    'B-1 补给背包': 'Supply_Pack_Stratagem_Icon_Background',
+    'B-1 Supply Pack': 'Supply_Pack_Stratagem_Icon_Background',
+    'LIFT-850 喷射背包': 'Jump_Pack_Stratagem_Icon_Background',
+    'LIFT-850 Jump Pack': 'Jump_Pack_Stratagem_Icon_Background',
+    'LIFT-860 悬浮背包': 'Hover_Pack_Stratagem_Icon_Background',
+    'LIFT-860 Hover Pack': 'Hover_Pack_Stratagem_Icon_Background',
+    'LIFT-182 传送背包': 'Warp_Pack_Stratagem_Icon_Background',
+    'LIFT-182 Warp Pack': 'Warp_Pack_Stratagem_Icon_Background',
+    'SH-20 弹道护盾背包': 'Ballistic_Shield_Backpack_Stratagem_Icon_Background',
+    'SH-20 Ballistic Shield Backpack': 'Ballistic_Shield_Backpack_Stratagem_Icon_Background',
+    'SH-32 护盾生成背包': 'Shield_Generator_Pack_Stratagem_Icon_Background',
+    'SH-32 Shield Generator Pack': 'Shield_Generator_Pack_Stratagem_Icon_Background',
+    'SH-51 定向护盾': 'Directional_Shield_Stratagem_Icon_Background',
+    'SH-51 Directional Shield': 'Directional_Shield_Stratagem_Icon_Background',
+    'FX-12 防护罩生成中继器': 'Shield_Generator_Relay_Stratagem_Icon_Background',
+    'FX-12 Shield Generator Relay': 'Shield_Generator_Relay_Stratagem_Icon_Background',
+    '"护卫犬"': 'Guard_Dog_Stratagem_Icon_Background',
+    'AX/AR-23 Guard Dog': 'Guard_Dog_Stratagem_Icon_Background',
+    'AX/LAS-5 漫游车': 'LAS-5_Rover_Stratagem_Icon_Background',
+    'AX/LAS-5 Rover': 'LAS-5_Rover_Stratagem_Icon_Background',
+    'AX/TX-13 腐息': 'Dog_Breath_Stratagem_Icon_Background',
+    'AX/TX-13 狗喘': 'Dog_Breath_Stratagem_Icon_Background',
+    'AX/TX-13 Dog Breath': 'Dog_Breath_Stratagem_Icon_Background',
+    'AX/ARC-3 K-9': 'K-9_Stratagem_Icon_Background',
+    'K-9': 'K-9_Stratagem_Icon_Background',
+    'AX/FLAM-75 热狗': 'Hot_Dog_Stratagem_Icon_Background',
+    'AX/FLAM-75 Hot Dog': 'Hot_Dog_Stratagem_Icon_Background',
+    'A/MG-43 哨戒机枪': 'Machine_Gun_Sentry_Stratagem_Icon_Background',
+    'A/MG-43 Machine Gun Sentry': 'Machine_Gun_Sentry_Stratagem_Icon_Background',
+    '加特林哨戒炮': 'Gatling_Sentry_Stratagem_Icon_Background',
+    'A/G-16 Gatling Sentry': 'Gatling_Sentry_Stratagem_Icon_Background',
+    'A/AC-8 自动哨戒炮': 'Autocannon_Sentry_Stratagem_Icon_Background',
+    'A/AC-8 Autocannon Sentry': 'Autocannon_Sentry_Stratagem_Icon_Background',
+    '迫击哨戒炮': 'Mortar_Sentry_Stratagem_Icon_Background',
+    'A/M-12 Mortar Sentry': 'Mortar_Sentry_Stratagem_Icon_Background',
+    '电磁冲击波迫击哨戒炮': 'EMS_Mortar_Sentry_Stratagem_Icon_Background',
+    'A/M-23 EMS Mortar Sentry': 'EMS_Mortar_Sentry_Stratagem_Icon_Background',
+    '瓦斯迫击哨戒炮': 'Gas_Mortar_Sentry_Stratagem_Icon_Background',
+    'A/GM-17 Gas Mortar Sentry': 'Gas_Mortar_Sentry_Stratagem_Icon_Background',
+    '火焰喷射哨戒炮': 'Flame_Sentry_Stratagem_Icon_Background',
+    'A/FLAM-40 Flame Sentry': 'Flame_Sentry_Stratagem_Icon_Background',
+    'A/LAS-98 激光哨戒炮': 'Laser_Sentry_Stratagem_Icon_Background',
+    'A/LAS-98 Laser Sentry': 'Laser_Sentry_Stratagem_Icon_Background',
+    'A/MLS-4X 火箭哨戒炮': 'Rocket_Sentry_Stratagem_Icon_Background',
+    'A/MLS-4X Rocket Sentry': 'Rocket_Sentry_Stratagem_Icon_Background',
+    '特斯拉塔': 'Tesla_Tower_Stratagem_Icon_Background',
+    'A/ARC-3 Tesla Tower': 'Tesla_Tower_Stratagem_Icon_Background',
+    '反步兵雷区': 'Anti-Personnel_Minefield_Stratagem_Icon_Background',
+    'MD-6 Anti-Personnel Minefield': 'Anti-Personnel_Minefield_Stratagem_Icon_Background',
+    '反坦克地雷': 'Anti-Tank_Mines_Stratagem_Icon_Background',
+    'MD-17 Anti-Tank Mines': 'Anti-Tank_Mines_Stratagem_Icon_Background',
+    '燃烧地雷': 'Incendiary_Mines_Stratagem_Icon_Background',
+    'MD-I4 Incendiary Mines': 'Incendiary_Mines_Stratagem_Icon_Background',
+    '毒气地雷': 'Gas_Mines_Stratagem_Icon_Background',
+    'MD-8 Gas Mines': 'Gas_Mines_Stratagem_Icon_Background',
+    'E/MG-101 重机枪部署支架': 'HMG_Emplacement_Stratagem_Icon_Background',
+    'E/MG-101 HMG Emplacement': 'HMG_Emplacement_Stratagem_Icon_Background',
+    'E/GL-21 掷弹兵防卫墙': 'Grenadier_Battlement_Stratagem_Icon_Background',
+    'E/GL-21 Grenadier Battlement': 'Grenadier_Battlement_Stratagem_Icon_Background',
+    'E/AT-12 反坦克炮台': 'Anti-Tank_Emplacement_Stratagem_Icon_Background',
+    'E/AT-12 Anti-Tank Emplacement': 'Anti-Tank_Emplacement_Stratagem_Icon_Background',
+    'EXO-45 "爱国者"外骨骼装甲': 'Patriot_Exosuit_Stratagem_Icon_Background',
+    'EXO-45 Patriot Exosuit': 'Patriot_Exosuit_Stratagem_Icon_Background',
+    'EXO-49 "解放者"外骨骼装甲': 'Emancipator_Exosuit_Stratagem_Icon_Background',
+    'EXO-49 Emancipator Exosuit': 'Emancipator_Exosuit_Stratagem_Icon_Background',
+    'EXO-51 "伐木者"外骨骼装甲': 'Lumberer_Exosuit_Stratagem_Icon_Background',
+    'EXO-51 Lumberer Exosuit': 'Lumberer_Exosuit_Stratagem_Icon_Background',
+    'EXO-55 "突破"外骨骼装甲': 'Breakthrough_Exosuit_Stratagem_Icon_Background',
+    'EXO-55 Breakthrough Exosuit': 'Breakthrough_Exosuit_Stratagem_Icon_Background',
+    '快速侦察载具': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
+    'M-102 Fast Recon Vehicle': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
+    'M-103 补给FRV': 'Supply_FRV_Stratagem_Icon_Background',
+    'M-103 Supply FRV': 'Supply_FRV_Stratagem_Icon_Background',
+    'M-104 焚烧FRV': 'Incinerator_FRV_Stratagem_Icon_Background',
+    'M-104 Incinerator FRV': 'Incinerator_FRV_Stratagem_Icon_Background',
+    'NUX-223 地狱火炸弹': 'Hellbomb_Stratagem_Icon_Background',
+    'NUX-223 Hellbomb': 'Hellbomb_Stratagem_Icon_Background',
+    '便携式地狱火炸弹': 'Portable_Hellbomb_Stratagem_Icon_Background',
+    'B-100 Portable Hellbomb': 'Portable_Hellbomb_Stratagem_Icon_Background',
+    '超级地球武装部队大炮': 'SEAF_Artillery_Stratagem_Icon_Background',
+    'SEAF Artillery': 'SEAF_Artillery_Stratagem_Icon_Background',
+    '堡垒MK XVI': 'Bastion_MK_XVI_Stratagem_Icon_Background',
+    'TD-220 Bastion MK XVI': 'Bastion_MK_XVI_Stratagem_Icon_Background',
+    '地壳钻': 'Drill_Stratagem_Icon_Background',
+    'Tectonic Drill': 'Drill_Stratagem_Icon_Background',
+    '蜂巢破坏钻': 'Drill_Stratagem_Icon_Background',
+    'Hive Breaker Drill': 'Drill_Stratagem_Icon_Background',
+    '勘探钻': 'Drill_Stratagem_Icon_Background',
+    'Prospecting Drill': 'Drill_Stratagem_Icon_Background',
+    '地震探测器': 'Seismic_Probe_Stratagem_Icon_Background',
+    'Seismic Probe': 'Seismic_Probe_Stratagem_Icon_Background',
+    '上传数据': 'Upload_Data_Stratagem_Icon_Background',
+    'Upload Data': 'Upload_Data_Stratagem_Icon_Background',
+    '暗流体背包': 'Dark_Fluid_Vessel_Stratagem_Icon_Background',
+    'Dark Fluid Vessel': 'Dark_Fluid_Vessel_Stratagem_Icon_Background',
+    '货物集装箱': 'Cargo_Container_Stratagem_Icon_Background',
+    'Cargo Container': 'Cargo_Container_Stratagem_Icon_Background',
+    '超级地球旗帜': 'Super_Earth_Flag_Stratagem_Icon_Background',
+    'Super Earth Flag': 'Super_Earth_Flag_Stratagem_Icon_Background',
+    '增援': 'Reinforce_Stratagem_Icon_Background',
+    'Reinforce': 'Reinforce_Stratagem_Icon_Background',
+    '增援舱': 'Reinforce_Stratagem_Icon_Background',
+    'Reinforcement Pods': 'Reinforce_Stratagem_Icon_Background',
+    '重新补给': 'Resupply_Stratagem_Icon_Background',
+    'Resupply': 'Resupply_Stratagem_Icon_Background',
+    '求救信标': 'SOS_Beacon_Stratagem_Icon_Background',
+    'SoS Beacon': 'SOS_Beacon_Stratagem_Icon_Background',
+    '呼叫超级驱逐舰': 'Call_In_Super_Destroyer_Stratagem_Icon_Background',
+    'Call In Super Destroyer': 'Call_In_Super_Destroyer_Stratagem_Icon_Background',
+    '榴弹发射器': 'Grenade_Launcher_Stratagem_Icon_Background',
+    '火焰喷射器': 'Flamethrower_Stratagem_Icon_Background',
+    '重机枪': 'Heavy_Machine_Gun_Stratagem_Icon_Background',
+    '飞矛': 'Spear_Stratagem_Icon_Background',
+    '反器材步枪': 'Anti-Materiel_Rifle_Stratagem_Icon_Background',
+    '消耗性反坦克武器': 'Expendable_Anti-Tank_Stratagem_Icon_Background',
+    // 简化名称别名（不含型号前缀）
+    '无后坐力炮': 'Recoilless_Rifle_Stratagem_Icon_Background',
+    '机枪': 'Machine_Gun_Stratagem_Icon_Background',
+    '盟友': 'Stalwart_Stratagem_Icon_Background',
+    '卫士': 'Stalwart_Stratagem_Icon_Background',
+    '突击兵': 'Commando_Stratagem_Icon_Background',
+    '突击队': 'Commando_Stratagem_Icon_Background',
+    '灭菌器': 'Sterilizer_Stratagem_Icon_Background',
+    '重装机枪': 'Maxigun_Stratagem_Icon_Background',
+    '子弹风暴': 'Bullet_Storm_Stratagem_Icon_Background',
+    '荡平者': 'Leveller_Stratagem_Icon_Background',
+    '焚燃者': 'Cremator_Stratagem_Icon_Background',
+    '电弧发射器': 'Arc_Thrower_Stratagem_Icon_Background',
+    '类星体加农炮': 'Quasar_Cannon_Stratagem_Icon_Background',
+    '类星体炮': 'Quasar_Cannon_Stratagem_Icon_Background',
+    '空爆火箭弹发射器': 'Airburst_Rocket_Launcher_Stratagem_Icon_Background',
+    '磁轨炮': 'Railgun_Stratagem_Icon_Background',
+    '喷射背包': 'Jump_Pack_Stratagem_Icon_Background',
+    '悬浮背包': 'Hover_Pack_Stratagem_Icon_Background',
+    '传送背包': 'Warp_Pack_Stratagem_Icon_Background',
+    '弹道护盾背包': 'Ballistic_Shield_Backpack_Stratagem_Icon_Background',
+    '护盾生成背包': 'Shield_Generator_Pack_Stratagem_Icon_Background',
+    '定向护盾': 'Directional_Shield_Stratagem_Icon_Background',
+    '热狗': 'Hot_Dog_Stratagem_Icon_Background',
+    '腐息': 'Dog_Breath_Stratagem_Icon_Background',
+    '狗喘': 'Dog_Breath_Stratagem_Icon_Background',
+    '漫游车': 'LAS-5_Rover_Stratagem_Icon_Background',
+    '哨戒机枪': 'Machine_Gun_Sentry_Stratagem_Icon_Background',
+    '加特林哨戒炮': 'Gatling_Sentry_Stratagem_Icon_Background',
+    '自动哨戒炮': 'Autocannon_Sentry_Stratagem_Icon_Background',
+    '迫击哨戒炮': 'Mortar_Sentry_Stratagem_Icon_Background',
+    '电磁冲击波迫击哨戒炮': 'EMS_Mortar_Sentry_Stratagem_Icon_Background',
+    '瓦斯迫击哨戒炮': 'Gas_Mortar_Sentry_Stratagem_Icon_Background',
+    '火焰喷射哨戒炮': 'Flame_Sentry_Stratagem_Icon_Background',
+    '激光哨戒炮': 'Laser_Sentry_Stratagem_Icon_Background',
+    '火箭哨戒炮': 'Rocket_Sentry_Stratagem_Icon_Background',
+    '特斯拉塔': 'Tesla_Tower_Stratagem_Icon_Background',
+    '反步兵雷区': 'Anti-Personnel_Minefield_Stratagem_Icon_Background',
+    '反坦克地雷': 'Anti-Tank_Mines_Stratagem_Icon_Background',
+    '燃烧地雷': 'Incendiary_Mines_Stratagem_Icon_Background',
+    '毒气地雷': 'Gas_Mines_Stratagem_Icon_Background',
+    '重机枪部署支架': 'HMG_Emplacement_Stratagem_Icon_Background',
+    '掷弹兵防卫墙': 'Grenadier_Battlement_Stratagem_Icon_Background',
+    '反坦克炮台': 'Anti-Tank_Emplacement_Stratagem_Icon_Background',
+    '爱国者外骨骼装甲': 'Patriot_Exosuit_Stratagem_Icon_Background',
+    '解放者外骨骼装甲': 'Emancipator_Exosuit_Stratagem_Icon_Background',
+    '伐木者外骨骼装甲': 'Lumberer_Exosuit_Stratagem_Icon_Background',
+    '突破外骨骼装甲': 'Breakthrough_Exosuit_Stratagem_Icon_Background',
+    '快速侦察载具': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
+    '补给FRV': 'Supply_FRV_Stratagem_Icon_Background',
+    '焚烧FRV': 'Incinerator_FRV_Stratagem_Icon_Background',
+    '地狱火炸弹': 'Hellbomb_Stratagem_Icon_Background',
+    '便携式地狱火炸弹': 'Portable_Hellbomb_Stratagem_Icon_Background',
+    '超级地球武装部队大炮': 'SEAF_Artillery_Stratagem_Icon_Background',
+    '地壳钻': 'Drill_Stratagem_Icon_Background',
+    '蜂巢破坏钻': 'Drill_Stratagem_Icon_Background',
+    '勘探钻': 'Drill_Stratagem_Icon_Background',
+    '地震探测器': 'Seismic_Probe_Stratagem_Icon_Background',
+    '上传数据': 'Upload_Data_Stratagem_Icon_Background',
+    '暗流体背包': 'Dark_Fluid_Vessel_Stratagem_Icon_Background',
+    '货物集装箱': 'Cargo_Container_Stratagem_Icon_Background',
+    '超级地球旗帜': 'Super_Earth_Flag_Stratagem_Icon_Background',
+    '增援': 'Reinforce_Stratagem_Icon_Background',
+    '重新补给': 'Resupply_Stratagem_Icon_Background',
+    '求救信标': 'SOS_Beacon_Stratagem_Icon_Background',
+    '呼叫超级驱逐舰': 'Call_In_Super_Destroyer_Stratagem_Icon_Background',
+    'K-9': 'K-9_Stratagem_Icon_Background',
+    '守护者': 'Guard_Dog_Stratagem_Icon_Background',
+    '守护者无人机': 'Guard_Dog_Stratagem_Icon_Background',
+    'B-100便携式护盾': 'Bastion_MK_XVI_Stratagem_Icon_Background',
+    'TD-220堡垒': 'Bastion_MK_XVI_Stratagem_Icon_Background',
+    '堡垒MK XVI': 'Bastion_MK_XVI_Stratagem_Icon_Background',
+    'EXO-49解放者': 'Emancipator_Exosuit_Stratagem_Icon_Background',
+    'EXO-51伐木者': 'Lumberer_Exosuit_Stratagem_Icon_Background',
+    'EXO-55突破者': 'Breakthrough_Exosuit_Stratagem_Icon_Background',
+    'EXO-45爱国者': 'Patriot_Exosuit_Stratagem_Icon_Background',
+    '纳米蜂群': 'Upload_Nanoswarm',
+    'Upload_Nanoswarm': 'Upload_Nanoswarm',
+    '机动堡垒': 'Grenadier_Battlement_Stratagem_Icon_Background',
+    '防御工事': 'Defensive',
+    'Defensive': 'Defensive',
+    '进攻': 'Offensive',
+    'Offensive': 'Offensive',
+    '护盾发生器中继': 'Shield_Generator_Relay_Stratagem_Icon_Background',
+    '侦察无人机': 'UAV_Recon',
+    'UAV_Recon': 'UAV_Recon',
+    '地震干扰器': 'Seismic_Disruptor',
+    'Seismic_Disruptor': 'Seismic_Disruptor',
+    '纪律打击': 'Disciplinary_Shift',
+    'Disciplinary_Shift': 'Disciplinary_Shift',
+    'C-4炸弹包': 'C4_Pack_Stratagem_Icon_Background',
+    'C4_Pack': 'C4_Pack_Stratagem_Icon_Background',
+    '重新部署': 'Warp_Pack_Stratagem_Icon_Background',
+    '加强': 'Reinforce_Stratagem_Icon_Background',
+    '地狱空投舱': 'Hellpod',
+    'Hellpod': 'Hellpod',
+    '反坦克炮台': 'Anti-Tank_Emplacement_Stratagem_Icon_Background',
+    '长矛枪': 'Speargun_Stratagem_Icon_Background',
+    'Speargun': 'Speargun_Stratagem_Icon_Background',
+    '补给背包': 'Supply_Pack_Stratagem_Icon_Background',
+    '便携式护盾': 'Shield_Generator_Pack_Stratagem_Icon_Background',
+    '无人机漫游者': 'LAS-5_Rover_Stratagem_Icon_Background',
+    '狗呼吸': 'Dog_Breath_Stratagem_Icon_Background',
+    '火焰喷射器': 'Flamethrower_Stratagem_Icon_Background',
+    'Flamethrower': 'Flamethrower_Stratagem_Icon_Background',
+    '重机枪': 'Heavy_Machine_Gun_Stratagem_Icon_Background',
+    'HMG': 'HMG_Emplacement_Stratagem_Icon_Background',
+    '榴弹发射器': 'Grenade_Launcher_Stratagem_Icon_Background',
+    'Grenade Launcher': 'Grenade_Launcher_Stratagem_Icon_Background',
+    '电弧发射器': 'Arc_Thrower_Stratagem_Icon_Background',
+    'Arc Thrower': 'Arc_Thrower_Stratagem_Icon_Background',
+    '激光大炮': 'Laser_Cannon_Stratagem_Icon_Background',
+    '激光炮': 'Laser_Cannon_Stratagem_Icon_Background',
+    '机炮': 'Autocannon_Stratagem_Icon_Background',
+    'Laser Cannon': 'Laser_Cannon_Stratagem_Icon_Background',
+    '磁轨炮': 'Railgun_Stratagem_Icon_Background',
+    'Railgun': 'Railgun_Stratagem_Icon_Background',
+    '无后坐力炮': 'Recoilless_Rifle_Stratagem_Icon_Background',
+    'Recoilless Rifle': 'Recoilless_Rifle_Stratagem_Icon_Background',
+    '反器材步枪': 'Anti-Materiel_Rifle_Stratagem_Icon_Background',
+    'Anti-Materiel Rifle': 'Anti-Materiel_Rifle_Stratagem_Icon_Background',
+    '消耗性反坦克武器': 'Expendable_Anti-Tank_Stratagem_Icon_Background',
+    'Expendable Anti-Tank': 'Expendable_Anti-Tank_Stratagem_Icon_Background',
+    '重装机枪': 'Maxigun_Stratagem_Icon_Background',
+    'Maxigun': 'Maxigun_Stratagem_Icon_Background',
+    '子弹风暴': 'Bullet_Storm_Stratagem_Icon_Background',
+    'Bullet Storm': 'Bullet_Storm_Stratagem_Icon_Background',
+    '荡平者': 'Leveller_Stratagem_Icon_Background',
+    'Leveller': 'Leveller_Stratagem_Icon_Background',
+    '焚燃者': 'Cremator_Stratagem_Icon_Background',
+    'Cremator': 'Cremator_Stratagem_Icon_Background',
+    '哨戒机枪': 'Machine_Gun_Sentry_Stratagem_Icon_Background',
+    '机枪': 'Machine_Gun_Stratagem_Icon_Background',
+    '机枪塔': 'Machine_Gun_Sentry_Stratagem_Icon_Background',
+    'Machine Gun': 'Machine_Gun_Stratagem_Icon_Background',
+    'Machine Gun Sentry': 'Machine_Gun_Sentry_Stratagem_Icon_Background',
+    '盟友': 'Stalwart_Stratagem_Icon_Background',
+    '卫士': 'Stalwart_Stratagem_Icon_Background',
+    'Stalwart': 'Stalwart_Stratagem_Icon_Background',
+    '突击兵': 'Commando_Stratagem_Icon_Background',
+    '突击队': 'Commando_Stratagem_Icon_Background',
+    'Commando': 'Commando_Stratagem_Icon_Background',
+    '灭菌器': 'Sterilizer_Stratagem_Icon_Background',
+    'Sterilizer': 'Sterilizer_Stratagem_Icon_Background',
+    // ========== 补充：之前缺失的战备映射 ==========
+    'LAS-99 类星体加农炮': 'Quasar_Cannon_Stratagem_Icon_Background',
+    'W.A.S.P.发射器': 'W.A.S.P._Launcher_Stratagem_Icon_Background',
+    'CQC-20 破门锤': 'Breaching_Hammer_Stratagem_Icon_Background',
+    'PLAS-45 纪元': 'Epoch_Stratagem_Icon_Background',
+    '纪元': 'Epoch_Stratagem_Icon_Background',
+    'Epoch': 'Epoch_Stratagem_Icon_Background',
+    'S-11 矛枪': 'Speargun_Stratagem_Icon_Background',
+    '矛枪': 'Speargun_Stratagem_Icon_Background',
+    'Speargun': 'Speargun_Stratagem_Icon_Background',
+    'CQC-9 除叶工具': 'Defoliation_Tool_Stratagem_Icon_Background',
+    'EAT-700 消耗性凝固汽油弹': 'Expendable_Napalm_Stratagem_Icon_Background',
+    '凝固汽油弹': 'Expendable_Napalm_Stratagem_Icon_Background',
+    'Napalm': 'Expendable_Napalm_Stratagem_Icon_Background',
+    'GL-52 缓和使者': 'De-Escalator_Stratagem_Icon_Background',
+    '缓和使者': 'De-Escalator_Stratagem_Icon_Background',
+    'De-Escalator': 'De-Escalator_Stratagem_Icon_Background',
+    'GL-28 弹链式榴弹发射器': 'Belt-Fed_Grenade_Launcher_Stratagem_Icon_Background',
+    '弹链式榴弹发射器': 'Belt-Fed_Grenade_Launcher_Stratagem_Icon_Background',
+    'Belt-Fed Grenade Launcher': 'Belt-Fed_Grenade_Launcher_Stratagem_Icon_Background',
+    'C4背包': 'C4_Pack_Stratagem_Icon_Background',
+    'C4背包炸弹': 'C4_Pack_Stratagem_Icon_Background',
+    '单兵导弹发射井': 'Solo_Silo_Stratagem_Icon_Background',
+    'Solo Silo': 'Solo_Silo_Stratagem_Icon_Background',
+    'CQC-1 唯一真旗': 'One_True_Flag_Stratagem_Icon_Background',
+    '唯一真旗': 'One_True_Flag_Stratagem_Icon_Background',
+    'One True Flag': 'One_True_Flag_Stratagem_Icon_Background',
+    '除叶工具': 'Defoliation_Tool_Stratagem_Icon_Background',
+    'Defoliation Tool': 'Defoliation_Tool_Stratagem_Icon_Background',
+    'C4_Pack': 'C4_Pack_Stratagem_Icon_Background',
+    '防护罩生成中继器': 'Shield_Generator_Relay_Stratagem_Icon_Background',
+    '运送超级固态硬盘': 'Upload_Data_Stratagem_Icon_Background',
+  };
+
+  // 战备名称到图片路径的映射
+  const stratagemNameToImg = {};
+  Object.entries(stratagemImageMap).forEach(([k, v]) => { if (v) stratagemNameToImg[k] = v; });
+
+  // 简化版：根据战备名获取图片候选路径（优先 SVG，然后 webp，最后 png）
+  function getStratagemImageCandidates(nameZh, nameEn) {
+    const candidates = [];
+    const tried = new Set();
+    
+    function addPath(baseName) {
+      if (!baseName || tried.has(baseName)) return;
+      tried.add(baseName);
+      candidates.push(`images/stratagems/${baseName}.svg`);
+      candidates.push(`images/stratagems/${baseName}.webp`);
+      candidates.push(`images/stratagems/${baseName}.png`);
+    }
+    
+    // 1. 用中文名查映射
+    if (nameZh && stratagemNameToImg[nameZh]) {
+      addPath(stratagemNameToImg[nameZh]);
+    }
+    // 2. 用英文名查映射
+    if (nameEn && stratagemNameToImg[nameEn]) {
+      addPath(stratagemNameToImg[nameEn]);
+    }
+    // 3. 尝试直接用英文名构建_Stratagem_Icon_Background文件名
+    if (nameEn) {
+      const enBase = nameEn.replace(/\s+/g, '_');
+      addPath(`${enBase}_Stratagem_Icon_Background`);
+      // 也尝试不带后缀的版本
+      addPath(enBase);
+    }
+    if (nameZh) {
+      const zhBase = nameZh.replace(/\s+/g, '_');
+      addPath(`${zhBase}_Stratagem_Icon_Background`);
+      addPath(zhBase);
+    }
+    
+    return candidates;
+  }
+
+  // 分类定义
+  const CATEGORY_DEFS = {
+  // 细分类（9个）
+  orbital:    { name: '轨道',     color: 'red',    match: (en) => /^Orbital\b/.test(en) },
+  eagle:      { name: '飞鹰',     color: 'red',    match: (en) => /^Eagle\b/.test(en) },
+  mission:    { name: '任务/其他',color: 'yellow', match: (en, item) => isMissionStratagem(en, item) },
+  support:    { name: '支援武器', color: 'blue',   match: (en) => isSupportWeapon(en) },
+  backpack:   { name: '背包',     color: 'blue',   match: (en) => isBackpack(en) },
+  vehicle:    { name: '载具',     color: 'blue',   match: (en) => isVehicle(en) },
+  sentry:     { name: '哨戒炮',   color: 'green',  match: (en) => /^A\//.test(en) || /Sentry/.test(en) },
+  emplacement:{ name: '防御工事', color: 'green',  match: (en) => /^E\//.test(en) || /Emplacement|Battlement/.test(en) },
+  minefield:  { name: '地雷',     color: 'green',  match: (en) => /^MD/.test(en) || /Mine/.test(en) },
+};
+
+// 颜色大类映射
+const COLOR_CATEGORIES = {
+  red:    ['orbital', 'eagle'],
+  yellow: ['mission'],
+  blue:   ['support', 'backpack', 'vehicle'],
+  green:  ['sentry', 'emplacement', 'minefield'],
+};
+
+// 选中状态
+let selectedCategories = new Set(Object.keys(CATEGORY_DEFS));
+
+// ==================== 分类识别函数 ====================
+function isSupportWeapon(en) {
+  // 支援武器：以武器型号开头，且不是背包/哨戒/防御工事/地雷/载具
+  const wpnPrefixes = ['MG-', 'EAT-', 'M-105', 'LAS-', 'APW-', 'GL-', 'GR-', 'FLAM-', 'AC-8 ', 'ARC-', 'RL-', 'MLS-', 'FAF-', 'RS-', 'StA-', 'CQC-', 'PLAS-', 'MGX-', 'S-11', 'TX-', 'EAT-700', 'EAT-411', 'GL-52', 'GL-28', 'M-1000'];
+  return wpnPrefixes.some(p => en.startsWith(p)) && !en.startsWith('M-103') && !en.startsWith('M-104') && !en.startsWith('M-102');
+}
+
+function isBackpack(en) {
+  const bpPrefixes = ['B-1', 'B/', 'B-100', 'SH-', 'AX/', 'LIFT-850', 'LIFT-860', 'LIFT-182'];
+  return bpPrefixes.some(p => en.startsWith(p)) || /Backpack|Pack\b/.test(en);
+}
+
+function isVehicle(en) {
+  const vehPrefixes = ['EXO-', 'M-103', 'M-104', 'M-102', 'TD-'];
+  return vehPrefixes.some(p => en.startsWith(p)) || /Exosuit|FRV|Recon Vehicle|Bastion/.test(en);
+}
+
+function isMissionStratagem(en, item) {
+  // 任务类：超级地球旗帜、补给、增援、地狱炸弹、SEAF炮、钻机、信标等
+  const missionKeywords = [
+    'Resupply', 'Reinforce', 'Hellbomb', 'SEAF Artillery', 'Super Earth Flag',
+    'Drill', 'Beacon', 'Probe', 'Upload Data', 'Cargo Container', 'Vessel',
+    'Eagle Rearm', 'Call In Super Destroyer', 'Reinforcement Pods',
+    'Flare', 'SoS Beacon'
+  ];
+  return missionKeywords.some(k => en === k || en.includes(k));
+}
+
+// ==================== 分类归类 ====================
+function categorizeStratagem(item) {
+  const en = item.nameEn || item.name || '';
+  const zh = item.nameZh || item.name || '';
+
+  // 特例（优先级最高，避免被前缀误判到错误分类）
+  if (en === 'Orbital Illumination Flare') return 'mission';         // 轨道照明弹 -> 任务
+  if (en === 'Eagle Rearm')                return 'mission';         // 重新武装"飞鹰" -> 任务
+  if (en === 'B-100 Portable Hellbomb')   return 'backpack';          // 便携式地狱火炸弹 -> 背包
+  if (en === 'FX-12 Shield Generator Relay') return 'emplacement';    // 防护罩生成中继器 -> 防御工事
+  if (en === 'MS-11 Solo Silo')          return 'support';            // 单兵导弹发射井 -> 支援武器
+
+  for (const [key, def] of Object.entries(CATEGORY_DEFS)) {
+    if (def.match(en, item)) return key;
+  }
+  // 默认归为任务/其他
+  return 'mission';
+}
+
+// ==================== 加载数据 ====================
+async function loadData() {
+  try {
+    const resp = await fetch('zh-stats/stratagem-战备.json');
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const data = await resp.json();
+
+    // 所有战备都在 offensive.orbital 数组中
+    const items = data.offensive?.orbital || [];
+
+    allStratagems = items
+      .filter(it => it.stratagemCode && it.stratagemCode.trim())  // 必须有激活代码
+      .map(it => {
+        const en = it.nameEn || it.name || '';
+        const zh = it.nameZh || it.name || '';
+        const cat = categorizeStratagem(it);
+        return {
+          nameZh: zh,
+          nameEn: en,
+          code: it.stratagemCode,
+          category: cat,
+          color: CATEGORY_DEFS[cat].color,
+          cost: it.cost || '',
+          cooldown: it.cooldown || '',
+          source: it.source || '',
+          description: it.description || '',
+        };
+      });
+
+    document.getElementById('loadingMsg').style.display = 'none';
+    document.getElementById('trainerArea').classList.remove('idle');
+
+    renderChips();
+    updatePoolCount();
+    showIdleScreen();
+
+    console.log(`[Trainer] 已加载 ${allStratagems.length} 项战备`);
+  } catch (e) {
+    document.getElementById('loadingMsg').innerHTML =
+      `❌ 加载失败：${e.message}<br><br>请通过本地服务器访问（如 <code>python serve.py</code> 后打开 <code>http://localhost:8080/stratagem-trainer.html</code>）`;
+    console.error('[Trainer] 数据加载失败:', e);
+  }
+}
+
+// ==================== 渲染分类 chips ====================
+function renderChips() {
+  const chipRow = document.getElementById('chipRow');
+  chipRow.innerHTML = '';
+
+  // 按颜色分组显示
+  const ordered = ['orbital', 'eagle', 'mission', 'support', 'backpack', 'vehicle', 'sentry', 'emplacement', 'minefield'];
+  const countByCat = {};
+  for (const s of allStratagems) countByCat[s.category] = (countByCat[s.category] || 0) + 1;
+
+  for (const cat of ordered) {
+    const def = CATEGORY_DEFS[cat];
+    const count = countByCat[cat] || 0;
+    const chip = document.createElement('button');
+    chip.className = `chip ${def.color} active`;
+    chip.dataset.category = cat;
+    chip.innerHTML = `${def.name} <span class="chip-count">${count}</span>`;
+    chip.addEventListener('click', () => toggleCategory(cat));
+    chipRow.appendChild(chip);
+  }
+
+  // 更新颜色大类计数
+  const redCount = COLOR_CATEGORIES.red.reduce((s, c) => s + (countByCat[c] || 0), 0);
+  const yellowCount = COLOR_CATEGORIES.yellow.reduce((s, c) => s + (countByCat[c] || 0), 0);
+  const blueCount = COLOR_CATEGORIES.blue.reduce((s, c) => s + (countByCat[c] || 0), 0);
+  const greenCount = COLOR_CATEGORIES.green.reduce((s, c) => s + (countByCat[c] || 0), 0);
+  document.getElementById('redCount').textContent = redCount;
+  document.getElementById('yellowCount').textContent = yellowCount;
+  document.getElementById('blueCount').textContent = blueCount;
+  document.getElementById('greenCount').textContent = greenCount;
+}
+
+function toggleCategory(cat) {
+  if (selectedCategories.has(cat)) selectedCategories.delete(cat);
+  else selectedCategories.add(cat);
+
+  // 更新 chip 样式
+  const chip = document.querySelector(`.chip[data-category="${cat}"]`);
+  if (chip) chip.classList.toggle('active', selectedCategories.has(cat));
+
+  // 同步颜色大类按钮状态
+  syncColorButtons();
+  updatePoolCount();
+}
+
+function syncColorButtons() {
+  for (const [color, cats] of Object.entries(COLOR_CATEGORIES)) {
+    const allActive = cats.every(c => selectedCategories.has(c));
+    const btn = document.querySelector(`.color-btn[data-color="${color}"]`);
+    if (btn) btn.classList.toggle('active', allActive);
+  }
+}
+
+function toggleColor(color) {
+  const cats = COLOR_CATEGORIES[color];
+  const allActive = cats.every(c => selectedCategories.has(c));
+  if (allActive) {
+    cats.forEach(c => selectedCategories.delete(c));
+  } else {
+    cats.forEach(c => selectedCategories.add(c));
+  }
+
+  // 更新所有相关 chip
+  for (const cat of cats) {
+    const chip = document.querySelector(`.chip[data-category="${cat}"]`);
+    if (chip) chip.classList.toggle('active', selectedCategories.has(cat));
+  }
+  syncColorButtons();
+  updatePoolCount();
+}
+
+function selectAllCategories() {
+  selectedCategories = new Set(Object.keys(CATEGORY_DEFS));
+  document.querySelectorAll('.chip').forEach(c => c.classList.add('active'));
+  syncColorButtons();
+  updatePoolCount();
+}
+
+function selectNoCategories() {
+  selectedCategories.clear();
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  syncColorButtons();
+  updatePoolCount();
+}
+
+function updatePoolCount() {
+  if (customSelection !== null) {
+    currentPool = allStratagems.filter(s => customSelection.has(s.nameEn));
+  } else {
+    currentPool = allStratagems.filter(s => selectedCategories.has(s.category));
+  }
+  document.getElementById('poolCount').textContent = currentPool.length;
+  updatePoolModeBadge();
+}
+
+function updatePoolModeBadge() {
+  const badge = document.getElementById('poolMode');
+  if (!badge) return;
+  if (customSelection !== null) {
+    badge.textContent = '自选模式';
+    badge.className = 'pool-mode-badge custom';
+  } else {
+    badge.textContent = '';
+    badge.className = 'pool-mode-badge';
+  }
+}
+
+// ==================== 详细选择 ====================
+function openDetailSelection() {
+  if (allStratagems.length === 0) {
+    showFeedback('error', '⚠️ 战备数据尚未加载');
+    return;
+  }
+  buildDetailList();
+  document.getElementById('detailOverlay').classList.add('visible');
+  updateDetailCount();
+}
+
+function buildDetailList() {
+  const list = document.getElementById('detailList');
+  list.innerHTML = '';
+
+  // 按分类分组
+  const grouped = {};
+  for (const s of allStratagems) {
+    if (!grouped[s.category]) grouped[s.category] = [];
+    grouped[s.category].push(s);
+  }
+
+  const ordered = ['orbital', 'eagle', 'mission', 'support', 'backpack', 'vehicle', 'sentry', 'emplacement', 'minefield'];
+
+  for (const cat of ordered) {
+    if (!grouped[cat]) continue;
+    const def = CATEGORY_DEFS[cat];
+    const items = grouped[cat].slice().sort((a, b) => (a.nameEn || '').localeCompare(b.nameEn || ''));
+
+    const groupEl = document.createElement('div');
+    groupEl.className = 'detail-group';
+
+    // 组标题 + 组全选
+    const header = document.createElement('div');
+    header.className = `detail-group-header ${def.color}`;
+    header.innerHTML = `
+      <input type="checkbox" class="detail-cat-all" data-cat="${cat}">
+      <span>${def.name}（${items.length}）</span>
+    `;
+    groupEl.appendChild(header);
+
+    // 组内战备
+    const grid = document.createElement('div');
+    grid.className = 'detail-grid';
+    for (const s of items) {
+      // 自选模式看 customSelection；分类模式看该分类是否选中
+      const checked = customSelection !== null
+        ? customSelection.has(s.nameEn)
+        : selectedCategories.has(s.category);
+      const item = document.createElement('label');
+      item.className = 'detail-item';
+      item.innerHTML = `
+        <input type="checkbox" class="detail-item-check" data-name="${s.nameEn}" ${checked ? 'checked' : ''}>
+        <span class="detail-item-icon" data-zh="${s.nameZh}" data-en="${s.nameEn}"></span>
+        <span class="detail-item-name" title="${s.nameZh}">${s.nameZh}</span>
+        <span class="detail-item-code">${getEffectiveCode(s)}</span>
+      `;
+      grid.appendChild(item);
+      // 异步加载图标（失败保持空白占位）
+      const iconBox = item.querySelector('.detail-item-icon');
+      tryLoadIcon(iconBox, getStratagemImageCandidates(s.nameZh, s.nameEn));
+    }
+    groupEl.appendChild(grid);
+    list.appendChild(groupEl);
+  }
+
+  // 同步组复选框状态
+  syncDetailGroupCheckboxes();
+
+  // 组全选联动
+  list.querySelectorAll('.detail-cat-all').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const group = cb.closest('.detail-group');
+      group.querySelectorAll('.detail-item-check').forEach(item => { item.checked = cb.checked; });
+      updateDetailCount();
+    });
+  });
+
+  // 单项联动（仅绑定一次，避免重复打开时累积监听器）
+  if (!list._changeBound) {
+    list.addEventListener('change', (e) => {
+      if (e.target.classList.contains('detail-item-check')) {
+        syncDetailGroupCheckboxes();
+        updateDetailCount();
+      }
+    });
+    list._changeBound = true;
+  }
+}
+
+function syncDetailGroupCheckboxes() {
+  document.querySelectorAll('.detail-group').forEach(group => {
+    const groupCb = group.querySelector('.detail-cat-all');
+    const items = group.querySelectorAll('.detail-item-check');
+    const checkedCount = Array.from(items).filter(i => i.checked).length;
+    groupCb.checked = checkedCount === items.length && items.length > 0;
+    groupCb.indeterminate = checkedCount > 0 && checkedCount < items.length;
+  });
+}
+
+function updateDetailCount() {
+  const count = document.querySelectorAll('.detail-item-check:checked').length;
+  document.getElementById('detailSelectedCount').textContent = count;
+}
+
+function detailSelectAll() {
+  document.querySelectorAll('.detail-item-check').forEach(cb => cb.checked = true);
+  syncDetailGroupCheckboxes();
+  updateDetailCount();
+}
+
+function detailSelectNone() {
+  document.querySelectorAll('.detail-item-check').forEach(cb => cb.checked = false);
+  syncDetailGroupCheckboxes();
+  updateDetailCount();
+}
+
+function detailInvert() {
+  document.querySelectorAll('.detail-item-check').forEach(cb => cb.checked = !cb.checked);
+  syncDetailGroupCheckboxes();
+  updateDetailCount();
+}
+
+function confirmDetailSelection() {
+  const selected = new Set();
+  document.querySelectorAll('.detail-item-check:checked').forEach(cb => {
+    selected.add(cb.dataset.name);
+  });
+  if (selected.size === 0) {
+    // 不关闭，提示
+    const cnt = document.getElementById('detailSelectedCount');
+    cnt.style.color = 'var(--red-strat)';
+    setTimeout(() => { cnt.style.color = ''; }, 800);
+    return;
+  }
+  customSelection = selected;
+  closeDetailSelection();
+  updatePoolCount();
+  showFeedback('info', `📋 已切换到自选模式，题库 ${selected.size} 项战备`);
+}
+
+function clearCustomSelection() {
+  customSelection = null;
+  closeDetailSelection();
+  updatePoolCount();
+  showFeedback('info', '↩ 已恢复分类模式');
+}
+
+function closeDetailSelection() {
+  document.getElementById('detailOverlay').classList.remove('visible');
+}
+
+// ==================== 模式与显示开关 ====================
+function setMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.mode === mode);
+  });
+
+  // 默认显示状态：学习=显示，练习/挑战=隐藏
+  if (mode === 'learn') setShowCode(true);
+  else if (mode === 'practice' || mode === 'challenge') setShowCode(false);
+}
+
+function setShowCode(visible) {
+  showCode = visible;
+  const wrap = document.querySelector('.code-switch-wrap');
+  const label = document.getElementById('toggleCodeLabel');
+  const checkbox = document.getElementById('toggleCodeBtn');
+  if (visible) {
+    if (wrap) wrap.classList.remove('hidden-mode');
+    if (label) label.textContent = '显示代码';
+    if (checkbox && checkbox.checked !== true) checkbox.checked = true;
+  } else {
+    if (wrap) wrap.classList.add('hidden-mode');
+    if (label) label.textContent = '隐藏代码';
+    if (checkbox && checkbox.checked !== false) checkbox.checked = false;
+  }
+  // 实时更新代码提示显示
+  const hint = document.getElementById('codeHint');
+  if (hint && currentQuestion) {
+    hint.classList.toggle('visible', visible);
+  }
+}
+
+function toggleShowCode() {
+  setShowCode(!showCode);
+}
+
+// ==================== 战线切换 ====================
+function setFaction(faction) {
+  if (faction === currentFaction) return;
+  currentFaction = faction;
+  document.querySelectorAll('.faction-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.faction === faction);
+  });
+
+  // 如果正在训练且当前题目是战线专属战备，需要重新渲染题目（代码可能已变）
+  if (isTraining && currentQuestion) {
+    const isFactionSpecific = !!FACTION_CODES[currentQuestion.nameEn];
+    if (isFactionSpecific) {
+      // 重置当前题目的输入状态，重新渲染
+      currentInput = '';
+      userInputHistory = [];
+      wrongAttempts = 0;
+      inputLocked = false;
+      stopTimer();
+      renderQuestion();
+      if (currentMode === 'challenge') {
+        startChallengeTimer();
+      }
+      showFeedback('info', `↔ 已切换到${factionLabel(faction)}战线，该战备代码已更新`);
+    } else {
+      showFeedback('info', `↔ 已切换到${factionLabel(faction)}战线`);
+    }
+  } else {
+    // 非训练状态，仅更新 idle 屏幕提示（如有）
+    showFeedback('info', `↔ 已切换到${factionLabel(faction)}战线`);
+  }
+}
+
+// ==================== 训练流程 ====================
+function startTraining() {
+  if (currentPool.length === 0) {
+    showFeedback('error', '⚠️ 请至少选择一个分类');
+    return;
+  }
+
+  // 构建题目队列
+  const totalRequested = parseInt(document.getElementById('questionCount').value);
+  const pool = [...currentPool];
+
+  if (totalRequested === 0 || totalRequested >= pool.length) {
+    // 全部题库
+    questionQueue = shuffleArray(pool);
+  } else {
+    // 随机抽取指定数量
+    questionQueue = shuffleArray(pool).slice(0, totalRequested);
+  }
+
+  // 重置统计
+  stats = { correct: 0, wrong: 0, combo: 0, maxCombo: 0 };
+  currentQuestionIndex = 0;
+  isTraining = true;
+  lastQuestion = null;
+
+  updateStatsDisplay();
+  updateProgress();
+
+  document.getElementById('trainerArea').classList.remove('idle');
+  document.getElementById('trainerArea').classList.add('active');
+
+  nextQuestion();
+}
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function nextQuestion() {
+  if (currentQuestionIndex >= questionQueue.length) {
+    finishTraining();
+    return;
+  }
+
+  currentQuestion = questionQueue[currentQuestionIndex];
+  currentInput = '';
+  userInputHistory = [];
+  wrongAttempts = 0;
+  inputLocked = false;
+  questionStartTime = Date.now();
+
+  renderQuestion();
+  updateProgress();
+
+  // 挑战模式启动计时器
+  if (currentMode === 'challenge') {
+    startChallengeTimer();
+  }
+}
+
+function renderQuestion() {
+  const area = document.getElementById('trainerArea');
+  const q = currentQuestion;
+
+  // 使用配装推荐网页的官方战备图标映射
+  const imgCandidates = getStratagemImageCandidates(q.nameZh, q.nameEn);
+
+  // 根据当前战线获取有效代码（用于战线专属战备如 SSSD Delivery）
+  const effectiveCode = getEffectiveCode(q);
+
+  const iconHtml = `<div class="stratagem-icon-large ${q.color}" id="stratIcon">
+    <span class="icon-loading">加载中...</span>
+  </div>`;
+
+  const slots = effectiveCode.split('').map(() => '<div class="input-slot"></div>').join('');
+
+  // 战线标识徽章（仅在战备有战线专属代码时显示）
+  const factionMap = FACTION_CODES[q.nameEn];
+  const factionBadge = factionMap ? `
+    <span class="tag faction" title="该战备在当前战线使用专属代码">${factionLabel(currentFaction)}</span>
+  ` : '';
+
+  area.innerHTML = `
+    <div class="trainer-left">
+      <div class="stratagem-display-row">
+        <div class="stratagem-icon-col">
+          ${iconHtml}
+        </div>
+        <div class="stratagem-info-col">
+          <div class="stratagem-info">
+            <div class="stratagem-name">${q.nameZh}</div>
+            <div class="stratagem-tags">
+              <span class="tag ${q.color}">${CATEGORY_DEFS[q.category].name}</span>
+              <span class="tag ${q.color}">${colorLabel(q.color)}</span>
+              ${factionBadge}
+            </div>
+          </div>
+
+          <div class="code-hint ${showCode ? 'visible' : ''}" id="codeHint">
+            <div class="code-hint-label">激活代码${factionMap ? '（' + factionLabel(currentFaction) + '战线）' : ''}</div>
+            ${effectiveCode}
+          </div>
+        </div>
+      </div>
+
+      <div class="timer-bar-wrap" id="timerWrap">
+        <div class="timer-bar" id="timerBar"></div>
+      </div>
+    </div>
+
+    <div class="trainer-right">
+      <div class="input-display" id="inputDisplay">
+        ${slots}
+      </div>
+
+      <div class="dpad-container">
+        <button class="dpad-btn dpad-up" data-dir="↑" aria-label="上">↑</button>
+        <button class="dpad-btn dpad-left" data-dir="←" aria-label="左">←</button>
+        <div class="dpad-center">DPAD</div>
+        <button class="dpad-btn dpad-right" data-dir="→" aria-label="右">→</button>
+        <button class="dpad-btn dpad-down" data-dir="↓" aria-label="下">↓</button>
+      </div>
+
+      <div class="action-row">
+        <button class="action-btn danger" id="skipBtn">⏭ 跳过</button>
+        <button class="action-btn danger" id="stopBtn">⏹ 结束</button>
+      </div>
+
+      <div class="feedback idle" id="feedback">输入方向键开始...</div>
+    </div>
+  `;
+
+  // 尝试加载图片，失败保持默认图标
+  const iconEl = document.getElementById('stratIcon');
+  tryLoadIcon(iconEl, imgCandidates);
+
+  // 绑定方向键
+  document.querySelectorAll('.dpad-btn').forEach(btn => {
+    btn.addEventListener('click', () => handleInput(btn.dataset.dir));
+  });
+  document.getElementById('skipBtn').addEventListener('click', skipQuestion);
+  document.getElementById('stopBtn').addEventListener('click', stopTraining);
+
+  // 挑战模式显示计时器
+  if (currentMode === 'challenge') {
+    document.getElementById('timerWrap').classList.add('visible');
+  }
+
+  // 聚焦键盘
+  area.focus();
+}
+
+function tryLoadIcon(iconEl, candidates) {
+  if (!iconEl || candidates.length === 0) {
+    if (iconEl) showIconError(iconEl);
+    return;
+  }
+  // 标记当前加载批次，用于检测竞态条件
+  const loadToken = Symbol('iconLoad');
+  iconEl._loadToken = loadToken;
+
+  const img = new Image();
+  img.decoding = 'async';
+  img.onload = () => {
+    // 竞态保护：如果 iconEl 已被替换或 token 变了，放弃操作
+    if (!iconEl.isConnected || iconEl._loadToken !== loadToken) return;
+    iconEl.innerHTML = '';
+    img.style.width = '100%';
+    img.style.height = '100%';
+    img.style.objectFit = 'contain';
+    iconEl.appendChild(img);
+  };
+  img.onerror = () => {
+    // 竞态保护
+    if (!iconEl.isConnected || iconEl._loadToken !== loadToken) return;
+    // 尝试下一个候选
+    const rest = candidates.slice(1);
+    if (rest.length > 0) {
+      tryLoadIcon(iconEl, rest);
+    } else {
+      // 所有候选都失败，显示错误占位符
+      showIconError(iconEl);
+    }
+  };
+  img.src = candidates[0];
+}
+
+function showIconError(iconEl) {
+  if (!iconEl) return;
+  iconEl.innerHTML = '<span style="font-size:1.5em;color:var(--text-secondary);">⚡</span>';
+}
+
+function colorLabel(color) {
+  return { red: '🔴 红战备', yellow: '🟡 黄战备', blue: '🔵 蓝战备', green: '🟢 绿战备' }[color] || '';
+}
+
+function factionLabel(faction) {
+  return {
+    automatons: '🤖 机器人',
+    terminids:  '🐛 终结族',
+    illuminate: '👤 光能族',
+  }[faction] || '';
+}
+
+// ==================== 输入处理 ====================
+function handleInput(dir) {
+  if (!isTraining || !currentQuestion || inputLocked) return;
+
+  const target = getEffectiveCode(currentQuestion);
+  currentInput += dir;
+  userInputHistory.push(dir);
+
+  const result = checkInput(currentInput, target);
+
+  // 更新输入槽显示
+  updateInputDisplay(result);
+
+  if (result === 'complete') {
+    handleCorrect();
+  } else if (result === 'wrong') {
+    handleWrong();
+  }
+  // partial：继续输入
+}
+
+function checkInput(userInput, targetCode) {
+  if (userInput === targetCode) return 'complete';
+  if (targetCode.startsWith(userInput)) return 'partial';
+  return 'wrong';
+}
+
+function updateInputDisplay(result) {
+  const slots = document.querySelectorAll('.input-slot');
+  const target = getEffectiveCode(currentQuestion);
+
+  slots.forEach((slot, i) => {
+    slot.classList.remove('correct', 'wrong', 'filled');
+    if (i < currentInput.length) {
+      slot.textContent = currentInput[i];
+      if (result === 'wrong') {
+        slot.classList.add('wrong');
+      } else if (i < currentInput.length - 1 || result === 'complete') {
+        slot.classList.add('correct');
+      } else {
+        slot.classList.add('filled');
+      }
+    } else {
+      slot.textContent = '';
+    }
+  });
+
+  if (result === 'complete') {
+    // 全部标绿
+    slots.forEach(s => { s.classList.remove('filled', 'wrong'); s.classList.add('correct'); });
+  }
+}
+
+function handleCorrect() {
+  const elapsed = Date.now() - questionStartTime;
+  stats.correct++;
+  stats.combo++;
+  stats.maxCombo = Math.max(stats.maxCombo, stats.combo);
+
+  stopTimer();
+  inputLocked = true;  // 锁定输入，防止过渡期间继续输入
+  showFeedback('success', `✅ 正确！耗时 ${(elapsed/1000).toFixed(2)}s ${stats.combo >= 3 ? '🔥 连击 ' + stats.combo : ''}`);
+  updateStatsDisplay();
+
+  // 按钮脉冲
+  document.querySelectorAll('.input-slot').forEach(s => {
+    s.style.animation = 'pulse-glow 0.5s';
+  });
+
+  setTimeout(() => {
+    currentQuestionIndex++;
+    nextQuestion();
+  }, 550);
+}
+
+function handleWrong() {
+  wrongAttempts++;
+  stats.combo = 0;
+  stopTimer();
+  inputLocked = true;  // 锁定输入，防止延迟期间继续输入
+
+  if (currentMode === 'challenge') {
+    // 挑战模式：错误直接算错误，跳过
+    stats.wrong++;
+    showFeedback('error', `❌ 错误！正确代码：${getEffectiveCode(currentQuestion)}`);
+    updateStatsDisplay();
+    setTimeout(() => {
+      currentQuestionIndex++;
+      nextQuestion();
+    }, 1000);
+  } else if (currentMode === 'practice' && wrongAttempts >= 3) {
+    // 练习模式：3 次错误显示答案
+    stats.wrong++;
+    showFeedback('error', `❌ 已错 ${wrongAttempts} 次。正确代码：${getEffectiveCode(currentQuestion)}`);
+    updateStatsDisplay();
+    setTimeout(() => {
+      currentQuestionIndex++;
+      nextQuestion();
+    }, 1200);
+  } else {
+    // 学习/练习模式：短暂显示错误后清空输入，允许重试
+    showFeedback('error', `❌ 输入错误，请重新输入`);
+    setTimeout(() => {
+      currentInput = '';
+      userInputHistory = [];
+      updateInputDisplay('partial');
+      inputLocked = false;  // 解锁，允许重新输入
+    }, 250);
+  }
+}
+
+function skipQuestion() {
+  if (!isTraining) return;
+  stopTimer();
+  inputLocked = true;
+  stats.combo = 0;
+  // 跳过不算错误，但也不算正确
+  showFeedback('info', `⏭ 已跳过。正确代码：${getEffectiveCode(currentQuestion)}`);
+  updateStatsDisplay();
+  setTimeout(() => {
+    currentQuestionIndex++;
+    nextQuestion();
+  }, 700);
+}
+
+function stopTraining() {
+  if (!isTraining) return;
+  isTraining = false;
+  stopTimer();
+  finishTraining();
+}
+
+// ==================== 挑战模式计时器 ====================
+function startChallengeTimer() {
+  const timeLimit = parseInt(document.getElementById('challengeTime').value);
+  if (timeLimit === 0) return; // 不限时
+
+  const wrap = document.getElementById('timerWrap');
+  const bar = document.getElementById('timerBar');
+  if (!wrap || !bar) return;
+
+  wrap.classList.add('visible');
+  const totalMs = timeLimit * 1000;
+  const start = Date.now();
+
+  stopTimer();
+  timerInterval = setInterval(() => {
+    const elapsed = Date.now() - start;
+    const remaining = Math.max(0, totalMs - elapsed);
+    const pct = (remaining / totalMs) * 100;
+    bar.style.width = pct + '%';
+
+    if (remaining <= 0) {
+      stopTimer();
+      inputLocked = true;
+      // 超时算错误
+      stats.wrong++;
+      stats.combo = 0;
+      showFeedback('error', `⏰ 超时！正确代码：${getEffectiveCode(currentQuestion)}`);
+      updateStatsDisplay();
+      setTimeout(() => {
+        currentQuestionIndex++;
+        nextQuestion();
+      }, 1000);
+    }
+  }, 50);
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+// ==================== 统计与进度 ====================
+function updateStatsDisplay() {
+  document.getElementById('statCorrect').textContent = stats.correct;
+  document.getElementById('statWrong').textContent = stats.wrong;
+  const total = stats.correct + stats.wrong;
+  const rate = total === 0 ? '-' : Math.round((stats.correct / total) * 100) + '%';
+  document.getElementById('statRate').textContent = rate;
+  document.getElementById('statCombo').textContent = stats.combo;
+}
+
+function updateProgress() {
+  const total = questionQueue.length;
+  const current = currentQuestionIndex;
+  const pct = total === 0 ? 0 : (current / total) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent =
+    isTraining ? `第 ${current + 1} / ${total} 题` : '未开始';
+}
+
+function showFeedback(type, msg) {
+  const fb = document.getElementById('feedback');
+  if (!fb) return;
+  fb.className = 'feedback ' + type;
+  fb.textContent = msg;
+}
+
+function showIdleScreen() {
+  const area = document.getElementById('trainerArea');
+  area.classList.add('idle');
+  area.classList.remove('active');
+  area.innerHTML = `
+    <div style="text-align:center; color: var(--text-secondary); padding: 40px 20px;">
+      <div style="font-size: 3em; margin-bottom: 12px;">🎯</div>
+      <div style="font-size: 1.2em; margin-bottom: 8px;">选择分类与模式后</div>
+      <div style="font-size: 1.2em; margin-bottom: 24px;">点击「开始训练」按钮</div>
+      <button class="action-btn primary" style="font-size: 1.1em; padding: 12px 32px;" onclick="startTraining()">
+        🚀 开始训练
+      </button>
+    </div>
+  `;
+}
+
+// ==================== 完成训练 ====================
+function finishTraining() {
+  isTraining = false;
+  stopTimer();
+
+  const total = stats.correct + stats.wrong;
+  const rate = total === 0 ? 0 : Math.round((stats.correct / total) * 100);
+
+  // 评级
+  let grade, gradeColor;
+  if (rate >= 95) { grade = 'S+'; gradeColor = '#ffd700'; }
+  else if (rate >= 90) { grade = 'S'; gradeColor = '#ffd700'; }
+  else if (rate >= 80) { grade = 'A'; gradeColor = '#4d4'; }
+  else if (rate >= 70) { grade = 'B'; gradeColor = '#4af'; }
+  else if (rate >= 60) { grade = 'C'; gradeColor = '#fa0'; }
+  else { grade = 'D'; gradeColor = '#d44'; }
+
+  document.getElementById('reportCorrect').textContent = stats.correct;
+  document.getElementById('reportWrong').textContent = stats.wrong;
+  document.getElementById('reportRate').textContent = rate + '%';
+  document.getElementById('reportCombo').textContent = stats.maxCombo;
+  document.getElementById('reportGrade').textContent = grade;
+  document.getElementById('reportGrade').style.color = gradeColor;
+
+  const subtitle = `共 ${questionQueue.length} 题 · ${currentMode === 'learn' ? '学习' : currentMode === 'practice' ? '练习' : '挑战'}模式 · ${factionLabel(currentFaction)}战线`;
+  document.getElementById('reportSubtitle').textContent = subtitle;
+
+  document.getElementById('reportOverlay').classList.add('visible');
+
+  // 重置训练区
+  showIdleScreen();
+  updateProgress();
+  document.getElementById('progressText').textContent = '已完成';
+}
+
+// ==================== 键盘输入 ====================
+document.addEventListener('keydown', (e) => {
+  // Esc 关闭浮层（帮助 / 详细选择）
+  if (e.key === 'Escape') {
+    if (document.getElementById('detailOverlay').classList.contains('visible')) {
+      closeDetailSelection();
+      return;
+    }
+    if (document.getElementById('helpOverlay').classList.contains('visible')) {
+      closeHelp();
+      return;
+    }
+  }
+  if (!isTraining) return;
+  // 如果焦点在 select/input 上，不拦截
+  if (['SELECT', 'INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+  const key = e.key;
+  let dir = null;
+  if (key === 'ArrowUp' || key === 'w' || key === 'W') dir = '↑';
+  else if (key === 'ArrowDown' || key === 's' || key === 'S') dir = '↓';
+  else if (key === 'ArrowLeft' || key === 'a' || key === 'A') dir = '←';
+  else if (key === 'ArrowRight' || key === 'd' || key === 'D') dir = '→';
+  else if (key === ' ' || key === 'Enter') { e.preventDefault(); skipQuestion(); return; }
+  else if (key === 'Escape') { stopTraining(); return; }
+
+  if (dir) {
+    e.preventDefault();
+    handleInput(dir);
+    // 屏幕按钮视觉反馈
+    const btn = document.querySelector(`.dpad-btn[data-dir="${dir}"]`);
+    if (btn) {
+      btn.classList.add('pressed');
+      setTimeout(() => btn.classList.remove('pressed'), 100);
+    }
+  }
+});
+
+// ==================== 帮助弹窗 ====================
+function showHelp() {
+  document.getElementById('helpOverlay').classList.add('visible');
+}
+
+function closeHelp() {
+  document.getElementById('helpOverlay').classList.remove('visible');
+}
+
+// ==================== 初始化绑定 ====================
+document.addEventListener('DOMContentLoaded', () => {
+  // 模式切换
+  document.querySelectorAll('.mode-tab').forEach(tab => {
+    tab.addEventListener('click', () => setMode(tab.dataset.mode));
+  });
+
+  // 战线切换
+  document.querySelectorAll('.faction-tab').forEach(tab => {
+    tab.addEventListener('click', () => setFaction(tab.dataset.faction));
+  });
+
+  // 显示/隐藏代码
+  document.getElementById('toggleCodeBtn').addEventListener('change', (e) => {
+    setShowCode(e.target.checked);
+  });
+
+  // 颜色大类
+  document.querySelectorAll('.color-btn').forEach(btn => {
+    btn.addEventListener('click', () => toggleColor(btn.dataset.color));
+  });
+
+  // 全选/全不选/详细选择
+  document.getElementById('selectAll').addEventListener('click', selectAllCategories);
+  document.getElementById('selectNone').addEventListener('click', selectNoCategories);
+  document.getElementById('openDetail').addEventListener('click', openDetailSelection);
+
+  // 详细选择浮层按钮
+  document.getElementById('detailSelectAll').addEventListener('click', detailSelectAll);
+  document.getElementById('detailSelectNone').addEventListener('click', detailSelectNone);
+  document.getElementById('detailInvert').addEventListener('click', detailInvert);
+  document.getElementById('detailConfirm').addEventListener('click', confirmDetailSelection);
+  document.getElementById('detailClearCustom').addEventListener('click', clearCustomSelection);
+  document.getElementById('detailCancel').addEventListener('click', closeDetailSelection);
+  document.getElementById('detailOverlay').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeDetailSelection();
+  });
+
+  // 报告浮层按钮
+  document.getElementById('reportRestart').addEventListener('click', () => {
+    document.getElementById('reportOverlay').classList.remove('visible');
+    // 恢复报告区原始结构
+    location.reload();
+  });
+  document.getElementById('reportClose').addEventListener('click', () => {
+    document.getElementById('reportOverlay').classList.remove('visible');
+    location.reload();
+  });
+
+  // 帮助按钮
+  document.getElementById('topHelpBtn').addEventListener('click', showHelp);
+  document.getElementById('helpCloseBtn').addEventListener('click', closeHelp);
+  // 点击帮助浮层背景关闭
+  document.getElementById('helpOverlay').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeHelp();
+  });
+
+  // 加载数据
+  loadData();
+});
+
+// 暴露给 onclick
+window.startTraining = startTraining;
+</script>
+</body>
+</html>

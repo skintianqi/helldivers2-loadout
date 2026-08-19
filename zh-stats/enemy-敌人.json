@@ -1,0 +1,512 @@
+{
+  "terminids": {
+    "name": "终结族",
+    "subfactions": [
+      {
+        "name": "基础终结族",
+        "enemies": [
+          {
+            "name": "食腐虫",
+            "nameEn": "Scavenger",
+            "description": "最低级的终结族，缓慢而脆弱，但能够吸引附近的虫洞裂口。"
+          },
+          {
+            "name": "酸液食腐虫",
+            "nameEn": "Bile Spitter",
+            "description": "最小的终结族之一，但远程酸性吐息依然致命。"
+          },
+          {
+            "name": "猛扑虫",
+            "nameEn": "Pouncer",
+            "description": "敏捷的终结族，能够跳跃远距离攻击潜兵。"
+          },
+          {
+            "name": "追猎虫",
+            "nameEn": "Hunter",
+            "description": "擅长伏击战术的隐形终结族，能够跳跃远距离并用舌头减速潜兵。"
+          },
+          {
+            "name": "尖啸虫",
+            "nameEn": "Shrieker",
+            "description": "擅长打了就跑战术的飞行终结族。"
+          },
+          {
+            "name": "武斗虫",
+            "nameEn": "Warrior",
+            "description": "中型终结族，擅长近距离战斗。"
+          },
+          {
+            "name": "酸液武斗虫",
+            "nameEn": "Bile Warrior",
+            "description": "武斗虫的变异体，死亡时会爆炸。"
+          },
+          {
+            "name": "狂暴武斗虫",
+            "nameEn": "Alpha Warrior",
+            "description": "武斗虫的更快更致命变异体，由阿尔法指挥官召唤。"
+          },
+          {
+            "name": "虫窝护卫",
+            "nameEn": "Hive Guard",
+            "description": "武斗虫的变种，头部和腿部覆盖中型护甲。"
+          },
+          {
+            "name": "抚育喷涌虫",
+            "nameEn": "Nursing Spewer",
+            "description": "行动迟缓的中型装甲终结族，能够在大范围内喷射腐蚀性胆汁。"
+          },
+          {
+            "name": "胆汁喷涌虫",
+            "nameEn": "Bile Spewer",
+            "description": "抚育喷涌虫的装甲变种，能够发射酸液迫击炮。"
+          },
+          {
+            "name": "终结族指挥官",
+            "nameEn": "Brood Commander",
+            "description": "领导级终结族，能够协调攻击并部署增援。"
+          },
+          {
+            "name": "阿尔法指挥官",
+            "nameEn": "Alpha Commander",
+            "description": "终结族指挥官的重型变种，能够召唤狂暴武斗虫。"
+          },
+          {
+            "name": "追踪虫",
+            "nameEn": "Stalker",
+            "description": "A specialized Terminid capable of turning partially invisible and ambushing Helldivers. Spawns from Stalker Lairs."
+          },
+          {
+            "name": "强袭虫",
+            "nameEn": "Charger",
+            "description": "快速移动的终结族，擅长冲锋攻击，从头到爪覆盖重型护甲。"
+          },
+          {
+            "name": "孢子强袭虫",
+            "nameEn": "Spore Charger",
+            "description": "强袭虫的变种，死亡时会产生浓厚烟雾和巨大爆炸。"
+          },
+          {
+            "name": "巨兽级强袭虫",
+            "nameEn": "Charger Behemoth",
+            "description": "装甲更加坚固的强袭虫变种。"
+          },
+          {
+            "name": "穿刺虫",
+            "nameEn": "Impaler",
+            "description": "重型装甲终结族，使用大型带刃触手干扰潜兵移动。"
+          },
+          {
+            "name": "吐酸泰坦",
+            "nameEn": "Bile Titan",
+            "description": "巨大的终结族，拥有强力酸液攻击、践踏攻击和重型护甲。"
+          },
+          {
+            "name": "蟑龙",
+            "nameEn": "Dragonroach",
+            "description": "巨大的飞行终结族，拥有强力火焰喷射攻击和重型护甲。"
+          },
+          {
+            "name": "霸王虫",
+            "nameEn": "Hive Lord",
+            "description": "巨大的终结族，能够在地下穿行，喷射酸液并用体重碾压目标。"
+          }
+        ]
+      },
+      {
+        "name": "掠食变体",
+        "enemies": [
+          {
+            "name": "掠食追猎虫",
+            "nameEn": "Predator Hunter",
+            "description": "追猎虫的变异体，更加具有攻击性，能够隐形并喷射酸液。"
+          },
+          {
+            "name": "掠食追踪虫",
+            "nameEn": "Predator Stalker",
+            "description": "追踪虫的变异体，更加具有攻击性，无法隐形但作为巡逻的常规单位生成。"
+          }
+        ]
+      },
+      {
+        "name": "孢子爆发变体",
+        "enemies": [
+          {
+            "name": "孢裂食腐虫",
+            "nameEn": "Spore Burst Scavenger",
+            "description": "食腐虫的变异体，死亡时会爆炸成致命的孢子云。"
+          },
+          {
+            "name": "孢裂追猎虫",
+            "nameEn": "Spore Burst Hunter",
+            "description": "追猎虫的变异体，死亡时会爆炸成致命的孢子云。"
+          },
+          {
+            "name": "孢裂武斗虫",
+            "nameEn": "Spore Burst Warrior",
+            "description": "武斗虫的变异体，死亡时会爆炸成致命的孢子云。"
+          },
+          {
+            "name": "孢裂泰坦",
+            "nameEn": "Spore Burst Bile Titan",
+            "description": "吐酸泰坦的变异体，拥有强力酸液喷射，能够强化附近敌人。"
+          }
+        ]
+      },
+      {
+        "name": "裂隙变体",
+        "enemies": [
+          {
+            "name": "爆裂武斗虫",
+            "nameEn": "Rupture Warrior",
+            "description": "武斗虫的穴居变种。"
+          },
+          {
+            "name": "爆裂喷涌虫",
+            "nameEn": "Rupture Spewer",
+            "description": "胆汁喷涌虫的穴居变种。"
+          },
+          {
+            "name": "爆裂强袭虫",
+            "nameEn": "Rupture Charger",
+            "description": "强袭虫的穴居变种。"
+          }
+        ]
+      }
+    ]
+  },
+  "automatons": {
+    "name": "机器人",
+    "subfactions": [
+      {
+        "name": "基础机器人",
+        "enemies": [
+          {
+            "name": "士兵机",
+            "nameEn": "Trooper",
+            "description": "轻型机器人单位，装备融合冲锋枪和爆炸手雷。"
+          },
+          {
+            "name": "乱斗者",
+            "nameEn": "Brawler",
+            "description": "轻型机器人单位，装备双加热刀片，擅长近距离战斗。"
+          },
+          {
+            "name": "机械统帅",
+            "nameEn": "Commissar",
+            "description": "轻型机器人小队队长，装备副武器和加热刀片，提供多种进攻选择。"
+          },
+          {
+            "name": "火箭掠夺者",
+            "nameEn": "Rocket Raider",
+            "description": "轻型机器人单位，装备火箭发射器。"
+          },
+          {
+            "name": "突入者",
+            "nameEn": "Assault Raider",
+            "description": "轻型机器人单位，装备融合手枪、刀片和喷气背包。"
+          },
+          {
+            "name": "劫掠者",
+            "nameEn": "Marauder",
+            "description": "强化机器人单位，装备融合步枪和爆炸手雷。"
+          },
+          {
+            "name": "机枪劫掠者",
+            "nameEn": "MG Raider",
+            "description": "强化机器人单位，装备融合机枪、爆炸手雷和易爆背包。"
+          },
+          {
+            "name": "狂暴者",
+            "nameEn": "Berserker",
+            "description": "耐用的机器人单位，装备双电锯，擅长近距离战斗。"
+          },
+          {
+            "name": "蹂躏者",
+            "nameEn": "Devastator",
+            "description": "中型装甲机器人单位，装备融合突击炮。"
+          },
+          {
+            "name": "火箭蹂躏者",
+            "nameEn": "Rocket Devastator",
+            "description": "蹂躏者变种，装备融合臂炮和肩扛式火箭发射器，能够攻击掩体后的潜兵。"
+          },
+          {
+            "name": "重型蹂躏者",
+            "nameEn": "Heavy Devastator",
+            "description": "蹂躏者变种，装备融合机枪和大型盾牌，能够压制潜兵并阻挡火力。"
+          },
+          {
+            "name": "侦察纵步者",
+            "nameEn": "Scout Strider",
+            "description": "装甲机器人侦察纵步者，装备重型融合连发枪，由一名士兵机操控，正面防御轻武器射击。"
+          },
+          {
+            "name": "强化侦察纵步者",
+            "nameEn": "Reinforced Scout Strider",
+            "description": "侦察纵步者的强化变种，装备火箭和环绕整个飞行员的护甲。"
+          },
+          {
+            "name": "巨型无畏者",
+            "nameEn": "Hulk Obliterator",
+            "description": "大型重型装甲机器人单位，装备双火箭发射器。"
+          },
+          {
+            "name": "巨型炙焰者",
+            "nameEn": "Hulk Scorcher",
+            "description": "巨型炙焰者变种，装备重型火焰喷射器和大型锯片，擅长近距离战斗。"
+          },
+          {
+            "name": "巨型碾压者",
+            "nameEn": "Hulk Bruiser",
+            "description": "巨型碾压者变种，装备爆裂火箭发射器和融合自动炮。"
+          },
+          {
+            "name": "战争纵步者",
+            "nameEn": "War Strider",
+            "description": "重型装甲机器人战争纵步者，装备重型融合连发枪和爆炸榴弹发射器。"
+          },
+          {
+            "name": "湮灭坦克",
+            "nameEn": "Annihilator Tank",
+            "description": "坦克装甲机器人单位，装备融合机枪和大型火炮。"
+          },
+          {
+            "name": "碎裂坦克",
+            "nameEn": "Shredder Tank",
+            "description": "坦克变种，装备四联重型融合循环炮塔。"
+          },
+          {
+            "name": "铁幕坦克",
+            "nameEn": "Barrager Tank",
+            "description": "Tank variant armed with a large missile array capable of direct &amp; mortar fire."
+          },
+          {
+            "name": "炮舰",
+            "nameEn": "Gunship",
+            "description": "中型装甲飞行机器人单位，装备融合机枪和火箭。"
+          },
+          {
+            "name": "运输船",
+            "nameEn": "Dropship",
+            "description": "无武装机器人飞船，响应机器人空投信号弹投放机器人单位。"
+          },
+          {
+            "name": "移动工厂",
+            "nameEn": "Factory Strider",
+            "description": "Massive Automaton quad-walker, armed with twin fusion gatling guns and a large burst-cannon. Capable of creating and deploying squads of Devastators."
+          }
+        ]
+      },
+      {
+        "name": "飞鹰旅",
+        "enemies": [
+          {
+            "name": "喷气机械统帅",
+            "nameEn": "Jet Brigade Commissar",
+            "description": "机械统帅变种，装备喷气背包以便跳跃远距离。"
+          },
+          {
+            "name": "喷气旅士兵",
+            "nameEn": "Jet Brigade Trooper",
+            "description": "士兵机变种，装备喷气背包以便跳跃远距离。"
+          },
+          {
+            "name": "喷气机枪劫掠者",
+            "nameEn": "Jet Brigade MG Raider",
+            "description": "机枪劫掠者变种，装备喷气背包以便跳跃远距离。"
+          },
+          {
+            "name": "喷气蹂躏者",
+            "nameEn": "Jet Brigade Devastator",
+            "description": "蹂躏者变种，装备喷气背包以便跳跃远距离。"
+          },
+          {
+            "name": "喷气巨型炙焰者",
+            "nameEn": "Jet Brigade Hulk Scorcher",
+            "description": "A variant of the Hulk Scorcher equipped with a large jetpack, allowing them to leap great distances."
+          },
+          {
+            "name": "喷气巨型碾压者",
+            "nameEn": "Jet Brigade Hulk Bruiser",
+            "description": "A variant of the Hulk Bruiser equipped with a large jetpack, allowing them to leap great distances."
+          }
+        ]
+      },
+      {
+        "name": "焚烧军团",
+        "enemies": [
+          {
+            "name": "炙焰装甲兵",
+            "nameEn": "Pyro Trooper",
+            "description": "装备火焰喷射器和背包燃料箱的强化机器人单位。"
+          },
+          {
+            "name": "烈焰火箭劫掠者",
+            "nameEn": "Incendiary Rocket Raider",
+            "description": "装备特制火箭发射器的轻型机器人单位。"
+          },
+          {
+            "name": "烈焰机枪蹂躏者",
+            "nameEn": "Incendiary MG Devastator",
+            "description": "重型蹂躏者变种，装备慢速射击的燃烧融合机枪。"
+          },
+          {
+            "name": "烈焰蹂躏者",
+            "nameEn": "Conflagration Devastator",
+            "description": "蹂躏者变种，装备燃烧融合霰弹枪和大型盾牌，能够压制潜兵并阻挡火力。"
+          },
+          {
+            "name": "巨型烈焰轰炸者",
+            "nameEn": "Hulk Firebomber",
+            "description": "装备大型火焰喷射器和燃烧榴弹发射器的巨型烈焰轰炸者变种。"
+          }
+        ]
+      },
+      {
+        "name": "生化人军团",
+        "enemies": [
+          {
+            "name": "激进先锋",
+            "nameEn": "Radical",
+            "description": "经过机械增强的人类士兵，装备重型霰弹枪和\"科技武术\"。"
+          },
+          {
+            "name": "惑乱者",
+            "nameEn": "Agitator",
+            "description": "机械改造的战场指挥官，能够直接指挥机器人下属。"
+          },
+          {
+            "name": "噪轰引擎",
+            "nameEn": "Vox Engine",
+            "description": "巨大的机械机甲，装备重型融合炮、导弹阵列和加特林枪。"
+          }
+        ]
+      }
+    ]
+  },
+  "illuminate": {
+    "name": "光明族",
+    "subfactions": [
+      {
+        "name": "基础光明族",
+        "enemies": [
+          {
+            "name": "无票者",
+            "nameEn": "Voteless",
+            "description": "敏捷的近战单位，成群结队地发起攻击。"
+          },
+          {
+            "name": "守望者",
+            "nameEn": "Watcher",
+            "description": "飞行无人机，装备电弧武器，能够呼叫增援。"
+          },
+          {
+            "name": "监视者",
+            "nameEn": "Overseer",
+            "description": "精英单位，装备能量护盾和致命长矛，能够发射爆炸投射物，通常伴随大量无票者。"
+          },
+          {
+            "name": "崇高监视者",
+            "nameEn": "Elevated Overseer",
+            "description": "精英单位，装备自动等离子步枪和喷气背包，通常伴随大量无票者。"
+          },
+          {
+            "name": "新月监视者",
+            "nameEn": "Crescent Overseer",
+            "description": "Elite unit equipped with a large plasma cannon, capable of direct &amp; mortar fire, usually accompanies hordes of Voteless."
+          },
+          {
+            "name": "肉瘤体",
+            "nameEn": "Fleshmob",
+            "description": "由无票者尸体融合而成的大型光能族单位，擅长近距离战斗，会向潜兵冲锋攻击。"
+          },
+          {
+            "name": "猎杀器",
+            "nameEn": "Harvester",
+            "description": "巨大的自主三脚架单位，装备能量护盾和大型激光武器，近距离也可使用电弧武器。"
+          },
+          {
+            "name": "刺鲼",
+            "nameEn": "Stingray",
+            "description": "飞行光能族单位，对潜兵进行扫射，造成大面积的巨大伤害。"
+          },
+          {
+            "name": "穿梭舰",
+            "nameEn": "Warp Ship",
+            "description": "用于部署光能族增援的运输飞机。"
+          },
+          {
+            "name": "利维坦",
+            "nameEn": "Leviathan",
+            "description": "坦克装甲的飞行光能族单位，装备大型光束炮和弹舱。"
+          },
+          {
+            "name": "光能族母舰",
+            "nameEn": "Illuminate Overship",
+            "description": "无武装的母舰，作为光能族地面部队的指挥中心。"
+          }
+        ]
+      },
+      {
+        "name": "占领者",
+        "enemies": [
+          {
+            "name": "证真者",
+            "nameEn": "Veracitor",
+            "description": "有人驾驶的光能族战争机器，拥有手臂状的附属物。"
+          },
+          {
+            "name": "御门者",
+            "nameEn": "Gatekeeper",
+            "description": "有人驾驶的光能族战争机器，装备等离子枪和增强护甲。"
+          },
+          {
+            "name": "突入者",
+            "nameEn": "Obtruder",
+            "description": "成群结队飞行的无人机，发射等离子投射物，是守望者的变种。"
+          }
+        ]
+      },
+      {
+        "name": "夺票者",
+        "enemies": [
+          {
+            "name": "Wretch",
+            "nameEn": "Wretch",
+            "description": "Former Super Earth citizens twisted beyond recognition into ravenous predators as violent as they are nimble"
+          },
+          {
+            "name": "Crusher",
+            "nameEn": "Crusher",
+            "description": "Ungainly flesh amalgamations that wield massive metallic clubs and are capable of rapidly regenerating tissue damage"
+          }
+        ]
+      }
+    ]
+  },
+  "superEarth": {
+    "name": "超级地球",
+    "subfactions": [
+      {
+        "name": "友军",
+        "enemies": [
+          {
+            "name": "平民",
+            "nameEn": "Civilian",
+            "description": "无武装的超级地球平民，大多在逃离危险。"
+          },
+          {
+            "name": "SEAF士兵",
+            "nameEn": "SEAF Soldier",
+            "description": "Lightly-armored Super Earth ground troops, variously armed with assault rifles, SMGs, machine guns, expendable anti-tank launchers, and explosive grenades."
+          },
+          {
+            "name": "绝地潜兵",
+            "nameEn": "Helldiver",
+            "description": "超级地球的精英战斗部队，可以装备各种武器和战备，采用多种战术。"
+          }
+        ]
+      }
+    ]
+  }
+}

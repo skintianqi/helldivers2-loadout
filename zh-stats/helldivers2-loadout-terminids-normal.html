@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Helldivers 2 配装方案 - 终结族研究员</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #2a1515;
+    color: #e0e0e0;
+    font-family: 'Consolas', 'Courier New', monospace;
+    min-height: 100vh;
+    padding: 20px;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(221,68,68,0.5) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(221,68,68,0.5) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  .game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    border: 2px solid #d44;
+    background: rgba(10, 10, 15, 0.9);
+    clip-path: polygon(0 20px, 20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px));
+    position: relative;
+  }
+
+  .game-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid #f66;
+    opacity: 0.3;
+    pointer-events: none;
+    clip-path: polygon(0 20px, 20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background: linear-gradient(180deg, #a33, #2a1515);
+    border-bottom: 1px solid #d44;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 15px) 100%, 15px 100%);
+  }
+
+  .planet-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .planet-name {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #f66;
+    letter-spacing: 2px;
+  }
+
+  .faction-badge {
+    padding: 4px 12px;
+    border: 1px solid #d44;
+    background: #3d1f1f;
+    font-size: 0.9em;
+  }
+
+  .difficulty-display {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .difficulty-stars {
+    color: #f66;
+    font-size: 1.2em;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(221,68,68,0.5);
+  }
+
+  .difficulty-level {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #f66;
+  }
+
+  .main-content {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+    padding: 25px;
+  }
+
+  .character-panel {
+    background: #3d1f1f;
+    border: 2px solid #d44;
+    padding: 15px;
+    clip-path: polygon(0 15px, 15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+  }
+
+  .character-avatar {
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(135deg, #a33, #3d1f1f);
+    border: 1px solid #f66;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4em;
+    margin-bottom: 15px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .character-avatar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(221,68,68,0.5) 50%, transparent 70%);
+    animation: scanline 3s linear infinite;
+  }
+
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  .character-info {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .character-name {
+    font-size: 1.1em;
+    color: #f66;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+
+  .character-title {
+    font-size: 0.85em;
+    color: #aaa;
+    margin-bottom: 5px;
+  }
+
+  .character-stats {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.8em;
+  }
+
+  .stat-pill {
+    padding: 2px 8px;
+    background: #a33;
+    border-radius: 2px;
+  }
+
+  .equipment-btn {
+    width: 100%;
+    padding: 10px;
+    background: #d44;
+    color: white;
+    border: none;
+    font-family: inherit;
+    font-size: 0.95em;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+    margin-bottom: 15px;
+  }
+
+  .equipment-slots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .slot {
+    height: 65px;
+    border: 1px solid #555;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75em;
+    padding: 5px;
+    text-align: center;
+    background: rgba(0,0,0,0.3);
+  }
+
+  .slot.filled-slot {
+    background: #3d1f1f;
+    border: 1px solid #d44;
+    position: relative;
+  }
+
+  .slot.empty-slot {
+    opacity: 0.4;
+  }
+
+  .slot-icon {
+    font-size: 1.8em;
+    margin-bottom: 3px;
+  }
+
+  .slot-name {
+    font-size: 0.85em;
+    color: #f66;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  .slot-score {
+    font-size: 0.9em;
+    color: #ffd700;
+    font-weight: bold;
+  }
+
+  .slot-empty-text {
+    color: #666;
+    font-size: 0.9em;
+  }
+
+  .right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .section {
+    background: #3d1f1f;
+    border: 1px solid #d44;
+    padding: 15px 20px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #a33;
+  }
+
+  .section-icon {
+    font-size: 1.3em;
+  }
+
+  .section-title {
+    font-size: 1.05em;
+    font-weight: bold;
+    color: #f66;
+    letter-spacing: 1px;
+  }
+
+  .threat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .threat-col h4 {
+    font-size: 0.9em;
+    color: #f66;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .key-concerns {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .concern-item {
+    padding: 5px 10px;
+    background: rgba(0,0,0,0.3);
+    border-left: 3px solid;
+    font-size: 0.85em;
+  }
+
+  .threat-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .threat-badge {
+    padding: 4px 10px;
+    color: white;
+    font-size: 0.8em;
+    letter-spacing: 1px;
+  }
+
+  .weakness-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .weakness-tag {
+    padding: 3px 8px;
+    border: 1px solid;
+    font-size: 0.8em;
+    background: rgba(0,0,0,0.3);
+  }
+
+  .enemy-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .enemy-tag {
+    padding: 3px 8px;
+    border: 1px solid;
+    font-size: 0.78em;
+    background: rgba(0,0,0,0.2);
+  }
+
+  .enemy-tag.primary {
+    color: #f66;
+  }
+
+  .enemy-tag.secondary {
+    color: #aaa;
+  }
+
+  .weapon-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .weapon-card {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid #a33;
+    padding: 12px;
+  }
+
+  .weapon-card.primary {
+    border-color: #d44;
+  }
+
+  .weapon-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .weapon-rank {
+    font-size: 1.5em;
+  }
+
+  .weapon-name {
+    font-size: 1.1em;
+    color: #f66;
+    font-weight: bold;
+  }
+
+  .weapon-type {
+    font-size: 0.8em;
+    color: #888;
+  }
+
+  .weapon-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .weapon-detail-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82em;
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .detail-label {
+    color: #888;
+  }
+
+  .detail-value {
+    color: #ddd;
+    font-weight: bold;
+  }
+
+  .weapon-reason {
+    font-size: 0.82em;
+    color: #aaa;
+    line-height: 1.4;
+    padding: 8px;
+    background: rgba(0,0,0,0.2);
+    border-left: 2px solid #f66;
+  }
+
+  .weapon-traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .trait-tag {
+    padding: 2px 6px;
+    background: #a33;
+    font-size: 0.72em;
+    color: white;
+  }
+
+  .weapon-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    color: #555;
+    border: 1px dashed #444;
+    font-size: 0.9em;
+  }
+
+  .stratagem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .stratagem-card {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid;
+    padding: 10px;
+    position: relative;
+  }
+
+  .stratagem-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .stratagem-rank {
+    font-size: 1.2em;
+  }
+
+  .stratagem-name {
+    font-size: 0.95em;
+    color: #f66;
+    font-weight: bold;
+    flex: 1;
+  }
+
+  .stratagem-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .stratagem-code {
+    font-family: 'Courier New', monospace;
+    background: rgba(0,0,0,0.5);
+    padding: 4px 8px;
+    color: #ffd700;
+    font-size: 0.9em;
+    letter-spacing: 2px;
+  }
+
+  .stratagem-stats {
+    display: flex;
+    gap: 8px;
+    font-size: 0.78em;
+  }
+
+  .stat-item {
+    color: #ccc;
+  }
+
+  .stratagem-type-tag {
+    position: absolute;
+    top: 8px;
+    right: -1px;
+    padding: 2px 8px;
+    font-size: 0.7em;
+    color: white;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .info-list {
+    list-style: none;
+  }
+
+  .info-list li {
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.88em;
+    line-height: 1.4;
+    padding-left: 15px;
+    position: relative;
+  }
+
+  .info-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #f66;
+  }
+
+  .bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 25px;
+    background: linear-gradient(0deg, #a33, #2a1515);
+    border-top: 1px solid #d44;
+    font-size: 0.85em;
+  }
+
+  .nav-key {
+    padding: 4px 10px;
+    background: #3d1f1f;
+    border: 1px solid #d44;
+    color: #f66;
+    font-weight: bold;
+    margin: 0 3px;
+  }
+
+  .nav-text {
+    color: #ccc;
+    margin-right: 10px;
+  }
+
+  .mission-info {
+    display: flex;
+    gap: 15px;
+    font-size: 0.88em;
+  }
+
+  .mission-item {
+    color: #aaa;
+  }
+
+  .mission-item strong {
+    color: #f66;
+  }
+
+  .score-big {
+    font-size: 2em;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+  }
+
+  .footer-summary {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    background: rgba(0,0,0,0.3);
+    margin-top: 10px;
+    font-size: 0.85em;
+  }
+
+  .summary-item {
+    text-align: center;
+  }
+
+  .summary-label {
+    color: #888;
+    font-size: 0.8em;
+  }
+
+  .summary-value {
+    color: #f66;
+    font-weight: bold;
+    font-size: 1em;
+    margin-top: 3px;
+  }
+</style>
+</head>
+<body>
+  <div class="game-container">
+    <div class="top-bar">
+      <div class="planet-info">
+        <span class="planet-name">🌍 终结族研究员</span>
+        <span class="faction-badge">👾 终结族</span>
+        <span class="faction-badge">⚡ 基础</span>
+      </div>
+      <div class="difficulty-display">
+        <span class="difficulty-stars">★★★★★★★★★★</span>
+        <span class="difficulty-level">N10</span>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="character-panel">
+        <div class="character-avatar">🪖</div>
+        <div class="character-info">
+          <div class="character-name">Divers 编号 #4709</div>
+          <div class="character-title">超级地球公民</div>
+          <div class="character-stats">
+            <span class="stat-pill">默认环境</span>
+          </div>
+        </div>
+        <button class="equipment-btn">⌨ 装备</button>
+        <div class="equipment-slots">
+          <div class="slot filled-slot" style="border-color:#d44;">
+      <div class="slot-icon">🔫</div>
+      <div class="slot-name">FLAM-66 火炬手</div>
+      <div class="slot-score">80</div>
+    </div>
+          <div class="slot filled-slot" style="border-color:#d44;">
+      <div class="slot-icon">🔪</div>
+      <div class="slot-name">P-4 参议员</div>
+      <div class="slot-score">40</div>
+    </div>
+          <div class="slot filled-slot" style="border-color:#d44;">
+      <div class="slot-icon">💣</div>
+      <div class="slot-name">G-12 高爆弹</div>
+      <div class="slot-score">90</div>
+    </div>
+          <div class="slot filled-slot" style="border-color:#d44;">
+      <div class="slot-icon">🛡️</div>
+      <div class="slot-name">SC-37 "军团士兵"</div>
+      <div class="slot-score">15</div>
+    </div>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="section">
+          <div class="section-header">
+            <span class="section-icon">📊</span>
+            <span class="section-title">威胁分析 · THREAT ASSESSMENT</span>
+          </div>
+          <div class="threat-grid">
+            <div class="threat-col">
+              <h4>关键关注点</h4>
+              <div class="key-concerns"><div class="concern-item" style="border-left-color:#f66;">虫群压制</div><div class="concern-item" style="border-left-color:#f66;">远程酸液</div></div>
+              <h4>主要威胁</h4>
+              <div class="threat-badges"><span class="threat-badge" style="background:#d44;">⚠ 终结族指挥官</span><span class="threat-badge" style="background:#d44;">⚠ 阿尔法指挥官</span><span class="threat-badge" style="background:#d44;">⚠ 巨兽级强袭虫</span><span class="threat-badge" style="background:#d44;">⚠ 吐酸泰坦</span><span class="threat-badge" style="background:#d44;">⚠ 霸王虫</span></div>
+            </div>
+            <div class="threat-col">
+              <h4>敌人弱点</h4>
+              <div class="weakness-tags"><span class="weakness-tag" style="border-color:#f66;">🎯 火焰</span><span class="weakness-tag" style="border-color:#f66;">🎯 爆炸</span></div>
+              <h4>敌方单位</h4>
+              <div class="enemy-tags"><span class="enemy-tag secondary" style="border-color:#a33;">
+      食腐虫
+    </span><span class="enemy-tag secondary" style="border-color:#a33;">
+      酸液食腐虫
+    </span><span class="enemy-tag secondary" style="border-color:#a33;">
+      猛扑虫
+    </span><span class="enemy-tag secondary" style="border-color:#a33;">
+      追猎虫
+    </span><span class="enemy-tag secondary" style="border-color:#a33;">
+      尖啸虫
+    </span><span class="enemy-tag secondary" style="border-color:#a33;">
+      武斗虫
+    </span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <span class="section-icon">⚔️</span>
+            <span class="section-title">武器配置 · WEAPON LOADOUT</span>
+          </div>
+          <div class="weapon-hero">
+            
+            <div class="weapon-card primary">
+              <div class="weapon-card-header">
+                <span class="weapon-rank">🥇</span>
+                <div>
+                  <div class="weapon-name">FLAM-66 火炬手</div>
+                  <div class="weapon-type">Special Weapons</div>
+                </div>
+                <span class="score-big">80</span>
+              </div>
+              <div class="weapon-details">
+                
+    <div class="weapon-detail-row">
+      <span class="detail-label">伤害</span>
+      <span class="detail-value">2</span>
+    </div>
+    <div class="weapon-detail-row">
+      <span class="detail-label">穿甲</span>
+      <span class="detail-value">Heavy</span>
+    </div>
+    <div class="weapon-detail-row">
+      <span class="detail-label">弹匣</span>
+      <span class="detail-value">100</span>
+    </div>
+    <div class="weapon-detail-row">
+      <span class="detail-label">射速</span>
+      <span class="detail-value">0</span>
+    </div>
+  
+              </div>
+              <div class="weapon-reason">重型穿甲；燃烧伤害，克制终结族弱点；可有效穿透终结族指挥官、阿尔法指挥官等重型单位护甲；特殊武器，提供独特战术能力；攻击敌人弱点【火焰】，伤害加成更高</div>
+              <div class="weapon-traits">
+                <span class="trait-tag">Incendiary</span><span class="trait-tag">Heavy Armor Penetrating</span>
+              </div>
+            </div>
+            
+            
+            <div class="weapon-card">
+              <div class="weapon-card-header">
+                <span class="weapon-rank">🥈</span>
+                <div>
+                  <div class="weapon-name">P-4 参议员</div>
+                  <div class="weapon-type">Pistols</div>
+                </div>
+                <span class="score-big">40</span>
+              </div>
+              <div class="weapon-details">
+                <div class="weapon-detail-row">
+                  <span class="detail-label">伤害</span>
+                  <span class="detail-value">225</span>
+                </div>
+                <div class="weapon-detail-row">
+                  <span class="detail-label">穿甲</span>
+                  <span class="detail-value">Heavy</span>
+                </div>
+                <div class="weapon-detail-row">
+                  <span class="detail-label">弹匣</span>
+                  <span class="detail-value">6</span>
+                </div>
+              </div>
+              <div class="weapon-reason">重型穿甲；可有效穿透终结族指挥官、阿尔法指挥官等重型单位护甲；避开敌人主要抗性，伤害不受减免</div>
+              <div class="weapon-traits">
+                <span class="trait-tag">Heavy Armor Penetrating</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <span class="section-icon">🚀</span>
+            <span class="section-title">战备配置 · STRATAGEM DEPLOYMENT</span>
+          </div>
+          <div class="stratagem-grid">
+            
+    <div class="stratagem-card" style="border-color:#d44;">
+      <div class="stratagem-header">
+        <span class="stratagem-rank">🥇</span>
+        <span class="stratagem-name">"飞鹰"凝固汽油弹空袭</span>
+      </div>
+      <div class="stratagem-body">
+        <div class="stratagem-code">↑→↑</div>
+        <div class="stratagem-stats">
+          <span class="stat-item">⏱ 15ss</span>
+          <span class="stat-item">⭐ 63</span>
+        </div>
+      </div>
+      <div class="stratagem-type-tag" style="background:#a33;">飞鹰支援</div>
+    </div>
+  
+    <div class="stratagem-card" style="border-color:#d44;">
+      <div class="stratagem-header">
+        <span class="stratagem-rank">🥈</span>
+        <span class="stratagem-name">消耗性反坦克武器</span>
+      </div>
+      <div class="stratagem-body">
+        <div class="stratagem-code">↑↓↓</div>
+        <div class="stratagem-stats">
+          <span class="stat-item">⏱ 70ss</span>
+          <span class="stat-item">⭐ 45</span>
+        </div>
+      </div>
+      <div class="stratagem-type-tag" style="background:#a33;">装备</div>
+    </div>
+  
+    <div class="stratagem-card" style="border-color:#d44;">
+      <div class="stratagem-header">
+        <span class="stratagem-rank">🥉</span>
+        <span class="stratagem-name">反坦克地雷</span>
+      </div>
+      <div class="stratagem-body">
+        <div class="stratagem-code">←↓→</div>
+        <div class="stratagem-stats">
+          <span class="stat-item">⏱ 120ss</span>
+          <span class="stat-item">⭐ 40</span>
+        </div>
+      </div>
+      <div class="stratagem-type-tag" style="background:#a33;">地雷</div>
+    </div>
+  
+    <div class="stratagem-card" style="border-color:#d44;">
+      <div class="stratagem-header">
+        <span class="stratagem-rank">4</span>
+        <span class="stratagem-name">E/AT-12 反坦克炮台</span>
+      </div>
+      <div class="stratagem-body">
+        <div class="stratagem-code">↓←↑→</div>
+        <div class="stratagem-stats">
+          <span class="stat-item">⏱ 180ss</span>
+          <span class="stat-item">⭐ 35</span>
+        </div>
+      </div>
+      <div class="stratagem-type-tag" style="background:#a33;">阵地</div>
+    </div>
+  
+    <div class="stratagem-card" style="border-color:#d44;">
+      <div class="stratagem-header">
+        <span class="stratagem-rank">5</span>
+        <span class="stratagem-name">"飞鹰"机枪扫射</span>
+      </div>
+      <div class="stratagem-body">
+        <div class="stratagem-code">↑↑→</div>
+        <div class="stratagem-stats">
+          <span class="stat-item">⏱ 15ss</span>
+          <span class="stat-item">⭐ 33</span>
+        </div>
+      </div>
+      <div class="stratagem-type-tag" style="background:#a33;">飞鹰支援</div>
+    </div>
+  
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <span class="section-icon">🎮</span>
+            <span class="section-title">战术简报 · TACTICAL BRIEFING</span>
+          </div>
+          <div class="info-grid">
+            <div>
+              <h4 style="color:#f66;margin-bottom:10px;">战术建议</h4>
+              <ul class="info-list"><li>【遭遇虫潮】保持移动，利用地形分割虫群，优先清理远程胆汁喷射者</li><li>【发现重型终结族】集中火力攻击弱点部位，使用爆炸武器造成高额伤害</li><li>【虫洞生成】优先摧毁虫洞防止持续生成敌人，使用轨道轰炸快速清理</li><li>【被突袭者包围】向开阔地带撤退，使用燃烧手雷封锁追击路线</li><li>【采集阶段】一人采集，其他人负责警戒和清理敌人</li><li>【移动阶段】分批移动，保持团队间距以防被包围</li></ul>
+            </div>
+            <div>
+              <h4 style="color:#f66;margin-bottom:10px;">使用技巧</h4>
+              <ul class="info-list"><li>🔫 主武器：面对基础终结族优先火焰武器（如喷火器），有重型单位时切换穿甲武器</li><li>🔫 副武器：选择高单发伤害手枪（如M-32榴弹手枪）应对精英单位</li><li>🔫 投掷物：燃烧手雷封锁区域，炸药包应对重型单位</li><li>🔫 战备：凝固汽油弹清理虫群，轨道精确打击击杀精英</li><li></li><li>  - 警戒分工：一人采集，两人警戒，一人巡逻</li></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-summary">
+          <div class="summary-item">
+            <div class="summary-label">主武器</div>
+            <div class="summary-value">FLAM-66 火炬手</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">副武器</div>
+            <div class="summary-value">P-4 参议员</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">投掷物</div>
+            <div class="summary-value">G-12 高爆弹</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">护甲</div>
+            <div class="summary-value">SC-37 "军团士兵"</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">核心战备</div>
+            <div class="summary-value">"飞鹰"凝固汽油弹空袭</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">战术核心</div>
+            <div class="summary-value">虫群压制</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <div>
+        <span class="nav-key">ESC</span><span class="nav-text">返回</span>
+        <span class="nav-key">R</span><span class="nav-text">装备</span>
+        <span class="nav-key">TAB</span><span class="nav-text">切换详情</span>
+        <span class="nav-key">B</span><span class="nav-text">准备就绪</span>
+      </div>
+      <div class="mission-info">
+        <span class="mission-item">任务: <strong>未知任务</strong></span>
+        <span class="mission-item">类型: <strong>收集型</strong></span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
