@@ -472,69 +472,248 @@
     margin-bottom: -5px;
   }
 
-  /* 配装方案切换器 */
-  .loadout-tabs {
-    display: flex;
-    gap: 6px;
-    padding: 4px;
-    background: linear-gradient(135deg, rgba(40, 20, 20, 0.6) 0%, rgba(20, 20, 30, 0.8) 100%);
-    border: 1px solid rgba(255, 215, 0, 0.25);
-    border-radius: 4px;
+  /* ===== 配装选择器：当前显示 + 更换面板 ===== */
+  /* 当前配装显示（单个卡片 + 更换按钮） */
+  .loadout-current-wrap {
     margin-bottom: 4px;
   }
-  .loadout-tab {
-    flex: 1;
-    padding: 7px 6px;
-    background: rgba(40, 40, 50, 0.5);
-    border: 1px solid rgba(120, 120, 130, 0.3);
-    color: var(--text-secondary);
-    cursor: pointer;
-    font-size: 0.72em;
-    text-align: center;
-    border-radius: 3px;
-    transition: all 0.25s ease;
+  .loadout-current {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 2px;
-    line-height: 1.2;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: linear-gradient(135deg, rgba(40, 20, 20, 0.6) 0%, rgba(20, 20, 30, 0.8) 100%);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .loadout-current:hover {
+    border-color: rgba(255, 215, 0, 0.6);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+  }
+  .loadout-current-info {
+    flex: 1;
     min-width: 0;
   }
-  .loadout-tab:hover {
-    background: rgba(80, 60, 40, 0.6);
-    border-color: rgba(255, 215, 0, 0.4);
-    color: var(--text-primary);
+  .loadout-current-source {
+    font-size: 0.68em;
+    color: var(--text-secondary);
+    opacity: 0.8;
+    margin-bottom: 2px;
   }
-  .loadout-tab.active {
-    background: linear-gradient(135deg, rgba(255, 215, 0, 0.18) 0%, rgba(221, 68, 68, 0.12) 100%);
-    border-color: var(--primary);
-    color: var(--text-primary);
-    box-shadow: 0 0 8px rgba(255, 215, 0, 0.25), inset 0 0 6px rgba(255, 215, 0, 0.1);
-  }
-  .loadout-tab-num {
+  .loadout-current-name {
+    font-size: 0.88em;
     font-weight: bold;
-    font-size: 1.05em;
-    color: var(--primary);
-    letter-spacing: 1px;
-  }
-  .loadout-tab.active .loadout-tab-num {
-    color: #ffd700;
-    text-shadow: 0 0 4px rgba(255, 215, 0, 0.5);
-  }
-  .loadout-tab-label {
-    font-size: 0.92em;
+    color: var(--text-primary);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 100%;
   }
-  .loadout-tab-source {
+  .loadout-current-switch {
+    font-size: 0.72em;
+    color: rgba(76, 204, 68, 0.9);
+    font-weight: bold;
+    padding: 4px 10px;
+    border: 1px solid rgba(76, 204, 68, 0.5);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-left: 6px;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .loadout-current-switch:hover {
+    background: rgba(76, 204, 68, 0.2);
+    box-shadow: 0 0 8px rgba(76, 204, 68, 0.3);
+  }
+  .loadout-current-switch.expanded {
+    background: rgba(255, 215, 0, 0.15);
+    border-color: rgba(255, 215, 0, 0.5);
+    color: rgba(255, 215, 0, 0.9);
+  }
+  /* 更换配装选择面板 */
+  .loadout-selector-panel {
+    margin-top: 6px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 4px;
+    background: rgba(15, 15, 25, 0.92);
+    max-height: 260px;
+    overflow-y: auto;
+    display: none;
+  }
+  .loadout-selector-panel.open {
+    display: block;
+  }
+  .loadout-selector-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    transition: background 0.15s;
+    gap: 8px;
+  }
+  .loadout-selector-item:last-child {
+    border-bottom: none;
+  }
+  .loadout-selector-item:hover {
+    background: rgba(255, 215, 0, 0.08);
+  }
+  .loadout-selector-item.is-current {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.12) 0%, rgba(221, 68, 68, 0.08) 100%);
+  }
+  .loadout-selector-type {
+    font-size: 1em;
+    flex-shrink: 0;
+  }
+  .loadout-selector-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .loadout-selector-name {
+    font-size: 0.85em;
+    font-weight: bold;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .loadout-selector-meta {
+    font-size: 0.68em;
+    color: var(--text-secondary);
+    opacity: 0.8;
+    margin-top: 1px;
+  }
+  .loadout-selector-actions {
+    flex-shrink: 0;
+    display: flex;
+    gap: 4px;
+  }
+  .loadout-selector-btn {
+    padding: 3px 8px;
+    font-size: 0.68em;
+    font-weight: bold;
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .loadout-selector-btn.choose {
+    background: rgba(76, 204, 68, 0.2);
+    color: rgba(76, 204, 68, 0.9);
+    border: 1px solid rgba(76, 204, 68, 0.4);
+  }
+  .loadout-selector-btn.choose:hover {
+    background: rgba(76, 204, 68, 0.4);
+  }
+  .loadout-selector-btn.is-chosen {
+    background: rgba(255, 215, 0, 0.15);
+    color: rgba(255, 215, 0, 0.9);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    cursor: default;
+  }
+  .loadout-selector-btn.delete {
+    background: rgba(221, 68, 68, 0.15);
+    color: rgba(221, 68, 68, 0.85);
+    border: 1px solid rgba(221, 68, 68, 0.35);
+  }
+  .loadout-selector-btn.delete:hover {
+    background: rgba(221, 68, 68, 0.35);
+    color: #fff;
+  }
+  .loadout-selector-empty {
+    padding: 16px;
+    text-align: center;
     font-size: 0.78em;
     color: var(--text-secondary);
-    opacity: 0.75;
+    opacity: 0.7;
   }
-  .loadout-tab.active .loadout-tab-source {
-    color: rgba(255, 215, 0, 0.7);
+
+  /* ===== 配装来源切换 pill Tab ===== */
+  .source-mode-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 6px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 215, 0, 0.25);
+  }
+  .source-mode-tab {
+    flex: 1;
+    padding: 8px 10px;
+    background: rgba(40, 40, 50, 0.5);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.82em;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+    user-select: none;
+  }
+  .source-mode-tab:hover {
+    background: rgba(60, 60, 80, 0.6);
+    color: var(--text-primary);
+  }
+  .source-mode-tab.active {
+    color: var(--text-primary);
+    box-shadow: 0 0 10px rgba(76, 204, 68, 0.15);
+  }
+  .source-mode-tab[data-mode="user"].active {
+    background: linear-gradient(135deg, rgba(76, 204, 68, 0.3) 0%, rgba(50, 100, 200, 0.2) 100%);
+  }
+  .source-mode-tab[data-mode="guide"].active {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.18) 0%, rgba(221, 68, 68, 0.12) 100%);
+  }
+  /* 手动搭配模式小开关（替代原大 banner） */
+  .manual-mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    border-radius: 3px;
+    background: rgba(40, 40, 50, 0.4);
+    border: 1px solid rgba(255, 215, 0, 0.15);
+    color: var(--text-secondary);
+    font-size: 0.72em;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .manual-mode-toggle:hover {
+    color: var(--text-primary);
+    border-color: rgba(255, 215, 0, 0.4);
+  }
+  .manual-mode-toggle.active {
+    background: linear-gradient(135deg, rgba(76, 204, 68, 0.25) 0%, rgba(221, 68, 68, 0.12) 100%);
+    color: rgba(76, 204, 68, 0.9);
+    border-color: rgba(76, 204, 68, 0.5);
+  }
+
+  /* 保存配装按钮 */
+  .save-loadout-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .save-loadout-btn {
+    flex: 1;
+    padding: 5px 8px;
+    background: linear-gradient(135deg, rgba(76, 204, 68, 0.25) 0%, rgba(50, 100, 200, 0.15) 100%);
+    border: 1px solid rgba(76, 204, 68, 0.4);
+    color: rgba(76, 204, 68, 0.9);
+    font-size: 0.72em;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s;
+  }
+  .save-loadout-btn:hover {
+    background: linear-gradient(135deg, rgba(76, 204, 68, 0.4) 0%, rgba(50, 100, 200, 0.25) 100%);
+    box-shadow: 0 0 10px rgba(76, 204, 68, 0.3);
   }
 
   /* 装备大卡片 */
@@ -632,6 +811,22 @@
   #cardThrowable .item-image img {
     max-height: 100%;
     height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  /* 主武器/副武器（横版渲染图）约束：item-image 必须 height:100% 才能让 img 的 max-height 生效 */
+  #cardPrimary .item-image,
+  #cardSecondary .item-image {
+    height: 100%;
+    min-height: 75px;
+  }
+
+  #cardPrimary .item-image img,
+  #cardSecondary .item-image img {
+    max-height: 100%;
+    height: auto;
     width: auto;
     max-width: 100%;
     object-fit: contain;
@@ -795,13 +990,35 @@
   }
 
   .stratagem-slot-code {
-    font-family: 'Courier New', monospace;
-    font-size: 0.75em;
-    color: var(--gold);
-    background: rgba(0, 0, 0, 0.6);
-    padding: 2px 5px;
-    display: inline-block;
-    border: 1px solid rgba(255, 215, 0, 0.3);
+    font-family: 'Courier New', 'Consolas', monospace;
+    font-size: 0.92em;
+    color: #ffd700;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 3px 6px;
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: 1px;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 2px;
+    text-shadow: 0 0 4px rgba(255, 215, 0, 0.6);
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.5);
+    min-width: max-content;
+    letter-spacing: 0;
+  }
+  /* 每个箭头独立格子 */
+  .stratagem-slot-code .arrow-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15em;
+    height: 1.35em;
+    font-size: 1.05em;
+    font-weight: 900;
+    line-height: 1;
+    color: #ffd700;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.8), 0 0 10px rgba(255, 200, 50, 0.3);
+    letter-spacing: 0;
+    border-radius: 1px;
   }
 
   .stratagem-slot-empty {
@@ -1188,13 +1405,33 @@
   }
 
   .stratagem-code {
-    font-family: 'Courier New', monospace;
-    background: rgba(0, 0, 0, 0.5);
-    padding: 4px 10px;
-    color: var(--gold);
-    font-size: 0.9em;
-    letter-spacing: 3px;
-    border: 1px solid rgba(255, 215, 0, 0.3);
+    font-family: 'Courier New', 'Consolas', monospace;
+    background: rgba(0, 0, 0, 0.55);
+    padding: 5px 10px;
+    color: #ffd700;
+    font-size: 0.95em;
+    font-weight: bold;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 2px;
+    min-width: max-content;
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: 2px;
+    letter-spacing: 0;
+    text-shadow: 0 0 4px rgba(255, 215, 0, 0.5);
+  }
+  .stratagem-code .arrow-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.2em;
+    height: 1.45em;
+    font-size: 1.1em;
+    font-weight: 900;
+    line-height: 1;
+    color: #ffd700;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.8), 0 0 10px rgba(255, 200, 50, 0.3);
+    letter-spacing: 0;
   }
 
   .stratagem-stats {
@@ -2607,6 +2844,7 @@
   .enemy-intel-badge.faction-terminids { color: #88e070; background: rgba(136, 224, 112, 0.12); }
   .enemy-intel-badge.faction-automatons { color: #aab8ff; background: rgba(170, 184, 255, 0.12); }
   .enemy-intel-badge.faction-illuminate  { color: #d090ff; background: rgba(208, 144, 255, 0.12); }
+  .enemy-intel-badge.faction-superEarth  { color: #ffd966; background: rgba(255, 217, 102, 0.14); }
   .enemy-intel-badge.type-light  { color: #88cc44; background: rgba(136, 204, 68, 0.12); }
   .enemy-intel-badge.type-medium { color: #ffcc00; background: rgba(255, 204, 0, 0.12); }
   .enemy-intel-badge.type-heavy  { color: #ff8844; background: rgba(255, 136, 68, 0.12); }
@@ -3850,15 +4088,34 @@
     <!-- 左侧大图标展示区 -->
     <div class="left-panel">
       
-      <!-- 模式切换提示 -->
-      <div style="text-align: center; padding: 8px 12px; background: linear-gradient(135deg, rgba(76, 204, 68, 0.2) 0%, rgba(221, 68, 68, 0.1) 100%); border: 2px solid rgba(221, 68, 68, 0.5); margin-bottom: 8px; font-size: 0.82em; color: var(--text-primary); cursor: pointer; font-weight: bold; letter-spacing: 1px; transition: all 0.3s;" onclick="toggleSelectorMode()" id="modeToggle">
-        <div style="font-size: 1.2em; margin-bottom: 3px;">🎮</div>
-        <div id="modeToggleText">选择装备 · 查看详情 · 分析配装</div>
-        <div style="font-size: 0.75em; color: var(--text-secondary); margin-top: 2px;">点击卡片开始搭配你的专属配装</div>
+      <!-- 配装来源切换 pill Tab：我的配装 / 攻略配装 -->
+      <div class="source-mode-tabs" id="sourceModeTabs">
+        <div class="source-mode-tab active" data-mode="user" onclick="switchSourceMode('user')">🛡 我的配装</div>
+        <div class="source-mode-tab" data-mode="guide" onclick="switchSourceMode('guide')">📺 攻略配装</div>
       </div>
 
-      <!-- 配装方案切换器（多套推荐配装随机切换） -->
-      <div class="loadout-tabs" id="loadoutTabs"></div>
+      <!-- 保存当前配装按钮 -->
+      <div class="save-loadout-bar">
+        <button class="save-loadout-btn" onclick="saveCurrentLoadout()" title="将当前显示的配装保存到用户配装文件夹">💾 保存为我的配装</button>
+      </div>
+
+      <!-- 手动搭配模式小开关（低调 toggle，功能保留） -->
+      <div class="manual-mode-toggle" id="modeToggle" onclick="toggleSelectorMode()">
+        <span id="modeToggleIcon">🎮</span>
+        <span id="modeToggleText">手动搭配</span>
+      </div>
+
+      <!-- 当前配装显示 + 更换配装面板 -->
+      <div class="loadout-current-wrap" id="loadoutCurrentWrap">
+        <div class="loadout-current" onclick="toggleLoadoutSelector()" title="点击更换配装">
+          <div class="loadout-current-info">
+            <div class="loadout-current-source" id="loadoutCurrentSource">准备中...</div>
+            <div class="loadout-current-name" id="loadoutCurrentName">加载配装...</div>
+          </div>
+          <div class="loadout-current-switch" id="loadoutSwitchBtn">🔀 更换配装</div>
+        </div>
+        <div class="loadout-selector-panel" id="loadoutSelectorPanel"></div>
+      </div>
 
       <!-- 主武器展示卡 -->
       <div class="loadout-card selectable" id="cardPrimary" onclick="openSelector('primary')">
@@ -4058,7 +4315,32 @@
 <script>
   // ============ 数据加载 ============
   const DATA_PATH = 'zh-stats/';
-  const DATA_VERSION = 'v2.1';
+  const DATA_VERSION = 'v4.1';
+
+  // 中文方向 → 箭头字符 映射表（全局可用）
+  const CODE_DIR_MAP = { '上': '↑', '下': '↓', '左': '←', '右': '→' };
+
+  // 将 "右-右-上" 或 "下左下上右" 格式转换为箭头格式
+  function codeToArrow(code) {
+    if (!code) return '';
+    if (!/[上下左右]/.test(code)) return code.replace(/-/g, '');
+    if (code.includes('-')) {
+      return code.split('-').map(d => CODE_DIR_MAP[d] || d).join('');
+    } else {
+      return code.split('').map(d => CODE_DIR_MAP[d] || d).join('');
+    }
+  }
+  window.codeToArrow = codeToArrow;
+  window.CODE_DIR_MAP = CODE_DIR_MAP;
+
+  // 将箭头字符串（如 "↓←↓→"）转换为每个箭头独立格子的 HTML
+  // 用于战备槽位 .stratagem-slot-code 和推荐列表 .stratagem-code
+  function arrowToCells(code) {
+    if (!code) return '';
+    const arrows = String(code).split('');
+    return arrows.map(a => `<span class="arrow-cell">${a}</span>`).join('');
+  }
+  window.arrowToCells = arrowToCells;
   
   let gameData = {
     weapons: null,
@@ -4067,7 +4349,8 @@
     mechanics: null,
     boosters: null,
     enemies: null,
-    missions: null
+    missions: null,
+    userLoadouts: null  // 用户自定义配装喜好（从 user-loadouts-用户配装.json 加载）
   };
 
   // Wiki详细信息（从helldivers.wiki.gg抓取的Armory描述、战术信息等）
@@ -4076,7 +4359,7 @@
 
   async function loadData() {
     try {
-      const [weapons, armor, stratagems, mechanics, boosters, wiki, enemies, missions] = await Promise.all([
+      const [weapons, armor, stratagems, mechanics, boosters, wiki, enemies, missions, userLoadouts] = await Promise.all([
         fetch(DATA_PATH + 'weapon-武器.json?v=' + DATA_VERSION).then(r => r.json()),
         fetch(DATA_PATH + 'armor-护甲.json?v=' + DATA_VERSION).then(r => r.json()),
         fetch(DATA_PATH + 'stratagem-战备.json?v=' + DATA_VERSION).then(r => r.json()),
@@ -4084,7 +4367,8 @@
         fetch(DATA_PATH + 'booster-强化.json?v=' + DATA_VERSION).then(r => r.json()),
         fetch(DATA_PATH + 'wiki-details.json?v=' + DATA_VERSION).then(r => r.json()).catch(() => null),
         fetch(DATA_PATH + 'enemy-敌人.json?v=' + DATA_VERSION).then(r => r.json()).catch(() => null),
-        fetch(DATA_PATH + 'mission-任务.json?v=' + DATA_VERSION).then(r => r.json()).catch(() => null)
+        fetch(DATA_PATH + 'mission-任务.json?v=' + DATA_VERSION).then(r => r.json()).catch(() => null),
+        fetch(DATA_PATH + 'user-loadouts-用户配装.json?v=' + DATA_VERSION).then(r => r.json()).catch(() => null)
       ]);
 
       gameData.weapons = weapons;
@@ -4094,6 +4378,7 @@
       gameData.boosters = boosters;
       gameData.enemies = enemies || null;
       gameData.missions = missions || null;
+      gameData.userLoadouts = userLoadouts || null;
 
       // 构建wiki信息查找表
       if (wiki) {
@@ -4486,7 +4771,7 @@
           { name: '巨型无畏者', type: '重型', threat: '极高', weakpoint: '眼部/背部', counter: 'AT武器/热炸药', armor: '重型' },
           { name: '湮灭坦克', type: '重型', threat: '极高', weakpoint: '后部', counter: 'AT武器/手榴弹', armor: '重型' },
           { name: '移动工厂', type: '重型', threat: '极高', weakpoint: '眼部/底部', counter: '重型战备', armor: '重型' },
-          { name: '炮艇', type: '空中', threat: '极高', weakpoint: '推进器', counter: 'AT武器', armor: '重型' },
+          { name: '炮舰', type: '空中', threat: '极高', weakpoint: '推进器', counter: 'AT武器', armor: '重型' },
           { name: '运输船', type: '空中', threat: '低', weakpoint: '推进器', counter: '击落', armor: '无' },
           { name: '乱斗者', type: '轻型', threat: '低', weakpoint: '头部', counter: '爆头', armor: '无' },
           { name: '突入者', type: '轻型', threat: '中', weakpoint: '头部/喷气背包', counter: '打掉背包', armor: '无' },
@@ -4569,13 +4854,26 @@
         ]
       },
       'spore-burst': {
-        name: '夺票者',
+        name: '无脑群盲',
         description: '被扭曲的前超级地球公民，数量稀少但极其危险',
         threats: ['再生能力', '近战凶猛', '群体协同'],
         strategy: '使用重型穿甲武器，快速击杀',
         enemies: [
           { name: '扭曲者', type: '轻型', threat: '中', weakpoint: '全身', counter: '任意武器', armor: '无' },
           { name: '粉碎者', type: '重型', threat: '高', weakpoint: '全身', counter: '重型穿甲', armor: '中型' }
+        ]
+      }
+    },
+    superEarth: {
+      normal: {
+        name: '友军',
+        description: '超级地球友军单位，包括平民、SEAF士兵和绝地潜兵',
+        threats: ['友军火力', '误伤风险'],
+        strategy: '注意区分敌我，避免友军伤亡',
+        enemies: [
+          { name: '平民', type: '轻型', threat: '低', weakpoint: '全身', counter: '避免攻击', armor: '无' },
+          { name: 'SEAF士兵', type: '轻型', threat: '低', weakpoint: '头部', counter: '友军识别', armor: '轻型' },
+          { name: '绝地潜兵', type: '重型', threat: '中', weakpoint: '全身', counter: '友军识别', armor: '重型' }
         ]
       }
     }
@@ -4635,7 +4933,7 @@
             result.push({
               ...item,
               name: item.nameZh || item.name,
-              code: item.stratagemCode || '???',
+              code: (typeof codeToArrow === 'function' ? codeToArrow(item.stratagemCode || '???') : (item.stratagemCode || '???').replace(/-/g, '')),
               cooldown: parseInt(item.cooldown) || 60,
               type: type || category,
               category: category,
@@ -4988,7 +5286,8 @@
             allWeapons.push({
               ...w,
               weaponType: wType,
-              name: w.name || w.nameZh,
+              name: w.nameZh || w.name,
+              nameEn: w.name || w.nameEn || '',
               damage: parseFloat(w.damage) || 0,
               fireRate: parseFloat(w.fireRate) || 0,
               magazineSize: w.magazineSize || 0,
@@ -5008,7 +5307,8 @@
             allWeapons.push({
               ...w,
               weaponType: wType,
-              name: w.name || w.nameZh,
+              name: w.nameZh || w.name,
+              nameEn: w.name || w.nameEn || '',
               damage: parseFloat(w.damage) || 0,
               fireRate: parseFloat(w.fireRate) || 0,
               magazineSize: w.magazineSize || 0,
@@ -5609,7 +5909,8 @@
           allThrowables.push({
             ...t,
             weaponType: '投掷物',
-            name: t.name || t.nameZh,
+            name: t.nameZh || t.name,
+            nameEn: t.nameEn || t.name || '',
             damage: parseFloat(t.damage) || 0,
             fireRate: 0,
             magazineSize: t.capacity || 0,
@@ -5773,8 +6074,8 @@
     'AR-59 消音器': 'AR-59 Suppressor Primary Render.png',
     'AR-61 Tenderizer': 'AR-61 Tenderizer Primary Render.png',
     'AR-61 肉锤': 'AR-61 Tenderizer Primary Render.png',
-    'AR/GL-21 One-Two': 'AR-GL-21 One Two Primary Render.png',
-    'AR/GL-21 幺二': 'AR-GL-21 One Two Primary Render.png',
+    'AR/GL-21 One-Two': 'AR-GL-21_One_Two_Primary_Render.webp',
+    'AR/GL-21 幺二': 'AR-GL-21_One_Two_Primary_Render.webp',
     'ARC-12 Blitzer': 'ARC-12 Blitzer Primary Render.png',
     'ARC-12 雷霆': 'ARC-12 Blitzer Primary Render.png',
     'B-01 \"战术\"': 'B-01 Tactical v1 Armor Render.png',                        'B-01 Tactical': 'B-01 Tactical v1 Armor Render.png',
@@ -5833,38 +6134,58 @@
     'FS-61 \"无畏\"': 'FS-61 Dreadnought Armor Render.png',                        'FS-61 Dreadnought': 'FS-61 Dreadnought Armor Render.png',
     'G-10 Incendiary': 'G-10 Incendiary Throwable Render.png',
     'G-10 燃烧弹': 'G-10 Incendiary Throwable Render.png',
+    'G-10 燃烧手雷': 'G-10 Incendiary Throwable Render.png',
     'G-109 Urchin': 'G-109 Urchin Throwable Render.png',
     'G-109 海胆': 'G-109 Urchin Throwable Render.png',
+    'G-109 海胆手雷': 'G-109 Urchin Throwable Render.png',
     'G-12 High Explosive': 'G-12 High Explosive Throwable Render.png',
     'G-12 高爆弹': 'G-12 High Explosive Throwable Render.png',
+    'G-12 高爆手雷': 'G-12 High Explosive Throwable Render.png',
     'G-123 Thermite': 'G-123 Thermite Throwable Render.png',
+    'G-123 铝热剂': 'G-123 Thermite Throwable Render.png',
     'G-123 铂热弹': 'G-123 Thermite Throwable Render.png',
+    'G-123 铝热剂手雷': 'G-123 Thermite Throwable Render.png',
     'G-13 Incendiary Impact': 'G-13 Incendiary Impact Throwable Render.png',
     'G-13 燃烧冲击弹': 'G-13 Incendiary Impact Throwable Render.png',
+    'G-13 燃烧冲击手雷': 'G-13 Incendiary Impact Throwable Render.png',
     'G-142 Pyrotech': 'G-142 Pyrotech Throwable Render.png',
     'G-142 烟花术': 'G-142 Pyrotech Throwable Render.png',
+    'G-142 烟火手雷': 'G-142 Pyrotech Throwable Render.png',
     'G-16 Impact': 'G-16 Impact Throwable Render.png',
     'G-16 冲击弹': 'G-16 Impact Throwable Render.png',
+    'G-16 冲击手雷': 'G-16 Impact Throwable Render.png',
     'G-23 Stun': 'G-23 Stun Throwable Render.png',
     'G-23 眩晕弹': 'G-23 Stun Throwable Render.png',
+    'G-23 眩晕手雷': 'G-23 Stun Throwable Render.png',
     'G-3 Smoke': 'G-3 Smoke Throwable Render.png',
     'G-3 烟雾弹': 'G-3 Smoke Throwable Render.png',
+    'G-3 烟雾': 'G-3 Smoke Throwable Render.png',
     'G-31 Arc': 'G-31 ARC Throwable Render.png',
     'G-31 电弧': 'G-31 ARC Throwable Render.png',
+    'G-31 电弧手雷': 'G-31 ARC Throwable Render.png',
     'G-4 Gas': 'G-4 Gas Throwable Render.png',
     'G-4 毒气榴弹': 'G-4 Gas Throwable Render.png',
+    'G-4 毒气手雷': 'G-4 Gas Throwable Render.png',
     'G-48 Giga Grenade': 'G-48 Giga Grenade Throwable Render.png',
     'G-48 千兆级榴弹': 'G-48 Giga Grenade Throwable Render.png',
+    'G-48 巨型手雷': 'G-48 Giga Grenade Throwable Render.png',
     'G-50 Seeker': 'G-50 Seeker Throwable Render.png',
     'G-50 寻踪者': 'G-50 Seeker Throwable Render.png',
+    'G-50 追踪手雷': 'G-50 Seeker Throwable Render.png',
     'G-6 Frag': 'G-6 Frag Throwable Render.png',
     'G-6 破片弹': 'G-6 Frag Throwable Render.png',
+    'G-6 破片手雷': 'G-6 Frag Throwable Render.png',
     'G-7 Pineapple': 'G-7 Pineapple Throwable Render.png',
     'G-7 菠萝': 'G-7 Pineapple Throwable Render.png',
+    'G-7 菠萝手雷': 'G-7 Pineapple Throwable Render.png',
     'G-89 Smokescreen': 'G-89 Smokescreen Throwable Render.png',
     'G-89 烟幕': 'G-89 Smokescreen Throwable Render.png',
+    'G-89 烟雾幕': 'G-89 Smokescreen Throwable Render.png',
     'G/SH-39 Shield': 'G-SH-39 Shield Throwable Render.png',
     'G/SH-39 盾雷': 'G-SH-39 Shield Throwable Render.png',
+    'G/SH-39 护盾手雷': 'G-SH-39 Shield Throwable Render.png',
+    'G/40-K Melta Mine': 'G-40-K_Melta_Mine_Throwable_Render.webp',
+    'G/40-K 热熔地雷': 'G-40-K_Melta_Mine_Throwable_Render.webp',
     'GP-20 Ultimatum': 'GP-20 Ultimatum Secondary Render.png',
     'GP-20 最后通牒': 'GP-20 Ultimatum Secondary Render.png',
     'GP-31 Grenade Pistol': 'GP-31 Grenade Pistol Secondary Render.png',
@@ -5998,6 +6319,7 @@
     'TED-63 炸药': 'TED-63 Dynamite Throwable Render.png',
     'TM-1 Lure Mine': 'TM-1 Lure Mine Throwable Render.png',
     'TM-1 诱饵地雷': 'TM-1 Lure Mine Throwable Render.png',
+    'TM-1 诱饵': 'TM-1 Lure Mine Throwable Render.png',
     'TR-117 \"阿尔法指挥官\"': 'TR-117 Alpha Commander Armor Render.png',                        'TR-117 Alpha Commander': 'TR-117 Alpha Commander Armor Render.png',
     'TR-40 \"金鹰\"': 'TR-40 Gold Eagle Armor Render.png',                        'TR-40 Gold Eagle': 'TR-40 Gold Eagle Armor Render.png',
     'TR-62 \"骑士\"': 'TR-62 Knight Armor Render.png',                        'TR-62 Knight': 'TR-62 Knight Armor Render.png',
@@ -6075,6 +6397,7 @@
     'G-10 燃烧弹': 'G-10 Incendiary Throwable Render.png',
     'G-23 眩晕弹': 'G-23 Stun Throwable Render.png',
     'G-3 烟雾弹': 'G-3 Smoke Throwable Render.png',
+    'G-123 铝热剂': 'G-123 Thermite Throwable Render.png',
     'G-123 铂热弹': 'G-123 Thermite Throwable Render.png',
     'G-16 冲击弹': 'G-16 Impact Throwable Render.png',
     'K-2 飞刀': 'K-2 Throwing Knife Throwable Render.png',
@@ -6129,7 +6452,17 @@
                             'CQC-5 Combat Hatchet': 'CQC-5_Combat_Hatchet_Secondary_Render.png',
                             'AR-23A "解放者"卡宾枪': 'AR-23A Liberator Carbine Primary Render.png',
                             'AR-23C 震荡"解放者"': 'AR-23C Liberator Concussive Primary Render.png',
-                            'AR-23P 穿甲"解放者"': 'AR-23P Liberator Penetrator Primary Render.png'};
+                            'AR-23P 穿甲"解放者"': 'AR-23P Liberator Penetrator Primary Render.png',
+                            'TG-8 "神射手"': 'TG-8_Sharpshooter_Armor_Render.png',                        'TG-8 Sharpshooter': 'TG-8_Sharpshooter_Armor_Render.png',
+                            'TG-122 "爆破突击队"': 'TG-122_Demo-Trooper_Armor_Render.png',                        'TG-122 Demo-Trooper': 'TG-122_Demo-Trooper_Armor_Render.png',
+                            'R/40-K Hot-Shot Marksman Rifle': 'R-40-K_Hot-Shot_Primary_Render.png',
+                            'R/40-K 高能精确射手步枪': 'R-40-K_Hot-Shot_Primary_Render.png',
+                            'P/40-K Bolt Pistol': 'P-40-K_Bolt_Pistol_Secondary_Render.png',
+                            'P/40-K 爆弹手枪': 'P-40-K_Bolt_Pistol_Secondary_Render.png',
+                            'M-1000 Maxigun': 'M-1000_Maxigun_Weapon_and_Backpack_Support_Render.png',
+                            'M-1000 重装机枪': 'M-1000_Maxigun_Weapon_and_Backpack_Support_Render.png',
+                            '40-K Meltagun': '40-K_Meltagun_Support_Render.png',
+                            '40-K 热熔枪': '40-K_Meltagun_Support_Render.png'};
 
   // 中文名到英文文件名的映射表（战备）
   const stratagemImageMap = {
@@ -6216,6 +6549,8 @@
     'TX-41 Sterilizer': 'Sterilizer_Stratagem_Icon_Background',
     'M-1000 重装机枪': 'Maxigun_Stratagem_Icon_Background',
     'M-1000 Maxigun': 'Maxigun_Stratagem_Icon_Background',
+    '40-K 热熔枪': 'Meltagun_Stratagem_Icon_Background',
+    '40-K Meltagun': 'Meltagun_Stratagem_Icon_Background',
     'MGX-42 子弹风暴': 'Bullet_Storm_Stratagem_Icon_Background',
     'MGX-42 Bullet Storm': 'Bullet_Storm_Stratagem_Icon_Background',
     'EAT-411 荡平者': 'Leveller_Stratagem_Icon_Background',
@@ -6291,8 +6626,9 @@
     'EXO-51 Lumberer Exosuit': 'Lumberer_Exosuit_Stratagem_Icon_Background',
     'EXO-55 "突破"外骨骼装甲': 'Breakthrough_Exosuit_Stratagem_Icon_Background',
     'EXO-55 Breakthrough Exosuit': 'Breakthrough_Exosuit_Stratagem_Icon_Background',
-    '快速侦察载具': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
+    'M-102 快速侦察载具': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
     'M-102 Fast Recon Vehicle': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
+    'M-102 Gunner FRV': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
     'M-103 补给FRV': 'Supply_FRV_Stratagem_Icon_Background',
     'M-103 Supply FRV': 'Supply_FRV_Stratagem_Icon_Background',
     'M-104 焚烧FRV': 'Incinerator_FRV_Stratagem_Icon_Background',
@@ -6386,7 +6722,8 @@
     '解放者外骨骼装甲': 'Emancipator_Exosuit_Stratagem_Icon_Background',
     '伐木者外骨骼装甲': 'Lumberer_Exosuit_Stratagem_Icon_Background',
     '突破外骨骼装甲': 'Breakthrough_Exosuit_Stratagem_Icon_Background',
-    '快速侦察载具': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
+    'M-102 快速侦察载具': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
+    'M-102 Gunner FRV': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
     '补给FRV': 'Supply_FRV_Stratagem_Icon_Background',
     '焚烧FRV': 'Incinerator_FRV_Stratagem_Icon_Background',
     '地狱火炸弹': 'Hellbomb_Stratagem_Icon_Background',
@@ -6588,6 +6925,8 @@
     'Rocket Sentry': 'rocketsentry',
     'M-102_Fast_Recon_Vehicle': 'fastreconvehicle',
     'M-102 Fast Recon Vehicle': 'fastreconvehicle',
+    'M-102 Gunner FRV': 'fastreconvehicle',
+    'M-102_Gunner_FRV': 'fastreconvehicle',
     'Expendable_Anti-Tank': 'eat17expendableantitank',
     'Expendable Anti-Tank': 'eat17expendableantitank',
     'Anti-Tank_Emplacement': 'eat12antitankemplacement',
@@ -6706,10 +7045,6 @@
     'LIFT-860_Hover_Pack': 'hoverpack',
     'M-1000 Maxigun': 'maxigun',
     'M-1000_Maxigun': 'maxigun',
-    'M-103 Supply FRV': 'fastreconvehicle',
-    'M-103_Supply_FRV': 'fastreconvehicle',
-    'M-104 Incinerator FRV': 'flam40flamethrower',
-    'M-104_Incinerator_FRV': 'flam40flamethrower',
     'MD-17 Anti-Tank Mines': 'antitankmines',
     'MD-17_Anti-Tank_Mines': 'antitankmines',
     'MD-6 Anti-Personnel Minefield': 'antipersonnelminefield',
@@ -6745,13 +7080,20 @@
     "AR-32": "AR-32 Pacifier Primary Render.png",
     "AR-59": "AR-59 Suppressor Primary Render.png",
     "AR-61": "AR-61 Tenderizer Primary Render.png",
-    "AR/GL-21": "AR-GL-21 One Two Primary Render.png",
+    "AR/GL-21": "AR-GL-21_One_Two_Primary_Render.webp",
     "ARC-12": "ARC-12 Blitzer Primary Render.png",
     "ARC-3": "ARC-3_Arc_Thrower",
-    "AR_GL-21": "AR-GL-21 One Two Primary Render.png",
+    "AR_GL-21": "AR-GL-21_One_Two_Primary_Render.webp",
     "BR-14": "BR-14 Adjudicator Primary Render.png",
     "CB-9": "CB-9 Exploding Crossbow Primary Render.png",
     "CPG-48": "CPG-48_Sapper_Armor_Render.png",
+    "TG-8": "TG-8_Sharpshooter_Armor_Render.png",
+    "TG-122": "TG-122_Demo-Trooper_Armor_Render.png",
+    "R-40-K": "R-40-K_Hot-Shot_Primary_Render.png",
+    "P-40-K": "P-40-K_Bolt_Pistol_Secondary_Render.png",
+    "M-1000": "M-1000_Maxigun_Weapon_and_Backpack_Support_Render.png",
+    "40-K": "40-K_Meltagun_Support_Render.png",
+    "G-40-K": "G-40-K_Melta_Mine_Throwable_Render.webp",
     "CPH-198": "CPH-198_Info.webp",
     "CPH-500": "CPH-500_Info.webp",
     "CQC-19": "CQC-19 Stun Lance Secondary Render.png",
@@ -7611,8 +7953,7 @@
       if (nameEl && strat) {
         nameEl.textContent = strat.name || '战备';
         const code = strat.code || '↑↑↑';
-        const codeDisplay = code.replace(/↑/g, '↑').replace(/↓/g, '↓').replace(/←/g, '←').replace(/→/g, '→');
-        codeEl.textContent = codeDisplay;
+        codeEl.innerHTML = arrowToCells(code);
         const iconEl = slotEl.querySelector('.stratagem-slot-icon');
         if (iconEl) {
           const stratImg = getStratagemImagePath(strat.name);
@@ -8534,7 +8875,7 @@
     const grid = document.getElementById('stratagemGrid');
     grid.innerHTML = stratagems.slice(0, 4).map((s, i) => {
       const code = s.code || '↑↑↑';
-      const codeDisplay = code.replace(/↑/g, '↑').replace(/↓/g, '↓').replace(/←/g, '←').replace(/→/g, '→');
+      const codeHtml = arrowToCells(code);
       const stratImgPath = getStratagemImagePath(s.name);
       const hasImg = stratImgPath && (typeof stratImgPath === 'string' || 
         Object.values(stratImgPath).some(v => v));
@@ -8551,7 +8892,7 @@
             <div class="stratagem-name">${s.name || '未知战备'}</div>
           </div>
           <div class="stratagem-body">
-            <div class="stratagem-code">${codeDisplay}</div>
+            <div class="stratagem-code">${codeHtml}</div>
             <div class="stratagem-stats">
               <span>⏱ ${s.cooldown || '--'}s</span>
             </div>
@@ -8665,6 +9006,7 @@
   };
   
   let isManualMode = false;
+  let loadoutSourceMode = 'user';  // 'user' = 我的配装, 'guide' = 攻略配装
   let currentSelectorSlot = null;
   let currentSelectorTab = 'all';
   let currentSelectorData = [];
@@ -8683,14 +9025,15 @@
     isManualMode = !isManualMode;
     const modeToggle = document.getElementById('modeToggle');
     const modeToggleText = document.getElementById('modeToggleText');
+    const modeToggleIcon = document.getElementById('modeToggleIcon');
     const detailPanel = document.getElementById('detailAnalysisPanel');
     const loadoutPanel = document.getElementById('loadoutAnalysisPanel');
     const selectors = document.querySelectorAll('.selectable');
     
     if (isManualMode) {
-      modeToggle.style.background = 'linear-gradient(135deg, rgba(76, 204, 68, 0.3) 0%, rgba(221, 68, 68, 0.15) 100%)';
-      modeToggle.style.borderColor = 'rgba(76, 204, 68, 0.7)';
-      modeToggleText.textContent = '✓ 配装模式已启用 · 点击卡片自由搭配';
+      modeToggle.classList.add('active');
+      if (modeToggleIcon) modeToggleIcon.textContent = '✏️';
+      if (modeToggleText) modeToggleText.textContent = '手动搭配 ON';
       detailPanel.style.display = 'block';
       loadoutPanel.style.display = 'block';
       selectors.forEach(el => {
@@ -8706,9 +9049,9 @@
       updateDetailAnalysisForAllEquipped();
       updateLoadoutAnalysis();
     } else {
-      modeToggle.style.background = 'linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(221, 68, 68, 0.1) 100%)';
-      modeToggle.style.borderColor = 'rgba(255, 215, 0, 0.4)';
-      modeToggleText.textContent = '选择装备 · 查看详情 · 分析配装';
+      modeToggle.classList.remove('active');
+      if (modeToggleIcon) modeToggleIcon.textContent = '🎮';
+      if (modeToggleText) modeToggleText.textContent = '手动搭配';
       detailPanel.style.display = 'none';
       loadoutPanel.style.display = 'none';
       selectors.forEach(el => {
@@ -8716,6 +9059,123 @@
         el.style.boxShadow = '';
       });
       generateLoadout();
+    }
+  }
+
+  // ===== 配装来源切换：我的配装 / 攻略配装 =====
+  function switchSourceMode(mode) {
+    if (loadoutSourceMode === mode) return;  // 已经是这个模式，不重复刷新
+    loadoutSourceMode = mode;
+    updateSourceModeUI();
+    generateLoadout();  // 重新生成配装列表
+  }
+
+  function updateSourceModeUI() {
+    document.querySelectorAll('.source-mode-tab').forEach(el => {
+      el.classList.toggle('active', el.dataset.mode === loadoutSourceMode);
+    });
+  }
+
+  // ===== 用户配装持久化（通过 serve.py API） =====
+
+  // 从当前页面配装提取 build 对象
+  function extractCurrentBuild() {
+    const getText = (id) => document.getElementById(id)?.textContent?.trim() || '';
+    const stratNames = [];
+    for (let i = 1; i <= 4; i++) {
+      const n = getText('stratName' + i);
+      if (n && n !== '加载中...') stratNames.push(n);
+    }
+    return {
+      main: getText('primaryName'),
+      secondary: getText('secondaryName'),
+      grenade: getText('throwableName'),
+      support: getText('supportName'),
+      backpack: getText('backpackName'),
+      stratagems: stratNames
+    };
+  }
+
+  // 保存当前配装到用户配装文件夹
+  async function saveCurrentLoadout() {
+    const faction = typeof currentFaction !== 'undefined' ? currentFaction : 'terminids';
+    const factionLabel = { terminids: '终结族', automatons: '机器人', illuminate: '光能族' }[faction] || faction;
+
+    const build = extractCurrentBuild();
+    if (!build.main) {
+      alert('无法保存：当前配装没有主武器！');
+      return;
+    }
+
+    // 默认名称建议：武器名 + 战线
+    const defaultName = `${build.main} · ${factionLabel}`;
+    const name = prompt(`保存为【${factionLabel}】战线的配装，输入名称：`, defaultName);
+    if (!name) return;
+
+    const payload = {
+      faction: faction,
+      name: name,
+      source: '我自己',
+      build: build,
+      notes: ''
+    };
+
+    try {
+      const resp = await fetch('/api/user-loadouts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json();
+      if (data.status === 'ok') {
+        const actionText = data.action === 'updated' ? '覆盖更新' : '保存';
+        alert(`✅ ${actionText}成功！\n【${name}】已写入 zh-stats/user-loadouts-用户配装.json`);
+        // 刷新数据
+        await refreshUserLoadouts();
+        // 自动切到"我的配装"并重新生成
+        loadoutSourceMode = 'user';
+        updateSourceModeUI();
+        generateLoadout();
+      } else {
+        alert('保存失败：' + (data.error || '未知错误'));
+      }
+    } catch (err) {
+      alert('保存失败（无法连接本地服务器）：' + err.message);
+    }
+  }
+
+  // 删除一套用户配装
+  async function deleteUserLoadout(name) {
+    const faction = typeof currentFaction !== 'undefined' ? currentFaction : 'terminids';
+    if (!confirm(`确认删除配装【${name}】吗？此操作不可恢复！`)) return;
+
+    try {
+      const resp = await fetch(
+        `/api/user-loadouts?faction=${encodeURIComponent(faction)}&name=${encodeURIComponent(name)}`,
+        { method: 'DELETE' }
+      );
+      const data = await resp.json();
+      if (data.status === 'ok') {
+        alert(`✅ 已删除【${name}】`);
+        await refreshUserLoadouts();
+        generateLoadout();
+      } else {
+        alert('删除失败：' + (data.error || '未知错误'));
+      }
+    } catch (err) {
+      alert('删除失败：' + err.message);
+    }
+  }
+
+  // 从服务器重新拉取用户配装数据
+  async function refreshUserLoadouts() {
+    try {
+      const resp = await fetch('zh-stats/user-loadouts-用户配装.json', { cache: 'no-cache' });
+      if (resp.ok) {
+        gameData.userLoadouts = await resp.json();
+      }
+    } catch (err) {
+      console.warn('刷新用户配装失败：', err);
     }
   }
   
@@ -9107,9 +9567,10 @@
   function updateCardDisplay(slotType, item, index = 0) {
     if (slotType === 'primary' || slotType === 'secondary') {
       const prefix = slotType === 'primary' ? 'primary' : 'secondary';
+      const cardId = slotType === 'primary' ? 'cardPrimary' : 'cardSecondary';
       const imgPath = getWeaponImagePath(item.name);
       const emoji = item.isSecondary ? '🔪' : '🔫';
-      const imgHtml = safeImg(imgPath, emoji, item.name, '');
+      const imgHtml = safeImg(imgPath, emoji, item.name, 'card-icon-img');
       
       document.getElementById(prefix + 'Name').textContent = item.name;
       document.getElementById(prefix + 'Type').textContent = item.weaponType || '';
@@ -9122,9 +9583,13 @@
       if (imgHtml.includes('<img')) {
         document.getElementById(prefix + 'Image').innerHTML = imgHtml;
       }
+      const cardIcon = document.querySelector('#' + cardId + ' .loadout-card-icon');
+      if (cardIcon) {
+        cardIcon.innerHTML = safeImg(imgPath, emoji, item.name, 'card-icon-img');
+      }
     } else if (slotType === 'armor') {
       const imgPath = getArmorImagePath(item.name);
-      const imgHtml = safeImg(imgPath, '🛡️', item.name, '');
+      const imgHtml = safeImg(imgPath, '🛡️', item.name, 'card-icon-img');
       
       document.getElementById('armorName').textContent = item.name;
       document.getElementById('armorType').textContent = item.armorType || '';
@@ -9134,9 +9599,13 @@
       if (imgHtml.includes('<img')) {
         document.getElementById('armorImage').innerHTML = imgHtml;
       }
+      const cardIcon = document.querySelector('#cardArmor .loadout-card-icon');
+      if (cardIcon) {
+        cardIcon.innerHTML = safeImg(imgPath, '🛡️', item.name, 'card-icon-img');
+      }
     } else if (slotType === 'throwable') {
       const imgPath = getWeaponImagePath(item.name);
-      const imgHtml = safeImg(imgPath, '💣', item.name, '');
+      const imgHtml = safeImg(imgPath, '💣', item.name, 'card-icon-img');
       
       document.getElementById('throwableName').textContent = item.name;
       document.getElementById('throwableType').textContent = '投掷物';
@@ -9149,13 +9618,17 @@
       if (imgHtml.includes('<img')) {
         document.getElementById('throwableImage').innerHTML = imgHtml;
       }
+      const cardIcon = document.querySelector('#cardThrowable .loadout-card-icon');
+      if (cardIcon) {
+        cardIcon.innerHTML = safeImg(imgPath, '💣', item.name, 'card-icon-img');
+      }
     } else if (slotType === 'stratagem') {
       const idx = index + 1;
       const imgPath = getStratagemImagePath(item.name);
-      const imgHtml = safeImg(imgPath, '🚀', item.name, '');
+      const imgHtml = safeImg(imgPath, '🚀', item.name, 'stratagem-img');
       
       document.getElementById('stratName' + idx).textContent = item.name;
-      document.getElementById('stratCode' + idx).textContent = item.code || '???';
+      document.getElementById('stratCode' + idx).innerHTML = arrowToCells(item.code || '???');
       
       const iconEl = document.querySelector(`#stratSlot${idx} .stratagem-slot-icon`);
       if (iconEl) {
@@ -10207,6 +10680,21 @@
     return Array.isArray(builds) ? builds : [];
   }
 
+  // 获取用户自定义配装喜好（从 zh-stats/user-loadouts-用户配装.json）
+  function getUserLoadouts(faction) {
+    const data = gameData.userLoadouts;
+    if (!data) return [];
+    // 当前战线的配装
+    const factionBuilds = Array.isArray(data[faction]) ? data[faction] : [];
+    // 通用配装（all 或 general）
+    const generalBuilds = [];
+    ['all', 'general'].forEach(k => {
+      if (Array.isArray(data[k])) generalBuilds.push(...data[k]);
+    });
+    // 合并：战线专属在前，通用在后
+    return [...factionBuilds, ...generalBuilds];
+  }
+
   // 从" / "分隔的备选字段中随机选一个（B站配装常见格式："PLAS-1 焦土 / FLAM-66 火炬手"）
   function pickRandomAlternative(field) {
     if (!field || typeof field !== 'string') return field || '';
@@ -10399,27 +10887,13 @@
     return result;
   }
 
-  // 生成多套配装方案（算法推荐 + B站热门随机）
-  function generateMultiLoadouts(faction, variant, difficulty, mission, tacticalMissions) {
+  // 生成多套配装方案（按 sourceMode 过滤）
+  // sourceMode: 'user' → 只返回用户自定义配装
+  //             'guide' → 只返回 B 站攻略配装
+  function generateMultiLoadouts(faction, variant, difficulty, mission, tacticalMissions, sourceMode) {
     const sets = [];
 
-    // 算法推荐（基准，始终第一套）
     const algorithmRec = getRecommendations(faction, variant, difficulty, mission, tacticalMissions);
-    sets.push({
-      type: 'algorithm',
-      label: '算法推荐',
-      source: '综合评分',
-      notes: '基于社区分级、敌人分析、变种偏好综合评分的最优配装',
-      loadout: algorithmRec
-    });
-
-    // B站热门配装（随机选2套）
-    const bilibiliBuilds = getBilibiliLoadouts(faction);
-    // 随机打乱顺序
-    const shuffled = [...bilibiliBuilds].sort(() => Math.random() - 0.5);
-    const selectedBuilds = shuffled.slice(0, 2);
-
-    // 预备查找上下文
     const context = {
       allWeapons: getAllWeapons(),
       allArmors: getAllArmors(),
@@ -10428,75 +10902,134 @@
       algorithmRec
     };
 
-    for (const build of selectedBuilds) {
-      const resolved = resolveBilibiliBuild(build, faction, difficulty, mission, context);
-      if (resolved) {
-        sets.push({
-          type: 'bilibili',
-          label: build.name,
-          source: build.source || 'B站UP主',
-          notes: build.notes || '',
-          loadout: resolved
-        });
+    // ===== 用户自定义配装 =====
+    const userBuilds = getUserLoadouts(faction);
+    if (sourceMode === 'user' && userBuilds.length > 0) {
+      for (const build of userBuilds) {
+        const resolved = resolveBilibiliBuild(build, faction, difficulty, mission, context);
+        if (resolved) {
+          sets.push({
+            type: 'user',
+            label: build.name,
+            source: build.source || '我的配装',
+            notes: build.notes || '你保存的自定义配装',
+            loadout: resolved
+          });
+        }
       }
     }
 
-    // 若B站配装不足2套，用算法推荐的次优选择补足（随机化变体）
-    while (sets.length < 3 && algorithmRec) {
-      const variantIdx = sets.length % Math.max(1, algorithmRec.mainWeapons.length);
-      const altMain = algorithmRec.mainWeapons[variantIdx] || algorithmRec.mainWeapons[0];
-      const altSecondary = algorithmRec.secondaryWeapons[0];
-      // 打乱战备顺序制造变体
-      const shuffledStrats = [...algorithmRec.stratagems].sort(() => Math.random() - 0.5).slice(0, 4);
-      sets.push({
-        type: 'algorithm-variant',
-        label: `算法变体·${sets.length}`,
-        source: '综合评分',
-        notes: '基于算法评分的备选组合（随机化变体）',
-        loadout: {
-          mainWeapons: [altMain],
-          secondaryWeapons: [altSecondary],
-          armor: algorithmRec.armor,
-          stratagems: shuffledStrats,
-          throwable: algorithmRec.throwable,
-          difficultyLevel: algorithmRec.difficultyLevel,
-          variantInfo: algorithmRec.variantInfo,
-          missionInfo: algorithmRec.missionInfo,
-          _source: 'algorithm-variant',
-          _buildName: `变体${sets.length}`
+    // ===== B站攻略配装（随机选2套）=====
+    if (sourceMode === 'guide') {
+      const bilibiliBuilds = getBilibiliLoadouts(faction);
+      const shuffled = [...bilibiliBuilds].sort(() => Math.random() - 0.5);
+      const selectedBuilds = shuffled.slice(0, 3);
+
+      for (const build of selectedBuilds) {
+        const resolved = resolveBilibiliBuild(build, faction, difficulty, mission, context);
+        if (resolved) {
+          sets.push({
+            type: 'bilibili',
+            label: build.name,
+            source: build.source || 'B站UP主',
+            notes: build.notes || '',
+            loadout: resolved
+          });
         }
-      });
+      }
     }
 
     return sets;
   }
 
   // 渲染配装方案切换标签
+  // 渲染：当前配装显示 + 选择器面板
   function renderLoadoutTabs() {
-    const tabsContainer = document.getElementById('loadoutTabs');
-    if (!tabsContainer) return;
+    renderCurrentDisplay();
+    renderSelectorPanel();
+  }
 
-    if (currentLoadoutSets.length <= 1) {
-      tabsContainer.style.display = 'none';
-      tabsContainer.innerHTML = '';
+  // 渲染当前配装显示（顶部大卡片）
+  function renderCurrentDisplay() {
+    const nameEl = document.getElementById('loadoutCurrentName');
+    const sourceEl = document.getElementById('loadoutCurrentSource');
+    if (!nameEl || !sourceEl) return;
+
+    if (currentLoadoutSets.length === 0) {
+      nameEl.textContent = '暂无配装';
+      sourceEl.textContent = '';
+      return;
+    }
+    const set = currentLoadoutSets[currentLoadoutIndex] || currentLoadoutSets[0];
+    nameEl.textContent = set.label;
+    sourceEl.textContent = (set.type === 'user' ? '🛡️ 我的配装' : '📺 攻略配装') + ' · ' + set.source;
+  }
+
+  // 渲染更换配装选择面板（下拉列表）
+  function renderSelectorPanel() {
+    const panel = document.getElementById('loadoutSelectorPanel');
+    if (!panel) return;
+
+    if (currentLoadoutSets.length === 0) {
+      panel.innerHTML = '<div class="loadout-selector-empty">当前没有可用配装</div>';
       return;
     }
 
-    tabsContainer.style.display = 'flex';
-    tabsContainer.innerHTML = currentLoadoutSets.map((set, i) => {
-      const isActive = i === currentLoadoutIndex;
-      const typeIcon = set.type === 'bilibili' ? '📺' : (set.type === 'algorithm-variant' ? '🎲' : '⚙');
-      const labelShort = set.label.length > 8 ? set.label.substring(0, 7) + '…' : set.label;
-      const sourceShort = set.source.length > 10 ? set.source.substring(0, 9) + '…' : set.source;
-      const tooltip = `${set.label}\n来源: ${set.source}\n${set.notes || ''}`;
+    panel.innerHTML = currentLoadoutSets.map((set, i) => {
+      const isCurrent = i === currentLoadoutIndex;
+      const typeIcon = set.type === 'user' ? '🛡️' : '📺';
+      // 操作按钮：当前配装 = "当前" 标记；其他 = "选择"
+      const chooseBtn = isCurrent
+        ? `<span class="loadout-selector-btn is-chosen" onclick="event.stopPropagation()">当前</span>`
+        : `<span class="loadout-selector-btn choose" onclick="event.stopPropagation(); switchLoadoutSet(${i})">选择</span>`;
+      // 删除按钮：仅 user 类型 + 有名字的配装
+      const safeName = set.label.replace(/'/g, "\\'");
+      const deleteBtn = set.type === 'user' && !isCurrent
+        ? `<span class="loadout-selector-btn delete" onclick="event.stopPropagation(); deleteUserLoadout('${safeName}')">删除</span>`
+        : (set.type === 'user' && isCurrent
+            ? `<span class="loadout-selector-btn delete" onclick="event.stopPropagation(); deleteUserLoadout('${safeName}')">删除</span>`
+            : '');
+      const metaParts = [];
+      if (set.source) metaParts.push(set.source);
+      if (set.notes) metaParts.push(set.notes);
+      const metaText = metaParts.join(' · ');
       return `
-        <div class="loadout-tab ${isActive ? 'active' : ''}" onclick="switchLoadoutSet(${i})" title="${tooltip.replace(/"/g, '&quot;')}">
-          <div class="loadout-tab-num">${typeIcon} ${i + 1}</div>
-          <div class="loadout-tab-label">${labelShort}</div>
-          <div class="loadout-tab-source">${sourceShort}</div>
+        <div class="loadout-selector-item ${isCurrent ? 'is-current' : ''}" onclick="${isCurrent ? '' : `switchLoadoutSet(${i})`}">
+          <div class="loadout-selector-type">${typeIcon}</div>
+          <div class="loadout-selector-info">
+            <div class="loadout-selector-name">${set.label}</div>
+            ${metaText ? `<div class="loadout-selector-meta">${metaText}</div>` : ''}
+          </div>
+          <div class="loadout-selector-actions">
+            ${chooseBtn}
+            ${deleteBtn}
+          </div>
         </div>
       `;
     }).join('');
+  }
+
+  // 切换选择面板展开/收起
+  function toggleLoadoutSelector() {
+    const panel = document.getElementById('loadoutSelectorPanel');
+    const switchBtn = document.getElementById('loadoutSwitchBtn');
+    if (!panel || !switchBtn) return;
+    const open = panel.classList.toggle('open');
+    switchBtn.textContent = open ? '🔼 收起' : '🔀 更换配装';
+    switchBtn.classList.toggle('expanded', open);
+    if (open) renderSelectorPanel();
+  }
+
+  // 关闭选择面板（配装切换后自动收起）
+  function closeLoadoutSelector() {
+    const panel = document.getElementById('loadoutSelectorPanel');
+    const switchBtn = document.getElementById('loadoutSwitchBtn');
+    if (!panel) return;
+    panel.classList.remove('open');
+    if (switchBtn) {
+      switchBtn.textContent = '🔀 更换配装';
+      switchBtn.classList.remove('expanded');
+    }
   }
 
   // 切换当前显示的配装方案
@@ -10507,13 +11040,12 @@
       isManualMode = false;
       const modeToggle = document.getElementById('modeToggle');
       const modeToggleText = document.getElementById('modeToggleText');
+      const modeToggleIcon = document.getElementById('modeToggleIcon');
       const detailPanel = document.getElementById('detailAnalysisPanel');
       const loadoutPanel = document.getElementById('loadoutAnalysisPanel');
-      if (modeToggle) {
-        modeToggle.style.background = 'linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(221, 68, 68, 0.1) 100%)';
-        modeToggle.style.borderColor = 'rgba(255, 215, 0, 0.4)';
-      }
-      if (modeToggleText) modeToggleText.textContent = '选择装备 · 查看详情 · 分析配装';
+      if (modeToggle) modeToggle.classList.remove('active');
+      if (modeToggleIcon) modeToggleIcon.textContent = '🎮';
+      if (modeToggleText) modeToggleText.textContent = '手动搭配';
       if (detailPanel) detailPanel.style.display = 'none';
       if (loadoutPanel) loadoutPanel.style.display = 'none';
       document.querySelectorAll('.selectable').forEach(el => {
@@ -10526,6 +11058,7 @@
     renderLeftPanel(set.loadout);
     renderLoadoutSummary(set.loadout);
     renderLoadoutTabs();
+    closeLoadoutSelector();  // 切换后自动收起选择面板
   }
 
   // ============ 主刷新函数 ============
@@ -10554,8 +11087,14 @@
       enemyInfoContent.innerHTML = renderEnemyInfo(faction, variant, difficulty, mission, tacticalMissions);
     }
 
-    // 生成多套配装方案（算法推荐 + B站热门随机）
-    currentLoadoutSets = generateMultiLoadouts(faction, variant, difficulty, mission, tacticalMissions);
+    // 生成多套配装方案（按 sourceMode 过滤：'user' 或 'guide'）
+    currentLoadoutSets = generateMultiLoadouts(faction, variant, difficulty, mission, tacticalMissions, loadoutSourceMode);
+    // 如果选"我的配装"但用户没存任何配装 → 自动降级到攻略
+    if (currentLoadoutSets.length === 0 && loadoutSourceMode === 'user') {
+      loadoutSourceMode = 'guide';
+      currentLoadoutSets = generateMultiLoadouts(faction, variant, difficulty, mission, tacticalMissions, 'guide');
+      updateSourceModeUI();
+    }
     currentLoadoutIndex = 0;
 
     // 渲染当前选中方案（默认第一套）
@@ -10739,7 +11278,8 @@
   const ENEMY_INTEL_FACTION = {
     terminids:   { name: '终结族', icon: '🐛', chip: '终结族' },
     automatons:  { name: '机器人', icon: '🤖', chip: '机器人' },
-    illuminate:  { name: '光能族', icon: '👤', chip: '光能族' }
+    illuminate:  { name: '光能族', icon: '👤', chip: '光能族' },
+    superEarth:  { name: '超级地球', icon: '🌍', chip: '超级地球' }
   };
 
   const ENEMY_INTEL_TYPE = {
@@ -11039,12 +11579,13 @@
       // 卡片顶部强调色（按战线）
       const cardAccent = e.faction === 'terminids' ? '#7ed85c' :
                          e.faction === 'automatons' ? '#88aaff' :
-                         e.faction === 'illuminate'  ? '#c490ff' : '#64b9d2';
+                         e.faction === 'illuminate'  ? '#c490ff' :
+                         e.faction === 'superEarth'  ? '#ffd966' : '#64b9d2';
 
-      // 是否可切到对应变种：variants 中至少存在一个匹配且 VARIANT_ENEMY_DATA 有
+      // 是否可切到对应变种：非 superEarth 阵营且 variants 中至少存在一个匹配
       let canJump = false;
       let jumpVariantKey = '';
-      if (VARIANT_ENEMY_DATA[e.faction]) {
+      if (e.faction !== 'superEarth' && VARIANT_ENEMY_DATA[e.faction]) {
         const fVars = VARIANT_ENEMY_DATA[e.faction];
         for (const [vk, vd] of Object.entries(fVars)) {
           if ((e.variants || []).includes(vd.name || vk)) {
@@ -11577,11 +12118,16 @@ const FACTION_CODES = {
   },
 };
 
-// 根据当前战线获取战备的有效激活代码
+// 根据当前战线获取战备的有效激活代码（统一转换为箭头格式）
 function getEffectiveCode(stratagem, faction = currentFaction) {
   if (!stratagem) return '';
   const factionMap = FACTION_CODES[stratagem.nameEn];
-  if (factionMap && factionMap[faction]) return factionMap[faction];
+  if (factionMap && factionMap[faction]) {
+    const rawCode = factionMap[faction];
+    if (typeof codeToArrow === 'function') return codeToArrow(rawCode);
+    return rawCode.replace(/-/g, '');
+  }
+  if (typeof codeToArrow === 'function') return codeToArrow(stratagem.code || '');
   return stratagem.code || '';
 }
 
@@ -11669,6 +12215,8 @@ const stratagemImageMap = {
     'TX-41 Sterilizer': 'Sterilizer_Stratagem_Icon_Background',
     'M-1000 重装机枪': 'Maxigun_Stratagem_Icon_Background',
     'M-1000 Maxigun': 'Maxigun_Stratagem_Icon_Background',
+    '40-K 热熔枪': 'Meltagun_Stratagem_Icon_Background',
+    '40-K Meltagun': 'Meltagun_Stratagem_Icon_Background',
     'MGX-42 子弹风暴': 'Bullet_Storm_Stratagem_Icon_Background',
     'MGX-42 Bullet Storm': 'Bullet_Storm_Stratagem_Icon_Background',
     'EAT-411 荡平者': 'Leveller_Stratagem_Icon_Background',
@@ -11744,8 +12292,9 @@ const stratagemImageMap = {
     'EXO-51 Lumberer Exosuit': 'Lumberer_Exosuit_Stratagem_Icon_Background',
     'EXO-55 "突破"外骨骼装甲': 'Breakthrough_Exosuit_Stratagem_Icon_Background',
     'EXO-55 Breakthrough Exosuit': 'Breakthrough_Exosuit_Stratagem_Icon_Background',
-    '快速侦察载具': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
+    'M-102 快速侦察载具': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
     'M-102 Fast Recon Vehicle': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
+    'M-102 Gunner FRV': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
     'M-103 补给FRV': 'Supply_FRV_Stratagem_Icon_Background',
     'M-103 Supply FRV': 'Supply_FRV_Stratagem_Icon_Background',
     'M-104 焚烧FRV': 'Incinerator_FRV_Stratagem_Icon_Background',
@@ -11838,7 +12387,8 @@ const stratagemImageMap = {
     '解放者外骨骼装甲': 'Emancipator_Exosuit_Stratagem_Icon_Background',
     '伐木者外骨骼装甲': 'Lumberer_Exosuit_Stratagem_Icon_Background',
     '突破外骨骼装甲': 'Breakthrough_Exosuit_Stratagem_Icon_Background',
-    '快速侦察载具': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
+    'M-102 快速侦察载具': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
+    'M-102 Gunner FRV': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
     '补给FRV': 'Supply_FRV_Stratagem_Icon_Background',
     '焚烧FRV': 'Incinerator_FRV_Stratagem_Icon_Background',
     '地狱火炸弹': 'Hellbomb_Stratagem_Icon_Background',
@@ -11972,38 +12522,82 @@ const stratagemImageMap = {
   const stratagemNameToImg = {};
   Object.entries(stratagemImageMap).forEach(([k, v]) => { if (v) stratagemNameToImg[k] = v; });
 
-  // 简化版：根据战备名获取图片候选路径（优先 SVG，然后 webp，最后 png）
+  // 根据战备名获取图片候选路径（优先官方SVG图标，然后官方截图，最后回退）
   function getStratagemImageCandidates(nameZh, nameEn) {
     const candidates = [];
     const tried = new Set();
     
-    function addPath(baseName) {
+    function addPath(baseName, dirs) {
       if (!baseName || tried.has(baseName)) return;
       tried.add(baseName);
-      candidates.push(`images/stratagems/${baseName}.svg`);
-      candidates.push(`images/stratagems/${baseName}.webp`);
-      candidates.push(`images/stratagems/${baseName}.png`);
+      const extensions = ['.svg', '.webp', '.png'];
+      for (const dir of dirs) {
+        for (const ext of extensions) {
+          candidates.push(`${dir}${baseName}${ext}`);
+        }
+      }
+    }
+
+    const stratDir = 'images/stratagems/';
+    const eqDir = 'images/equipment/';
+    const bothDirs = [stratDir, eqDir];
+    
+    // 0. 最高优先级：用中文名查映射 + _Stratagem_Icon_Background（官方SVG游戏图标）
+    if (nameZh && stratagemNameToImg[nameZh]) {
+      const mapped = stratagemNameToImg[nameZh];
+      addPath(mapped, bothDirs);
+      if (!mapped.includes('Stratagem_Icon_Background')) {
+        addPath(`${mapped}_Stratagem_Icon_Background`, bothDirs);
+      }
+    }
+    // 1. 用英文名查映射 + _Stratagem_Icon_Background
+    if (nameEn && stratagemNameToImg[nameEn]) {
+      const mapped = stratagemNameToImg[nameEn];
+      addPath(mapped, bothDirs);
+      if (!mapped.includes('Stratagem_Icon_Background')) {
+        addPath(`${mapped}_Stratagem_Icon_Background`, bothDirs);
+      }
     }
     
-    // 1. 用中文名查映射
-    if (nameZh && stratagemNameToImg[nameZh]) {
-      addPath(stratagemNameToImg[nameZh]);
-    }
-    // 2. 用英文名查映射
-    if (nameEn && stratagemNameToImg[nameEn]) {
-      addPath(stratagemNameToImg[nameEn]);
-    }
-    // 3. 尝试直接用英文名构建_Stratagem_Icon_Background文件名
+    // 2. 尝试生成 _Stratagem_Icon_Background 路径（基于英文名）
     if (nameEn) {
       const enBase = nameEn.replace(/\s+/g, '_');
-      addPath(`${enBase}_Stratagem_Icon_Background`);
-      // 也尝试不带后缀的版本
-      addPath(enBase);
+      addPath(`${enBase}_Stratagem_Icon_Background`, bothDirs);
+      addPath(`${nameEn}_Stratagem_Icon_Background`, bothDirs);
     }
     if (nameZh) {
       const zhBase = nameZh.replace(/\s+/g, '_');
-      addPath(`${zhBase}_Stratagem_Icon_Background`);
-      addPath(zhBase);
+      addPath(`${zhBase}_Stratagem_Icon_Background`, bothDirs);
+    }
+    
+    // 3. Selenestica 规范化名（官方游戏截图）
+    if (nameEn) {
+      const selName = nameEn.toLowerCase().replace(/[^a-z0-9]+/g, '').replace(/^_+|_+$/g, '');
+      if (selName) {
+        addPath(selName, bothDirs);
+      }
+    }
+    
+    // 4. 尝试多种文件名格式
+    if (nameEn) {
+      const enBase = nameEn.replace(/\s+/g, '_');
+      const enBaseLower = nameEn.toLowerCase().replace(/\s+/g, '_');
+      
+      addPath(enBase, bothDirs);
+      addPath(nameEn, bothDirs);
+      addPath(enBaseLower, bothDirs);
+      
+      // 官方 Render 图
+      addPath(`${enBase}_Support_Render`, bothDirs);
+      addPath(`${enBase}_Primary_Render`, bothDirs);
+      addPath(`${enBase}_Render`, bothDirs);
+      addPath(`${nameEn}_Support_Render`, bothDirs);
+      addPath(`${nameEn}_Primary_Render`, bothDirs);
+      addPath(`${nameEn}_Render`, bothDirs);
+    }
+    if (nameZh) {
+      const zhBase = nameZh.replace(/\s+/g, '_');
+      addPath(zhBase, bothDirs);
     }
     
     return candidates;
@@ -12037,7 +12631,7 @@ let selectedCategories = new Set(Object.keys(CATEGORY_DEFS));
 // ==================== 分类识别函数 ====================
 function isSupportWeapon(en) {
   // 支援武器：以武器型号开头，且不是背包/哨戒/防御工事/地雷/载具
-  const wpnPrefixes = ['MG-', 'EAT-', 'M-105', 'LAS-', 'APW-', 'GL-', 'GR-', 'FLAM-', 'AC-8 ', 'ARC-', 'RL-', 'MLS-', 'FAF-', 'RS-', 'StA-', 'CQC-', 'PLAS-', 'MGX-', 'S-11', 'TX-', 'EAT-700', 'EAT-411', 'GL-52', 'GL-28', 'M-1000'];
+  const wpnPrefixes = ['MG-', 'EAT-', 'M-105', 'LAS-', 'APW-', 'GL-', 'GR-', 'FLAM-', 'AC-8 ', 'ARC-', 'RL-', 'MLS-', 'FAF-', 'RS-', 'StA-', 'CQC-', 'PLAS-', 'MGX-', 'S-11', 'TX-', 'EAT-700', 'EAT-411', 'GL-52', 'GL-28', 'M-1000', 'B/FLAM', '40-K'];
   return wpnPrefixes.some(p => en.startsWith(p)) && !en.startsWith('M-103') && !en.startsWith('M-104') && !en.startsWith('M-102');
 }
 
@@ -12084,15 +12678,29 @@ function categorizeStratagem(item) {
 // ==================== 加载数据 ====================
 async function loadData() {
   try {
-    const resp = await fetch('zh-stats/stratagem-战备.json?v=v2.1');
+    const resp = await fetch('zh-stats/stratagem-战备.json?v=v3.1');
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const data = await resp.json();
 
-    // 所有战备都在 offensive.orbital 数组中
-    const items = data.offensive?.orbital || [];
+    // 收集所有分类下的战备（JSON已按 offensive/supply/defensive/mission 分类）
+    const items = [];
+    function collectStratagems(obj) {
+      if (Array.isArray(obj)) {
+        obj.forEach(item => {
+          if (item && item.stratagemCode && item.stratagemCode.trim()) {
+            items.push(item);
+          }
+        });
+      } else if (obj && typeof obj === 'object') {
+        for (const value of Object.values(obj)) {
+          if (typeof value === 'object') collectStratagems(value);
+        }
+      }
+    }
+    collectStratagems(data);
 
     allStratagems = items
-      .filter(it => it.stratagemCode && it.stratagemCode.trim())  // 必须有激活代码
+      .filter(it => it.stratagemCode && it.stratagemCode.trim())
       .map(it => {
         const en = it.nameEn || it.name || '';
         const zh = it.nameZh || it.name || '';
@@ -12100,7 +12708,7 @@ async function loadData() {
         return {
           nameZh: zh,
           nameEn: en,
-          code: it.stratagemCode,
+          code: (typeof codeToArrow === 'function' ? codeToArrow(it.stratagemCode) : it.stratagemCode),
           category: cat,
           color: CATEGORY_DEFS[cat].color,
           cost: it.cost || '',
@@ -12110,8 +12718,10 @@ async function loadData() {
         };
       });
 
-    document.getElementById('loadingMsg').style.display = 'none';
-    document.getElementById('trainerArea').classList.remove('idle');
+    const loadingMsgEl = document.getElementById('loadingMsg');
+    if (loadingMsgEl && loadingMsgEl.style) loadingMsgEl.style.display = 'none';
+    const trainerArea = document.getElementById('trainerArea');
+    if (trainerArea) trainerArea.classList.remove('idle');
 
     renderChips();
     updatePoolCount();
@@ -12119,8 +12729,11 @@ async function loadData() {
 
     console.log(`[Trainer] 已加载 ${allStratagems.length} 项战备`);
   } catch (e) {
-    document.getElementById('loadingMsg').innerHTML =
-      `❌ 加载失败：${e.message}<br><br>请通过本地服务器访问（如 <code>python serve.py</code> 后打开 <code>http://localhost:8080/stratagem-trainer.html</code>）`;
+    const loadingEl = document.getElementById('loadingMsg');
+    if (loadingEl) {
+      loadingEl.innerHTML =
+        `❌ 加载失败：${e.message}<br><br>请通过本地服务器访问（如 <code>python serve.py</code> 后打开 <code>http://localhost:8080/stratagem-trainer.html</code>）`;
+    }
     console.error('[Trainer] 数据加载失败:', e);
   }
 }
@@ -12128,6 +12741,7 @@ async function loadData() {
 // ==================== 渲染分类 chips ====================
 function renderChips() {
   const chipRow = document.getElementById('chipRow');
+  if (!chipRow) return;
   chipRow.innerHTML = '';
 
   // 按颜色分组显示
@@ -12151,10 +12765,14 @@ function renderChips() {
   const yellowCount = COLOR_CATEGORIES.yellow.reduce((s, c) => s + (countByCat[c] || 0), 0);
   const blueCount = COLOR_CATEGORIES.blue.reduce((s, c) => s + (countByCat[c] || 0), 0);
   const greenCount = COLOR_CATEGORIES.green.reduce((s, c) => s + (countByCat[c] || 0), 0);
-  document.getElementById('redCount').textContent = redCount;
-  document.getElementById('yellowCount').textContent = yellowCount;
-  document.getElementById('blueCount').textContent = blueCount;
-  document.getElementById('greenCount').textContent = greenCount;
+  const redEl = document.getElementById('redCount');
+  if (redEl) redEl.textContent = redCount;
+  const yellowEl = document.getElementById('yellowCount');
+  if (yellowEl) yellowEl.textContent = yellowCount;
+  const blueEl = document.getElementById('blueCount');
+  if (blueEl) blueEl.textContent = blueCount;
+  const greenEl = document.getElementById('greenCount');
+  if (greenEl) greenEl.textContent = greenCount;
 }
 
 function toggleCategory(cat) {
@@ -12216,7 +12834,8 @@ function updatePoolCount() {
   } else {
     currentPool = allStratagems.filter(s => selectedCategories.has(s.category));
   }
-  document.getElementById('poolCount').textContent = currentPool.length;
+  const poolEl = document.getElementById('poolCount');
+  if (poolEl) poolEl.textContent = currentPool.length;
   updatePoolModeBadge();
 }
 
@@ -12867,6 +13486,7 @@ function showFeedback(type, msg) {
 
 function showIdleScreen() {
   const area = document.getElementById('trainerArea');
+  if (!area) return;
   area.classList.add('idle');
   area.classList.remove('active');
   area.innerHTML = `

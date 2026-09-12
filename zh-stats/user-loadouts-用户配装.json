@@ -1,0 +1,78 @@
+﻿{
+  "_description": "用户自定义配装喜好 — 通过 Trae AI Skill 增删改。结构与 B站UP主配装一致，按战线分组。",
+  "_version": "1.0.0",
+  "_format": "每个配装含 name(名称) + build(7槽位) + notes(说明)。build 字段支持 ' / ' 分隔多备选项（如 'R-36 / AR-23'）",
+  "terminids": [
+    {
+      "name": "我的终结族速通",
+      "source": "我自己",
+      "build": {
+        "main": "R-36 爆裂铳",
+        "secondary": "GP-20 最后通牒",
+        "grenade": "G-4 毒气榴弹",
+        "support": "无后坐力炮",
+        "backpack": "无后座背包",
+        "stratagems": [
+          "\"飞鹰\"500KG炸弹",
+          "毒气地雷"
+        ]
+      },
+      "notes": "测试配装，验证通过后可删除"
+    },
+    {
+      "name": "AR-23C 震荡\"解放者\" · 终结族",
+      "source": "我自己",
+      "build": {
+        "main": "AR-23C 震荡\"解放者\"",
+        "secondary": "GP-20 最后通牒",
+        "grenade": "G-13 燃烧冲击弹",
+        "support": "",
+        "backpack": "",
+        "stratagems": [
+          "无后坐力炮",
+          "\"飞鹰\"500KG炸弹",
+          "毒气地雷",
+          "\"飞鹰\"空袭"
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "name": "StA-52 突击步枪 · 终结族",
+      "source": "我自己",
+      "build": {
+        "main": "StA-52 突击步枪",
+        "secondary": "GP-20 最后通牒",
+        "grenade": "G-13 燃烧冲击弹",
+        "support": "",
+        "backpack": "",
+        "stratagems": [
+          "无后坐力炮",
+          "\"飞鹰\"500KG炸弹",
+          "毒气地雷",
+          "\"飞鹰\"空袭"
+        ]
+      },
+      "notes": ""
+    }
+  ],
+  "automatons": [],
+  "illuminate": [],
+  "_example": {
+    "name": "我的终结族速通",
+    "source": "我自己",
+    "build": {
+      "main": "R-36 爆裂铳",
+      "secondary": "GP-20 最后通牒",
+      "grenade": "G-4 毒气榴弹",
+      "support": "无后坐力炮",
+      "backpack": "无后座背包",
+      "stratagems": [
+        "轨道加特林火力网",
+        "\"飞鹰\"500KG炸弹",
+        "毒气地雷"
+      ]
+    },
+    "notes": "我打虫族最顺手的一套"
+  }
+}

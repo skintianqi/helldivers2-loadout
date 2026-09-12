@@ -1,8 +1,23 @@
-{
-  "version": "1.1.0",
-  "lastUpdate": "2026-07-22T01:35:07.923Z",
-  "updateCount": 1,
+﻿{
+  "version": "4.1.0",
+  "lastUpdate": "2026-09-09T06:00:00.000Z",
+  "updateCount": 4,
   "changelog": [
+    {
+      "date": "2026-09-09T06:00:00.000Z",
+      "version": "4.1.0",
+      "message": "修复 M-102 快速侦察载具图片：1) 替换损坏的 fastreconvehicle.webp（814B/126x126缩略图→75KB/600x600正确渲染图）；2) SELENESTICA_MANUAL_ALIASES 补 M-102 Gunner FRV 新wiki名映射；3) 删除 M-103/M-104 错误alias映射；4) 所有 stratagemImageMap 补 M-102 Gunner FRV + M-102 快速侦察载具 key；5) DATA_VERSION 升至 v4.1。"
+    },
+    {
+      "date": "2026-09-09T04:00:00.000Z",
+      "version": "4.0.0",
+      "message": "还原 v3.1.0 后重新更新：新增 Castellan's Creed 联动护甲 TG-8 精准射手 / TG-122 爆破突击队（True Grit 真毅力被动）。所有武器/战备/投掷物数值已与 wiki 同步，字段深度对齐。"
+    },
+    {
+      "date": "2026-08-20T00:00:00.000Z",
+      "version": "3.1.0",
+      "message": "修复战备训练页面加载所有分类战备；修复投掷武器中文显示；修复无虚线代码转换"
+    },
     {
       "date": "2026-07-22T01:35:07.924Z",
       "version": "1.1.0",
@@ -10,6 +25,6 @@
     }
   ],
   "wikiSnapshot": {
-    "timestamp": "2026-07-22T01:35:07.922Z"
+    "timestamp": "2026-09-09T06:00:00.000Z"
   }
 }

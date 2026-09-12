@@ -1,4 +1,4 @@
-{
+﻿{
   "light": {
     "name": "轻型护甲",
     "nameEn": "轻型护甲",
@@ -1089,6 +1089,19 @@
         "armorRating": "100",
         "movementSpeed": "500",
         "effect": ""
+      },
+      {
+        "name": "TG-8 \"神射手\"",
+        "nameEn": "TG-8 Sharpshooter",
+        "passiveAbility": "真毅力",
+        "passiveAbilityEn": "True Grit",
+        "passiveDescription": "武器操控性提高20。支援武器装填速度增加30%。",
+        "passiveDescriptionEn": "+20 weapon handling. Increases reload speed of support weapons by 30%.",
+        "description": "\"在弱者崩溃之地，潜兵服从。暴政恐怖涌来之际，潜兵服从。死亡已成必然，希望与理智皆已远逃之际，潜兵服从。\" —— 查拉最后一任总督。",
+        "warbond": "Castellan's Creed Legendary Warbond",
+        "armorRating": "100",
+        "movementSpeed": "500",
+        "effect": ""
       }
     ]
   },
@@ -1522,6 +1535,19 @@
         "passiveDescriptionEn": "Increases reload speed of primary weapons by 30%. Increases ammo capacity of all weapons by 20%. Does not affect weapon backpacks.",
         "description": "这套盔甲采用来源极核实的回收金属材料，如自动售货机外壳和机器人废料，是具有环保意识的绝地潜兵的可持续之选。",
         "warbond": "Superstore",
+        "armorRating": "150",
+        "movementSpeed": "450",
+        "effect": ""
+      },
+      {
+        "name": "TG-122 \"爆破突击队\"",
+        "nameEn": "TG-122 Demo-Trooper",
+        "passiveAbility": "真毅力",
+        "passiveAbilityEn": "True Grit",
+        "passiveDescription": "武器操控性提高20。支援武器装填速度增加30%。",
+        "passiveDescriptionEn": "+20 weapon handling. Increases reload speed of support weapons by 30%.",
+        "description": "Demo-Trooper 盔甲的设计自 ST 建设公司首次向查拉国民卫队配发以来便一直是企业机密。现在，STC 已与国防部签约，将这套已陨落家园的著名盔甲配发绝地潜兵。",
+        "warbond": "Castellan's Creed Legendary Warbond",
         "armorRating": "150",
         "movementSpeed": "450",
         "effect": ""

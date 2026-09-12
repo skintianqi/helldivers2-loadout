@@ -1,4 +1,4 @@
-{
+﻿{
   "terminids": {
     "name": "终结族",
     "subfactions": [
@@ -128,7 +128,7 @@
         ]
       },
       {
-        "name": "孢子爆发变体",
+        "name": "孢裂变体",
         "enemies": [
           {
             "name": "孢裂食腐虫",
@@ -153,7 +153,7 @@
         ]
       },
       {
-        "name": "裂隙变体",
+        "name": "爆裂变体",
         "enemies": [
           {
             "name": "爆裂武斗虫",
@@ -298,7 +298,7 @@
         ]
       },
       {
-        "name": "飞鹰旅",
+        "name": "喷气旅",
         "enemies": [
           {
             "name": "喷气机械统帅",
@@ -333,7 +333,7 @@
         ]
       },
       {
-        "name": "焚烧军团",
+        "name": "炽灼部队",
         "enemies": [
           {
             "name": "炙焰装甲兵",
@@ -385,10 +385,10 @@
     ]
   },
   "illuminate": {
-    "name": "光明族",
+    "name": "光能族",
     "subfactions": [
       {
-        "name": "基础光明族",
+        "name": "基础光能族",
         "enemies": [
           {
             "name": "无票者",
@@ -468,7 +468,7 @@
         ]
       },
       {
-        "name": "夺票者",
+        "name": "无脑群盲",
         "enemies": [
           {
             "name": "扭曲者",
@@ -498,7 +498,7 @@
           {
             "name": "SEAF士兵",
             "nameEn": "SEAF Soldier",
-            "description": "Lightly-armored Super Earth ground troops, variously armed with assault rifles, SMGs, machine guns, expendable anti-tank launchers, and explosive grenades."
+            "description": "轻甲超级地球地面部队，装备突击步枪、冲锋枪、机枪、一次性反坦克发射器和爆炸手雷等多种武器。"
           },
           {
             "name": "绝地潜兵",

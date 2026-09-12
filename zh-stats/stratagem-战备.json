@@ -1,4 +1,4 @@
-﻿{
+{
   "offensive": {
     "orbital": [
       {
@@ -2298,7 +2298,7 @@
         "nameEn": "CQC-1 One True Flag"
       },
       {
-        "name": "40-K Meltagun",
+        "name": "40-K 热熔枪",
         "cooldown": "410 seconds",
         "damage": "2600 Laser",
         "armorDamage": "2600 Laser",
@@ -2324,6 +2324,7 @@
             "effect": "AllSupport Weaponstratagems launch immediately once called in, reducing overall deployment time."
           }
         ],
+        "nameZh": "40-K 热熔枪",
         "nameEn": "40-K Meltagun"
       }
     ],
@@ -2887,7 +2888,7 @@
         "cost": "20000 补给币"
       },
       {
-        "name": "M-102 Gunner FRV",
+        "name": "M-102 快速侦察载具",
         "cooldown": "480 seconds",
         "damage": "150",
         "armorDamage": "35 Ballistic",

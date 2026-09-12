@@ -1,4 +1,4 @@
-{
+﻿{
   "main": {
     "name": "主任务",
     "nameEn": "主任务",
@@ -609,14 +609,14 @@
     ]
   },
   "illuminate": {
-    "name": "光明族专属任务",
-    "nameEn": "光明族专属任务",
-    "description": "针对光明族的特殊任务",
+    "name": "光能族专属任务",
+    "nameEn": "光能族专属任务",
+    "description": "针对光能族的特殊任务",
     "items": [
       {
         "name": "撤离优先级公民",
         "nameEn": "Evacuate Colonists",
-        "description": "保护平民安全撤离光明族占领区。任务步骤：1.找到平民；2.保护他们前往撤离点；3.确保所有平民安全撤离。战术信息：光明族会使用精神控制攻击平民。",
+        "description": "保护平民安全撤离光能族占领区。任务步骤：1.找到平民；2.保护他们前往撤离点；3.确保所有平民安全撤离。战术信息：光能族会使用精神控制攻击平民。",
         "difficulty": "简单至超级地狱潜水员",
         "difficultyEn": "Trivial to Super Helldive",
         "duration": "长",
@@ -626,7 +626,7 @@
       {
         "name": "回收侦察机情报",
         "nameEn": "Retrieve Recon Craft Intel",
-        "description": "找回侦察机收集的光明族情报。任务步骤：1.找到侦察机残骸；2.提取情报；3.安全撤离。战术信息：侦察机周围可能有光明族守卫。",
+        "description": "找回侦察机收集的光能族情报。任务步骤：1.找到侦察机残骸；2.提取情报；3.安全撤离。战术信息：侦察机周围可能有光能族守卫。",
         "difficulty": "简单至超级地狱潜水员",
         "difficultyEn": "Trivial to Super Helldive",
         "duration": "中等",
@@ -636,7 +636,7 @@
       {
         "name": "解放殖民地",
         "nameEn": "Free Colony",
-        "description": "从光明族手中解放被占领的殖民地。任务步骤：1.到达殖民地；2.消灭光明族；3.解放殖民地。战术信息：光明族会使用精神控制和传送攻击。",
+        "description": "从光能族手中解放被占领的殖民地。任务步骤：1.到达殖民地；2.消灭光能族；3.解放殖民地。战术信息：光能族会使用精神控制和传送攻击。",
         "difficulty": "简单至超级地狱潜水员",
         "difficultyEn": "Trivial to Super Helldive",
         "duration": "长",
@@ -646,7 +646,7 @@
       {
         "name": "击落统御舰",
         "nameEn": "Take Down Overship",
-        "description": "击落光明族的母舰。任务步骤：1.找到母舰；2.攻击其弱点；3.击落母舰。战术信息：母舰体型巨大，拥有强大的护盾和武器。",
+        "description": "击落光能族的母舰。任务步骤：1.找到母舰；2.攻击其弱点；3.击落母舰。战术信息：母舰体型巨大，拥有强大的护盾和武器。",
         "difficulty": "简单至超级地狱潜水员",
         "difficultyEn": "Trivial to Super Helldive",
         "duration": "长",
@@ -656,7 +656,7 @@
       {
         "name": "闪电战：摧毁光能者穿梭舰",
         "nameEn": "Blitz: Destroy Illuminate Warp Ships",
-        "description": "在闪电模式下摧毁光明族的跃迁运输船。任务步骤：1.快速找到飞船；2.摧毁它们；3.迅速撤离。战术信息：时间限制严格。",
+        "description": "在闪电模式下摧毁光能族的跃迁运输船。任务步骤：1.快速找到飞船；2.摧毁它们；3.迅速撤离。战术信息：时间限制严格。",
         "difficulty": "简单至超级地狱潜水员",
         "difficultyEn": "Trivial to Super Helldive",
         "duration": "短",
@@ -666,7 +666,7 @@
       {
         "name": "摧毁猎杀器",
         "nameEn": "Destroy Harvesters",
-        "description": "消灭光明族的收割者单位。任务步骤：1.找到收割者；2.攻击其弱点；3.消灭它们。战术信息：收割者拥有强大的精神攻击能力。",
+        "description": "消灭光能族的收割者单位。任务步骤：1.找到收割者；2.攻击其弱点；3.消灭它们。战术信息：收割者拥有强大的精神攻击能力。",
         "difficulty": "普通",
         "difficultyEn": "Medium",
         "duration": "长",
@@ -676,7 +676,7 @@
       {
         "name": "摧毁异界风暴",
         "nameEn": "Destroy Exospire",
-        "description": "摧毁光明族的外骨柱结构。任务步骤：1.找到外骨柱；2.摧毁其核心；3.确保结构崩塌。战术信息：外骨柱会释放精神攻击。",
+        "description": "摧毁光能族的外骨柱结构。任务步骤：1.找到外骨柱；2.摧毁其核心；3.确保结构崩塌。战术信息：外骨柱会释放精神攻击。",
         "difficulty": "普通至超级地狱潜水员",
         "difficultyEn": "Medium to Super Helldive",
         "duration": "中等",
@@ -686,7 +686,7 @@
       {
         "name": "击退入侵舰队",
         "nameEn": "Repel Invasion Fleet",
-        "description": "击退光明族的入侵舰队。任务步骤：1.到达防御位置；2.击退来袭的舰队；3.确保舰队被击退。战术信息：舰队规模庞大，需要团队协作。",
+        "description": "击退光能族的入侵舰队。任务步骤：1.到达防御位置；2.击退来袭的舰队；3.确保舰队被击退。战术信息：舰队规模庞大，需要团队协作。",
         "difficulty": "普通至超级地狱潜水员",
         "difficultyEn": "Medium to Super Helldive",
         "duration": "长",
@@ -847,7 +847,7 @@
       {
         "name": "认知干扰器",
         "nameEn": "Cognitive Disruptor",
-        "description": "部署认知干扰设备以干扰光明族的精神控制能力。奖励：200补给币，50经验。",
+        "description": "部署认知干扰设备以干扰光能族的精神控制能力。奖励：200补给币，50经验。",
         "difficulty": "普通至超级地狱潜水员",
         "difficultyEn": "Easy to Super Helldive",
         "wikiUrl": "https://helldivers.wiki.gg/wiki/Cognitive_Disruptor",
@@ -856,7 +856,7 @@
       {
         "name": "消灭监视者",
         "nameEn": "Eliminate Overseers",
-        "description": "消灭光明族的监视者单位。监视者负责侦察和通讯。奖励：200补给币，50经验。",
+        "description": "消灭光能族的监视者单位。监视者负责侦察和通讯。奖励：200补给币，50经验。",
         "difficulty": "普通至超级地狱潜水员",
         "difficultyEn": "Medium to Super Helldive",
         "wikiUrl": "https://helldivers.wiki.gg/wiki/Eliminate_Overseers",

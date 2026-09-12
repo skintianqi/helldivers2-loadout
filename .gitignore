@@ -7,7 +7,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # ========== IDE 与编辑器缓存 ==========
-.trae/
+# 注意：项目自带 .trae/skills/helldivers2-* 不应忽略，此处仅忽略 Trae 运行时
 .trae-memory/
 .vscode/
 .qoder/
@@ -34,3 +34,12 @@ skills-lock.json
 __pycache__/
 .cache/
 *.local
+
+# ========== 备份与临时文件（仅源码仓库） ==========
+backup_*/
+_release_package/
+stats/              # 已废弃，zh-stats/ 为唯一数据源
+_*.py               # 临时调试脚本
+_*.txt              # 临时计划/结果文件
+fix_plan.txt
+scan_result.txt

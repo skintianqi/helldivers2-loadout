@@ -1282,6 +1282,7 @@ const stratagemImageMap = {
     'EXO-51 Lumberer Exosuit': 'Lumberer_Exosuit_Stratagem_Icon_Background',
     'EXO-55 "突破"外骨骼装甲': 'Breakthrough_Exosuit_Stratagem_Icon_Background',
     'EXO-55 Breakthrough Exosuit': 'Breakthrough_Exosuit_Stratagem_Icon_Background',
+    'M-102 快速侦察载具': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
     '快速侦察载具': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
     'M-102 Fast Recon Vehicle': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
     'M-103 补给FRV': 'Supply_FRV_Stratagem_Icon_Background',
@@ -1376,6 +1377,7 @@ const stratagemImageMap = {
     '解放者外骨骼装甲': 'Emancipator_Exosuit_Stratagem_Icon_Background',
     '伐木者外骨骼装甲': 'Lumberer_Exosuit_Stratagem_Icon_Background',
     '突破外骨骼装甲': 'Breakthrough_Exosuit_Stratagem_Icon_Background',
+    'M-102 快速侦察载具': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
     '快速侦察载具': 'Fast_Recon_Vehicle_Stratagem_Icon_Background',
     '补给FRV': 'Supply_FRV_Stratagem_Icon_Background',
     '焚烧FRV': 'Incinerator_FRV_Stratagem_Icon_Background',
@@ -1622,15 +1624,29 @@ function categorizeStratagem(item) {
 // ==================== 加载数据 ====================
 async function loadData() {
   try {
-    const resp = await fetch('zh-stats/stratagem-战备.json?v=v2.1');
+    const resp = await fetch('zh-stats/stratagem-战备.json?v=v3.1');
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const data = await resp.json();
 
-    // 所有战备都在 offensive.orbital 数组中
-    const items = data.offensive?.orbital || [];
+    // 收集所有分类下的战备（JSON已按 offensive/supply/defensive/mission 分类）
+    const items = [];
+    function collectStratagems(obj) {
+      if (Array.isArray(obj)) {
+        obj.forEach(item => {
+          if (item && item.stratagemCode && item.stratagemCode.trim()) {
+            items.push(item);
+          }
+        });
+      } else if (obj && typeof obj === 'object') {
+        for (const value of Object.values(obj)) {
+          if (typeof value === 'object') collectStratagems(value);
+        }
+      }
+    }
+    collectStratagems(data);
 
     allStratagems = items
-      .filter(it => it.stratagemCode && it.stratagemCode.trim())  // 必须有激活代码
+      .filter(it => it.stratagemCode && it.stratagemCode.trim())
       .map(it => {
         const en = it.nameEn || it.name || '';
         const zh = it.nameZh || it.name || '';
