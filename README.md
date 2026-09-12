@@ -8,19 +8,15 @@
 
 ## 下载方式
 
-### 推荐：Gitee Release（国内高速 + 双版本可选）
-从 Gitee Release 下载预打包 ZIP，下载速度比 GitHub 快 10-50 倍，且**明确显示文件大小**：
+### 推荐：Gitee Release（国内高速 + 显示大小）
+国内用户请从 Gitee Release 下载预打包 ZIP，下载速度比 GitHub 快 10-50 倍，且**明确显示文件大小**：
 
 > https://gitee.com/chenkaiyugitee/helldivers2-loadout/releases
 
-Release 提供两个版本：
+Release 包含轻量版 ZIP（~33 MB，仅 WebP 图片，解压即用）。
 
-| 版本 | 大小 | 说明 |
-|------|------|------|
-| **轻量版**（推荐） | ~33 MB | 仅 WebP 图片，解压即用，适合 99% 用户 |
-| **素材版** | ~320 MB | 含原始 PNG 高清素材，适合二次开发 |
-
-### 备选：Git Clone
+### 需要完整 PNG 素材？
+Release 附件限制 100 MB，原始 PNG 素材（~300 MB）通过 **Git Clone** 获取：
 ```bash
 # Gitee（推荐，国内快）
 git clone https://gitee.com/chenkaiyugitee/helldivers2-loadout.git
@@ -28,6 +24,7 @@ git clone https://gitee.com/chenkaiyugitee/helldivers2-loadout.git
 # GitHub（海外速度可能较慢）
 git clone https://github.com/skintianqi/helldivers2-loadout.git
 ```
+Clone 后自动包含全部源码 + WebP 图片 + 原始 PNG 高清素材 + AI Skill 指令包。
 
 ### 从仓库页面点 "Code → Download ZIP"？
 不推荐。这种方式**不显示 ZIP 大小**，且 GitHub 在国内速度不稳定。**请优先用上面的 Release 方式**。
