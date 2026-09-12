@@ -1,8 +1,13 @@
-﻿{
-  "version": "4.1.0",
-  "lastUpdate": "2026-09-09T06:00:00.000Z",
-  "updateCount": 4,
+{
+  "version": "5.0.0",
+  "lastUpdate": "2026-09-12T03:00:00.000Z",
+  "updateCount": 5,
   "changelog": [
+    {
+      "date": "2026-09-12T03:00:00.000Z",
+      "version": "5.0.0",
+      "message": "PNG→WebP 全量转换（1037 个 WebP 文件，体积从 292.7 MB 降至 34.2 MB，压缩率 88%）。双版本 ZIP 分发：轻量版（~33 MB，仅 WebP）+ 素材版（~320 MB，含原始 PNG）。HTML 图片解析链已自动优先 WebP，无需改代码。保留原始 PNG 作为开发 fallback。"
+    },
     {
       "date": "2026-09-09T06:00:00.000Z",
       "version": "4.1.0",
@@ -25,6 +30,6 @@
     }
   ],
   "wikiSnapshot": {
-    "timestamp": "2026-09-09T06:00:00.000Z"
+    "timestamp": "2026-09-12T03:00:00.000Z"
   }
 }

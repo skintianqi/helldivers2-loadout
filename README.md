@@ -1,4 +1,4 @@
-# Helldivers 2 配装推荐系统 v4.2
+# Helldivers 2 配装推荐系统 v5.0
 
 > Super Earth Managed Democracy · 超级地球真理部出品
 
@@ -6,7 +6,35 @@
 
 ---
 
-## 🚀 快速启动
+## 下载方式
+
+### 推荐：Gitee Release（国内高速 + 双版本可选）
+从 Gitee Release 下载预打包 ZIP，下载速度比 GitHub 快 10-50 倍，且**明确显示文件大小**：
+
+> https://gitee.com/chenkaiyugitee/helldivers2-loadout/releases
+
+Release 提供两个版本：
+
+| 版本 | 大小 | 说明 |
+|------|------|------|
+| **轻量版**（推荐） | ~33 MB | 仅 WebP 图片，解压即用，适合 99% 用户 |
+| **素材版** | ~320 MB | 含原始 PNG 高清素材，适合二次开发 |
+
+### 备选：Git Clone
+```bash
+# Gitee（推荐，国内快）
+git clone https://gitee.com/chenkaiyugitee/helldivers2-loadout.git
+
+# GitHub（海外速度可能较慢）
+git clone https://github.com/skintianqi/helldivers2-loadout.git
+```
+
+### 从仓库页面点 "Code → Download ZIP"？
+不推荐。这种方式**不显示 ZIP 大小**，且 GitHub 在国内速度不稳定。**请优先用上面的 Release 方式**。
+
+---
+
+## 快速启动
 
 ### 方法 1：一键启动脚本（推荐）
 双击 **`启动配装系统.bat`** 或 **`启动配装系统.ps1`**，浏览器自动打开。
@@ -178,7 +206,7 @@ curl -X POST http://localhost:8080/api/user-loadouts \
 | 前端 | 原生 HTML/CSS/JS（SPA） | 单文件 560KB，无构建工具 |
 | 后端 | Python http.server | serve.py 自带 API 端点 |
 | 数据 | JSON（UTF-8 BOM） | zh-stats/ 目录 |
-| 图片 | PNG/JPG | images/ 目录 |
+| 图片 | WebP（主）+ PNG（备份）+ SVG | images/ 目录，HTML 自动优先 WebP |
 | AI | Markdown Skills | .trae/skills/ 下纯文本指令包 |
 
 ---
