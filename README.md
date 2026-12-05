@@ -235,3 +235,9 @@ A: 编辑 serve.py 第 12 行 `PORT = 8080` 改成其他值（如 8081），同�
 - [helldivers.wiki.gg](https://helldivers.wiki.gg) — 游戏数据来源
 - 所有 B 站 UP 主（阿-龙门、上官筱幽、Ac小程哥）的实战配装分享
 - Super Earth Managed Democracy — 真理部永垂不朽！
+
+---
+
+## © 版权
+
+© 2026 **skintianqi** · 本项目由作者独立开发维护，转载请注明出处。
