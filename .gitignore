@@ -38,9 +38,12 @@ __pycache__/
 # ========== 备份与临时文件（仅源码仓库） ==========
 backup_*/
 _release_package/
-release/           # 预打包 ZIP（太大，用 Release 附件分发）
-stats/              # 已废弃，zh-stats/ 为唯一数据源
-_*.py               # 临时调试脚本
-_*.txt              # 临时计划/结果文件
+# 预打包 ZIP（太大，用 Release 附件分发）
+release/
+# 已废弃，zh-stats/ 为唯一数据源
+stats/
+# 临时调试脚本 / 计划文件
+_*.py
+_*.txt
 fix_plan.txt
 scan_result.txt

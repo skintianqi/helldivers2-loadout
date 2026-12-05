@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>绝地潜兵2 配装推荐系统 · 超级地球真理部</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#131820; --panel2:#1a2230; --line:#2a3444;
+    --yellow:#ffd400; --yellow-dim:#b89a00; --text:#e8edf4; --muted:#9aa7b8;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+  .hazard{height:10px;background:repeating-linear-gradient(45deg,var(--yellow) 0 16px,#111 16px 32px)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  a{color:var(--yellow);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Hero */
+  header{padding:72px 0 48px;text-align:left;border-bottom:1px solid var(--line)}
+  .tag-en{font-family:var(--mono);color:var(--yellow);letter-spacing:.28em;font-size:13px;text-transform:uppercase}
+  h1{font-size:44px;line-height:1.25;margin:14px 0 10px;font-weight:800}
+  h1 .accent{color:var(--yellow)}
+  .subtitle{color:var(--muted);font-size:17px;max-width:760px}
+  .badges{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+  .badge{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:5px 12px;border-radius:3px}
+  .badge b{color:var(--text);font-weight:600}
+  .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-block;padding:12px 26px;font-weight:700;font-size:15px;border-radius:3px;letter-spacing:.04em}
+  .btn:hover{text-decoration:none;filter:brightness(1.1)}
+  .btn-primary{background:var(--yellow);color:#111}
+  .btn-ghost{border:1px solid var(--yellow-dim);color:var(--yellow)}
+
+  /* 数据条 */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:44px 0}
+  .stat{background:var(--panel);padding:24px 20px;text-align:center}
+  .stat .num{font-family:var(--mono);font-size:34px;font-weight:800;color:var(--yellow)}
+  .stat .label{color:var(--muted);font-size:13.5px;margin-top:4px}
+
+  section{padding:34px 0}
+  h2{font-size:26px;font-weight:800;margin-bottom:6px}
+  h2::before{content:"// ";color:var(--yellow);font-family:var(--mono)}
+  .sec-sub{color:var(--muted);font-size:14.5px;margin-bottom:24px}
+
+  /* 功能卡片 */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--yellow);padding:22px 22px 18px;border-radius:3px}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14px}
+  .card .icon{font-size:22px}
+
+  /* 重点 Skill */
+  .spotlight{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--yellow);padding:28px;border-radius:3px}
+  .spotlight h3{font-size:20px;margin-bottom:4px}
+  .spotlight .skill-name{font-family:var(--mono);color:var(--yellow);font-size:14px}
+  .spotlight p.desc{color:var(--muted);font-size:14.5px;margin:12px 0 20px}
+  .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}
+  .step{background:var(--bg);border:1px solid var(--line);padding:14px;text-align:center;border-radius:3px;position:relative}
+  .step .n{font-family:var(--mono);color:var(--yellow);font-size:12px}
+  .step .t{font-weight:700;font-size:15px;margin-top:2px}
+  .step .d{color:var(--muted);font-size:12.5px;margin-top:4px}
+  .principle{background:rgba(255,212,0,.07);border:1px dashed var(--yellow-dim);padding:14px 18px;font-size:14px;border-radius:3px}
+  .principle b{color:var(--yellow)}
+  .metric-row{display:flex;flex-wrap:wrap;gap:24px;margin-top:16px;font-size:14px;color:var(--muted)}
+  .metric-row b{color:var(--text);font-family:var(--mono)}
+
+  /* Skill 表格 */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--yellow);font-family:var(--mono);font-size:12.5px;letter-spacing:.06em}
+  td.name{font-family:var(--mono);font-size:13px;color:var(--yellow);white-space:nowrap}
+  td{color:var(--muted)}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+
+  /* 架构 */
+  .arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .arch .card{border-top-color:var(--line)}
+  .arch .card b{color:var(--yellow)}
+  code{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-radius:3px;font-size:12.5px;color:var(--yellow)}
+
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:30px 0 46px;color:var(--muted);font-size:14px}
+  footer .who{color:var(--text);font-weight:700;font-size:15px}
+  footer p{margin-top:6px}
+  footer .thanks{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:13.5px}
+  @media (max-width:640px){h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="hazard"></div>
+<div class="wrap">
+
+  <header>
+    <div class="tag-en">Super Earth Ministry of Truth · Managed Democracy</div>
+    <h1>绝地潜兵 2 配装推荐系统<br><span class="accent">「超级地球真理部」</span></h1>
+    <p class="subtitle">本地运行的 Helldivers 2 配装推荐网页应用：按战线、难度、任务自动生成最优配装，支持自定义配装、战备训练、敌人情报查询。内置 10 个 AI Skill 指令包，让 AI 助手一句话完成数据更新、配装管理与项目运维。</p>
+    <div class="badges">
+      <span class="badge">版本 <b>v5.0</b></span>
+      <span class="badge">类型 <b>独立全栈项目</b></span>
+      <span class="badge">前端 <b>原生 JS SPA</b></span>
+      <span class="badge">后端 <b>Python HTTP 服务</b></span>
+      <span class="badge">AI 协作 <b>Trae + 10 Skills</b></span>
+      <span class="badge">发布 <b>GitHub / Gitee 双仓库</b></span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/skintianqi/helldivers2-loadout">GitHub 仓库</a>
+      <a class="btn btn-ghost" href="https://gitee.com/chenkaiyugitee/helldivers2-loadout/releases">Gitee 国内高速下载</a>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="num">86</div><div class="label">敌人机制结构化建模（全字段）</div></div>
+    <div class="stat"><div class="num">108</div><div class="label">战备数据建模</div></div>
+    <div class="stat"><div class="num">10</div><div class="label">AI Skill 指令包</div></div>
+    <div class="stat"><div class="num">1h→10min</div><div class="label">版本数据更新耗时（AI 执行+人工验收）</div></div>
+  </div>
+
+  <section>
+    <h2>核心功能</h2>
+    <p class="sec-sub">从玩家社区高频痛点出发设计：配装选择困难、战备代码记不住、敌人弱点查不到。</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🎒</div>
+        <h3>智能配装推荐</h3>
+        <p>终结族 / 机器人 / 光能族三条战线 × N1–N10 难度 × 任务类型 × 战术目标多选筛选，推荐引擎基于敌人类型与任务需求自动计算最优搭配；支持「我的配装 / 攻略配装」双来源切换。</p>
+      </div>
+      <div class="card">
+        <div class="icon">💾</div>
+        <h3>用户自定义配装</h3>
+        <p>浏览推荐后一键保存为个人配装，数据持久化到本地 JSON；每个战线独立保存多套方案，支持覆盖同名与删除，通过 Python 本地 API（POST / DELETE）完成读写。</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h3>战备激活码训练</h3>
+        <p>还原游戏内战备输入玩法：支持战线专属代码（同一战备在不同战线代码不同），练习模式与挑战模式双模式，帮助玩家形成肌肉记忆。</p>
+      </div>
+      <div class="card">
+        <div class="icon">👾</div>
+        <h3>敌人情报库</h3>
+        <p>按战线筛选 86 种敌人，展示弱点、推荐护甲与应对策略——底层是结构化建模的敌人机制数据（弱点 / 护甲 / 威胁 / 变种全字段化）。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>重点展开 · AI Skill 设计思路</h2>
+    <p class="sec-sub">10 个 Skill 中挑一个最典型的：数据自动化更新 Skill——它回答的问题是「怎么让 AI 可靠地维护一份会持续变化的游戏数据」。</p>
+    <div class="spotlight">
+      <h3>数据自动化更新</h3>
+      <div class="skill-name">.trae/skills/helldivers2-data-updater/SKILL.md</div>
+      <p class="desc">游戏每次版本更新都会调整武器数值。过去人工核对 wiki、改 JSON、检查异常，一次约 1 小时。这个 Skill 把「更新游戏版本数据」拆解为四个 AI 可独立执行的步骤，每步有明确的输入、输出与验收标准：</p>
+      <div class="flow">
+        <div class="step"><div class="n">STEP 1</div><div class="t">抓取</div><div class="d">从 wiki 拉取最新武器 / 战备 / 任务数据</div></div>
+        <div class="step"><div class="n">STEP 2</div><div class="t">清洗</div><div class="d">统一字段格式，对齐现有 JSON 结构</div></div>
+        <div class="step"><div class="n">STEP 3</div><div class="t">写入</div><div class="d">更新 zh-stats/ 下的数据文件</div></div>
+        <div class="step"><div class="n">STEP 4</div><div class="t">异常标记</div><div class="d">自动标出数值突变（如伤害异常）等待人工复核</div></div>
+      </div>
+      <div class="principle">
+        <b>核心设计原则：「AI 执行 + 人工兜底」。</b>AI 负责重复劳动和异常初筛，人只做最终验收——AI 不直接拥有"写死数据"的信任，所有可疑改动必须先被标记、由人确认，从流程上防止幻觉数据写入。
+      </div>
+      <div class="metric-row">
+        <span>更新耗时：<b>约 1 小时 → 约 10 分钟 + 人工验收</b></span>
+        <span>额外收益：<b>比纯人工多一道自动质检环节</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>10 个 AI Skill 总览</h2>
+    <p class="sec-sub">纯 Markdown 指令包（SKILL.md 开放规范），不是 Trae 独占——兼容 Cursor、Claude Code 等支持 Agent / Skill 目录约定的 AI IDE。覆盖 Agent Skill 的封装、接入、启停管理与复用全流程。</p>
+    <table>
+      <tr><th>SKILL</th><th>作用</th></tr>
+      <tr><td class="name">helldivers2-data-updater</td><td>一句话更新游戏数据：自动抓取 wiki 最新武器 / 战备 / 任务数据并写入 JSON，标记数值异常</td></tr>
+      <tr><td class="name">helldivers2-user-loadout</td><td>用自然语言让 AI 增删改查「我的配装」（调用本地 API 完成持久化）</td></tr>
+      <tr><td class="name">skill-manager</td><td>Skill 启停管理：查看技能状态，一句话启用 / 禁用（移入 _disabled/ 目录）</td></tr>
+      <tr><td class="name">helldivers2-project-guide</td><td>项目架构知识库：自动加载，让 AI 了解目录结构与开发约定后再动手</td></tr>
+      <tr><td class="name">helldivers2-image-fixer</td><td>图片问题诊断与修复：检查图片映射关系，定位缺图 / 错图</td></tr>
+      <tr><td class="name">helldivers2-ops-guide</td><td>标准化操作流程：发布、版本号、双仓库同步等运维动作的 checklist</td></tr>
+      <tr><td class="name">general-blasc-persona</td><td>AI 以 Blasc 将军人设语气交流（项目彩蛋，真理部风格）</td></tr>
+      <tr><td class="name">device-control-browser</td><td>浏览器自动化：让 AI 操作浏览器完成数据核对等任务</td></tr>
+      <tr><td class="name">device-control-system</td><td>系统级自动化：文件、进程等操作系统层面操作</td></tr>
+      <tr><td class="name">device-control-desktop</td><td>桌面自动化：图形界面层面的辅助操作</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>技术架构</h2>
+    <p class="sec-sub">轻量但完整：无框架依赖、本地运行、解压即用，降低其他玩家（非开发者）的使用门槛。</p>
+    <div class="arch">
+      <div class="card"><h3>前端</h3><p>原生 <b>JavaScript SPA</b> 单文件页面（配装主界面 / 战备训练 / 敌人情报库），无构建步骤，浏览器直接渲染。</p></div>
+      <div class="card"><h3>后端</h3><p><b>Python</b> 本地 HTTP 服务（<code>serve.py</code>，端口 8080），暴露 <code>POST / DELETE /api/user-loadouts</code> 接口管理用户配装。</p></div>
+      <div class="card"><h3>数据</h3><p><b>JSON 持久化</b>：敌人 / 战备 / 任务 / 用户配装分文件存储（<code>zh-stats/</code>），<code>version.json</code> 管理版本。</p></div>
+      <div class="card"><h3>发布</h3><p><b>GitHub + Gitee 双仓库</b>，Gitee Release 提供约 33MB 轻量版 ZIP（WebP 图片，解压即用）；附一键启动脚本（.bat / .ps1）。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>独立开发：需求 → 设计 → 开发 → 自测 → 验收 → 版本迭代全流程。开发与维护全程以 Trae 等 AI IDE 协作完成。</p>
+    <p>源码：<a href="https://github.com/skintianqi/helldivers2-loadout">github.com/skintianqi/helldivers2-loadout</a> ｜ 国内下载：<a href="https://gitee.com/chenkaiyugitee/helldivers2-loadout/releases">gitee.com/chenkaiyugitee/helldivers2-loadout/releases</a></p>
+    <p class="thanks">致谢社区创作者：感谢绝地潜兵 2 社区的攻略作者、数据整理者与 wiki 维护者们——本项目的配装方案与敌人情报整理自社区公开分享的内容，正是这些创作者持续的经验沉淀，让这个工具成为可能。For Super Earth.</p>
+  </footer>
+
+</div>
+<div class="hazard"></div>
+</body>
+</html>
